@@ -1,0 +1,47 @@
+{
+  "schema": "lingfuduiyi.cdn-manifest.v1",
+  "boot_bytes": 2691777,
+  "boot_limit_bytes": 4194304,
+  "bundles": [
+    {
+      "name": "core-boot",
+      "zip_file": "core-boot.zip",
+      "bytes": 2691777,
+      "file_count": 23,
+      "sha256": "0cfa5414e819ebf78940e82cad1024e4ba585ff9058e7d6559ee103f37ba1e0f",
+      "is_boot_package": true
+    },
+    {
+      "name": "remote-boards-scenes",
+      "zip_file": "remote-boards-scenes.zip",
+      "bytes": 38927719,
+      "file_count": 45,
+      "sha256": "e382bb47457c5ec8af8d55046a130535430378d61cbeebebb3665e703f058bf1",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-cards-art",
+      "zip_file": "remote-cards-art.zip",
+      "bytes": 34056158,
+      "file_count": 161,
+      "sha256": "c2fa3fd0b1c070cd4b20d8a4f059d9ba5717bca8ba0a6b87cf2a9e57dc0f1253",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-characters-fx",
+      "zip_file": "remote-characters-fx.zip",
+      "bytes": 25502090,
+      "file_count": 71,
+      "sha256": "711f1c3f36ecfcb68512fee260ac0c7ee7c89b1a428d7cbe480407bae14fcb97",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-ui-extended",
+      "zip_file": "remote-ui-extended.zip",
+      "bytes": 29246590,
+      "file_count": 153,
+      "sha256": "9e8230935b93b6835161e303e8e77ba13261bb94ea6416ef2d3767999b777c95",
+      "is_boot_package": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+    "ok": true,
+    "total_sprites_bound": 413,
+    "nine_slice_expected": 46,
+    "nine_slice_verified": 46,
+    "boards_verified": 6,
+    "cards_catalog_count": 121,
+    "platform_adapters_verified": 4,
+    "fairplay_p2w_guard_blocked": true,
+    "json_roundtrip_ok": true,
+    "event_system_present": true,
+    "cdn_boot_bytes": 2691777,
+    "cdn_boot_under_4mib": true
+}
