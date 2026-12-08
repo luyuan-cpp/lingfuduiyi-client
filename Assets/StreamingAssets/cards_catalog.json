@@ -1,5 +1,5 @@
 {
-  "schema": "lingfuduiyi.catalog.v1",
+  "schema": "lingfuduiyi.catalog.v2",
   "total_cards": 121,
   "heroes": [
     {
@@ -14,7 +14,9 @@
       "hero_power_cost": 2,
       "hero_power_desc": "消耗2灵气：对敌方目标造成2点剑气伤害。",
       "portrait_art": "characters/hero-01/avatar-512.png",
-      "power_art": "characters/hero-01/power.png"
+      "power_art": "characters/hero-01/power.png",
+      "lore": "霜松剑坪最年轻的执剑师兄，总爱在竹影下听风练剑，输了棋也会笑称下次再来。",
+      "voice_line": "“风起竹动，请道友赐教！”"
     },
     {
       "id": "hero-02",
@@ -28,7 +30,9 @@
       "hero_power_cost": 2,
       "hero_power_desc": "消耗2灵气：造成1点灵符伤害并获得1点护甲，本回合抽1张牌。",
       "portrait_art": "characters/hero-02/avatar-512.png",
-      "power_art": "characters/hero-02/power.png"
+      "power_art": "characters/hero-02/power.png",
+      "lore": "腰挂铜铃、袖藏朱砂笔的符阵奇才，闲时爱用纸鹤给山门同门捎带热汤圆。",
+      "voice_line": "“铃响符成，这一招你可得看仔细啦！”"
     },
     {
       "id": "hero-03",
@@ -42,7 +46,9 @@
       "hero_power_cost": 2,
       "hero_power_desc": "消耗2灵气：为己方英雄或全体队友恢复3点元气。",
       "portrait_art": "characters/hero-03/avatar-512.png",
-      "power_art": "characters/hero-03/power.png"
+      "power_art": "characters/hero-03/power.png",
+      "lore": "竹海丹房白眉长老，炉火三十年不断，逢人便塞一颗温补回春丸。",
+      "voice_line": "“莫急莫慌，先饮这盏回春露再论胜负。”"
     }
   ],
   "bosses": [
@@ -54,7 +60,9 @@
       "hp_per_extra_player": 18,
       "base_atk": 2,
       "title": "天游道院试炼守门",
-      "portrait_art": "characters/enemy-01/avatar-512.png"
+      "portrait_art": "characters/enemy-01/avatar-512.png",
+      "lore": "天游道院清晨扫阶的小道童，对每位入山访客都要考校三招。",
+      "voice_line": "“道友留步，过了我这关才算入门！”"
     },
     {
       "id": "enemy-02",
@@ -64,7 +72,9 @@
       "hp_per_extra_player": 22,
       "base_atk": 3,
       "title": "桃溪渡剑意试锋",
-      "portrait_art": "characters/enemy-02/avatar-512.png"
+      "portrait_art": "characters/enemy-02/avatar-512.png",
+      "lore": "常年独坐桃溪竹筏，以竹枝为剑，专破华而不实的招式。",
+      "voice_line": "“剑势将起，诸位可曾架好守势？”"
     },
     {
       "id": "enemy-03",
@@ -74,7 +84,9 @@
       "hp_per_extra_player": 24,
       "base_atk": 3,
       "title": "竹海丹房符阵考官",
-      "portrait_art": "characters/enemy-03/avatar-512.png"
+      "portrait_art": "characters/enemy-03/avatar-512.png",
+      "lore": "善布五行困阵，尤喜出题考验多人协力破盾的默契。",
+      "voice_line": "“云铃三响，阵眼已现，合力破之！”"
     },
     {
       "id": "enemy-04",
@@ -84,7 +96,9 @@
       "hp_per_extra_player": 26,
       "base_atk": 4,
       "title": "云台雷阁丹火宗师",
-      "portrait_art": "characters/enemy-04/avatar-512.png"
+      "portrait_art": "characters/enemy-04/avatar-512.png",
+      "lore": "丹火与雷法双修的倔脾气长老，最欣赏临危不乱的配合。",
+      "voice_line": "“炉火正旺，且看你们能否扛住这记重劈！”"
     },
     {
       "id": "enemy-05",
@@ -94,7 +108,9 @@
       "hp_per_extra_player": 30,
       "base_atk": 4,
       "title": "霜松剑坪天雷护法",
-      "portrait_art": "characters/enemy-05/avatar-512.png"
+      "portrait_art": "characters/enemy-05/avatar-512.png",
+      "lore": "镇守霜松剑坪的雷甲大将，出招前必亮明雷印，公平堂堂。",
+      "voice_line": "“天雷已点名，护阵还是强攻，请自择！”"
     },
     {
       "id": "enemy-06",
@@ -104,7 +120,9 @@
       "hp_per_extra_player": 34,
       "base_atk": 5,
       "title": "太虚星坛绝顶宗主",
-      "portrait_art": "characters/enemy-06/avatar-512.png"
+      "portrait_art": "characters/enemy-06/avatar-512.png",
+      "lore": "立于太虚星坛观星论道，每逢新春便设局与天下道友切磋。",
+      "voice_line": "“星斗移位，同心破局者方见真章。”"
     }
   ],
   "boards": [
@@ -163,6 +181,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-01.jpg",
+      "lore": "总把木剑背得歪歪扭扭的小剑童，听风就能辨出对手下张牌的路数。",
+      "voice_line": "“师兄看好了，风从左边来！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -183,6 +203,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-02.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「青竹剑客」，剑锋所指，清风先至。",
+      "voice_line": "“青竹剑客在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -203,6 +225,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-03.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「松纹剑侍」，剑锋所指，清风先至。",
+      "voice_line": "“松纹剑侍在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -223,6 +247,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-04.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「踏云女侠」，剑锋所指，清风先至。",
+      "voice_line": "“踏云女侠在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -243,6 +269,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-05.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「桃木剑灵」，剑锋所指，清风先至。",
+      "voice_line": "“桃木剑灵在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -263,6 +291,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-06.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「归雁剑士」，剑锋所指，清风先至。",
+      "voice_line": "“归雁剑士在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -283,6 +313,8 @@
       "effect_value": 1,
       "summon_token": "token-07",
       "art_path": "cards/art/collectible-f01-minion-07.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「霜眉剑师」，剑锋所指，清风先至。",
+      "voice_line": "“霜眉剑师在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -303,6 +335,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-08.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「双剑小师妹」，剑锋所指，清风先至。",
+      "voice_line": "“双剑小师妹在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -323,6 +357,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-09.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「护山石狮」，剑锋所指，清风先至。",
+      "voice_line": "“护山石狮在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -343,6 +379,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-10.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「游峰剑鹤」，剑锋所指，清风先至。",
+      "voice_line": "“游峰剑鹤在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -363,6 +401,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-11.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「藏锋老道」，剑锋所指，清风先至。",
+      "voice_line": "“藏锋老道在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -383,6 +423,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-12.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「晨星剑狐」，剑锋所指，清风先至。",
+      "voice_line": "“晨星剑狐在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -403,6 +445,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-minion-13.jpg",
+      "lore": "霜松剑坪门下所藏灵侍「御风剑主」，剑锋所指，清风先至。",
+      "voice_line": "“御风剑主在此，请道友接招！”",
       "max_copies": 1,
       "combat_bonus": 0
     },
@@ -423,6 +467,8 @@
       "effect_value": 1,
       "summon_token": "token-02",
       "art_path": "cards/art/collectible-f01-minion-14.jpg",
+      "lore": "一剑问心不问胜负，常在腊月扫雪煮茶待客。",
+      "voice_line": "“心定，则万剑皆归于一。”",
       "max_copies": 1,
       "combat_bonus": 0
     },
@@ -443,6 +489,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-spell-01.jpg",
+      "lore": "霜松剑坪门下所藏灵符法术「清风一剑」，剑锋所指，清风先至。",
+      "voice_line": "“清风一剑在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -463,6 +511,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-spell-02.jpg",
+      "lore": "霜松剑坪门下所藏灵符法术「踏叶追锋」，剑锋所指，清风先至。",
+      "voice_line": "“踏叶追锋在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -483,6 +533,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-spell-03.jpg",
+      "lore": "霜松剑坪门下所藏灵符法术「回雪剑阵」，剑锋所指，清风先至。",
+      "voice_line": "“回雪剑阵在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -503,6 +555,8 @@
       "effect_value": 5,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-spell-04.jpg",
+      "lore": "霜松剑坪门下所藏灵符法术「收剑养气」，剑锋所指，清风先至。",
+      "voice_line": "“收剑养气在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -523,6 +577,8 @@
       "effect_value": 6,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-spell-05.jpg",
+      "lore": "霜松剑坪门下所藏灵符法术「剑意护身」，剑锋所指，清风先至。",
+      "voice_line": "“剑意护身在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -543,6 +599,8 @@
       "effect_value": 7,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-spell-06.jpg",
+      "lore": "霜松剑坪门下所藏灵符法术「落霞连斩」，剑锋所指，清风先至。",
+      "voice_line": "“落霞连斩在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -563,6 +621,8 @@
       "effect_value": 8,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-spell-07.jpg",
+      "lore": "霜松剑坪门下所藏灵符法术「万竹听风」，剑锋所指，清风先至。",
+      "voice_line": "“万竹听风在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -583,6 +643,8 @@
       "effect_value": 9,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-spell-08.jpg",
+      "lore": "霜松剑坪门下所藏灵符法术「太清归一」，剑锋所指，清风先至。",
+      "voice_line": "“太清归一在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -603,6 +665,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-relic-01.jpg",
+      "lore": "霜松剑坪门下所藏随身法器「青竹剑匣」，剑锋所指，清风先至。",
+      "voice_line": "“青竹剑匣在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -623,6 +687,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-f01-relic-02.jpg",
+      "lore": "霜松剑坪门下所藏随身法器「松纹桃木剑」，剑锋所指，清风先至。",
+      "voice_line": "“松纹桃木剑在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -643,6 +709,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-01.jpg",
+      "lore": "云台符阁传人所藏灵侍「朱砂符童」，朱砂落纸，灵韵立生。",
+      "voice_line": "“朱砂符童在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -663,6 +731,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-02.jpg",
+      "lore": "云台符阁传人所藏灵侍「摇铃小师妹」，朱砂落纸，灵韵立生。",
+      "voice_line": "“摇铃小师妹在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -683,6 +753,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-03.jpg",
+      "lore": "云台符阁传人所藏灵侍「巡山纸鹤」，朱砂落纸，灵韵立生。",
+      "voice_line": "“巡山纸鹤在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -703,6 +775,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-04.jpg",
+      "lore": "云台符阁传人所藏灵侍「抱符灵狐」，朱砂落纸，灵韵立生。",
+      "voice_line": "“抱符灵狐在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -723,6 +797,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-05.jpg",
+      "lore": "云台符阁传人所藏灵侍「云笺使者」，朱砂落纸，灵韵立生。",
+      "voice_line": "“云笺使者在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -743,6 +819,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-06.jpg",
+      "lore": "云台符阁传人所藏灵侍「墨眉判官」，朱砂落纸，灵韵立生。",
+      "voice_line": "“墨眉判官在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -763,6 +841,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-07.jpg",
+      "lore": "云台符阁传人所藏灵侍「灯穗小仙」，朱砂落纸，灵韵立生。",
+      "voice_line": "“灯穗小仙在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -783,6 +863,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-08.jpg",
+      "lore": "云台符阁传人所藏灵侍「执印玄龟」，朱砂落纸，灵韵立生。",
+      "voice_line": "“执印玄龟在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -803,6 +885,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-09.jpg",
+      "lore": "云台符阁传人所藏灵侍「纸甲卫士」，朱砂落纸，灵韵立生。",
+      "voice_line": "“纸甲卫士在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -823,6 +907,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-10.jpg",
+      "lore": "云台符阁传人所藏灵侍「踏罡符师」，朱砂落纸，灵韵立生。",
+      "voice_line": "“踏罡符师在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -843,6 +929,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-11.jpg",
+      "lore": "云台符阁传人所藏灵侍「镇岳符将」，朱砂落纸，灵韵立生。",
+      "voice_line": "“镇岳符将在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -863,6 +951,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-12.jpg",
+      "lore": "云台符阁传人所藏灵侍「星斗铃灵」，朱砂落纸，灵韵立生。",
+      "voice_line": "“星斗铃灵在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -883,6 +973,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-minion-13.jpg",
+      "lore": "戴圆金眼镜的天书守卷人，每一局精彩拆招都会记进竹简。",
+      "voice_line": "“此招甚妙，容我记上一笔！”",
       "max_copies": 1,
       "combat_bonus": 0
     },
@@ -903,6 +995,8 @@
       "effect_value": 1,
       "summon_token": "token-02",
       "art_path": "cards/art/collectible-f02-minion-14.jpg",
+      "lore": "紫府符宗执掌玉印，落印之处百邪退散。",
+      "voice_line": "“玉印镇坛，万符听令！”",
       "max_copies": 1,
       "combat_bonus": 0
     },
@@ -923,6 +1017,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-spell-01.jpg",
+      "lore": "云台符阁传人所藏灵符法术「引雷符」，朱砂落纸，灵韵立生。",
+      "voice_line": "“引雷符在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -943,6 +1039,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-spell-02.jpg",
+      "lore": "云台符阁传人所藏灵符法术「护心符」，朱砂落纸，灵韵立生。",
+      "voice_line": "“护心符在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -959,10 +1057,12 @@
       "durability": 0,
       "taunt": false,
       "rush": false,
-      "effect": "damage",
+      "effect": "shield_break",
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-spell-03.jpg",
+      "lore": "云台符阁传人所藏灵符法术「缚灵符」，朱砂落纸，灵韵立生。",
+      "voice_line": "“缚灵符在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -983,6 +1083,8 @@
       "effect_value": 5,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-spell-04.jpg",
+      "lore": "云台符阁传人所藏灵符法术「清净符」，朱砂落纸，灵韵立生。",
+      "voice_line": "“清净符在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1003,6 +1105,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-spell-05.jpg",
+      "lore": "云台符阁传人所藏灵符法术「纸鹤传书」，朱砂落纸，灵韵立生。",
+      "voice_line": "“纸鹤传书在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1019,10 +1123,12 @@
       "durability": 0,
       "taunt": false,
       "rush": false,
-      "effect": "damage",
-      "effect_value": 7,
+      "effect": "copy_last_spell",
+      "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-spell-06.jpg",
+      "lore": "借用玄镜映法之理，化敌之术为己用，乃符师最令对手头疼的奇招。",
+      "voice_line": "“借你一招，原样奉还！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1043,6 +1149,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-spell-07.jpg",
+      "lore": "云台符阁传人所藏灵符法术「五雷正法」，朱砂落纸，灵韵立生。",
+      "voice_line": "“五雷正法在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1063,6 +1171,8 @@
       "effect_value": 9,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-spell-08.jpg",
+      "lore": "云台符阁传人所藏灵符法术「太极封阵」，朱砂落纸，灵韵立生。",
+      "voice_line": "“太极封阵在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1083,6 +1193,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-relic-01.jpg",
+      "lore": "云台符阁传人所藏随身法器「朱砂符笔」，朱砂落纸，灵韵立生。",
+      "voice_line": "“朱砂符笔在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1103,6 +1215,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-f02-relic-02.jpg",
+      "lore": "云台符阁传人所藏随身法器「星纹法铃」，朱砂落纸，灵韵立生。",
+      "voice_line": "“星纹法铃在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1123,6 +1237,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-01.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「采露药童」，温火炼药，济世回春。",
+      "voice_line": "“采露药童在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1143,6 +1259,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-02.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「小炉灵」，温火炼药，济世回春。",
+      "voice_line": "“小炉灵在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1163,6 +1281,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-03.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「白眉药师」，温火炼药，济世回春。",
+      "voice_line": "“白眉药师在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1183,6 +1303,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-04.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「抱罐小熊」，温火炼药，济世回春。",
+      "voice_line": "“抱罐小熊在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1203,6 +1325,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-05.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「青瓷丹灵」，温火炼药，济世回春。",
+      "voice_line": "“青瓷丹灵在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1223,6 +1347,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-06.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「灵芝小仙」，温火炼药，济世回春。",
+      "voice_line": "“灵芝小仙在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1243,6 +1369,8 @@
       "effect_value": 1,
       "summon_token": "token-07",
       "art_path": "cards/art/collectible-f03-minion-07.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「背篓药婆」，温火炼药，济世回春。",
+      "voice_line": "“背篓药婆在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1263,6 +1391,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-08.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「护炉石傀」，温火炼药，济世回春。",
+      "voice_line": "“护炉石傀在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1283,6 +1413,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-09.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「百草鹿」，温火炼药，济世回春。",
+      "voice_line": "“百草鹿在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1303,6 +1435,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-10.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「流火丹侍」，温火炼药，济世回春。",
+      "voice_line": "“流火丹侍在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1323,6 +1457,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-11.jpg",
+      "lore": "腰悬大葫芦的醉仙，逢年过节必给全桌道友添酒助兴。",
+      "voice_line": "“先干一杯，血条交给我兜底！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1343,6 +1479,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-12.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「云顶丹鹤」，温火炼药，济世回春。",
+      "voice_line": "“云顶丹鹤在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1363,6 +1501,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-minion-13.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「九转炉君」，温火炼药，济世回春。",
+      "voice_line": "“九转炉君在此，请道友接招！”",
       "max_copies": 1,
       "combat_bonus": 0
     },
@@ -1383,6 +1523,8 @@
       "effect_value": 1,
       "summon_token": "token-02",
       "art_path": "cards/art/collectible-f03-minion-14.jpg",
+      "lore": "竹海丹房一脉所藏灵侍「长生丹祖」，温火炼药，济世回春。",
+      "voice_line": "“长生丹祖在此，请道友接招！”",
       "max_copies": 1,
       "combat_bonus": 0
     },
@@ -1403,6 +1545,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-spell-01.jpg",
+      "lore": "竹海丹房一脉所藏灵符法术「回春露」，温火炼药，济世回春。",
+      "voice_line": "“回春露在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1423,6 +1567,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-spell-02.jpg",
+      "lore": "竹海丹房一脉所藏灵符法术「培元丹」，温火炼药，济世回春。",
+      "voice_line": "“培元丹在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1443,6 +1589,8 @@
       "effect_value": 5,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-spell-03.jpg",
+      "lore": "竹海丹房一脉所藏灵符法术「清毒散」，温火炼药，济世回春。",
+      "voice_line": "“清毒散在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1463,6 +1611,8 @@
       "effect_value": 5,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-spell-04.jpg",
+      "lore": "竹海丹房一脉所藏灵符法术「引炉火」，温火炼药，济世回春。",
+      "voice_line": "“引炉火在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1483,6 +1633,8 @@
       "effect_value": 7,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-spell-05.jpg",
+      "lore": "竹海丹房一脉所藏灵符法术「百草同心」，温火炼药，济世回春。",
+      "voice_line": "“百草同心在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1503,6 +1655,8 @@
       "effect_value": 8,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-spell-06.jpg",
+      "lore": "竹海丹房一脉所藏灵符法术「玉液还灵」，温火炼药，济世回春。",
+      "voice_line": "“玉液还灵在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1523,6 +1677,8 @@
       "effect_value": 8,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-spell-07.jpg",
+      "lore": "竹海丹房一脉所藏灵符法术「三昧丹火」，温火炼药，济世回春。",
+      "voice_line": "“三昧丹火在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1539,10 +1695,12 @@
       "durability": 0,
       "taunt": false,
       "rush": false,
-      "effect": "heal_team",
-      "effect_value": 10,
+      "effect": "rebirth_blessing",
+      "effect_value": 5,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-spell-08.jpg",
+      "lore": "九转回生印，令己方全员焕发生机并留存护身回生之力。",
+      "voice_line": "“九转归元，生生不息！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1563,6 +1721,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-relic-01.jpg",
+      "lore": "竹海丹房一脉所藏随身法器「玉葫芦」，温火炼药，济世回春。",
+      "voice_line": "“玉葫芦在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1583,6 +1743,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-f03-relic-02.jpg",
+      "lore": "竹海丹房一脉所藏随身法器「三足青炉」，温火炼药，济世回春。",
+      "voice_line": "“三足青炉在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1603,6 +1765,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-01.jpg",
+      "lore": "山间游历奇客所藏灵侍「青石小龟」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“青石小龟在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1623,6 +1787,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-02.jpg",
+      "lore": "山间游历奇客所藏灵侍「桃花狸」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“桃花狸在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1643,6 +1809,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-03.jpg",
+      "lore": "山间游历奇客所藏灵侍「送信雀」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“送信雀在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1663,6 +1831,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-04.jpg",
+      "lore": "山间游历奇客所藏灵侍「竹篓小狸」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“竹篓小狸在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1683,6 +1853,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-05.jpg",
+      "lore": "山间游历奇客所藏灵侍「赶集小道」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“赶集小道在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1703,6 +1875,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-06.jpg",
+      "lore": "山间游历奇客所藏灵侍「山门石灵」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“山门石灵在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1723,6 +1897,8 @@
       "effect_value": 1,
       "summon_token": "token-07",
       "art_path": "cards/art/collectible-neutral-minion-07.jpg",
+      "lore": "山间游历奇客所藏灵侍「云朵绵羊」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“云朵绵羊在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1743,6 +1919,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-08.jpg",
+      "lore": "山间游历奇客所藏灵侍「灯笼团子」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“灯笼团子在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1763,6 +1941,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-09.jpg",
+      "lore": "山间游历奇客所藏灵侍「护院木偶」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“护院木偶在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1783,6 +1963,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-10.jpg",
+      "lore": "山间游历奇客所藏灵侍「寻宝小鼬」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“寻宝小鼬在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1803,6 +1985,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-11.jpg",
+      "lore": "山间游历奇客所藏灵侍「太极小熊」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“太极小熊在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1823,6 +2007,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-12.jpg",
+      "lore": "山间游历奇客所藏灵侍「荷叶青蛙」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“荷叶青蛙在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1843,6 +2029,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-13.jpg",
+      "lore": "山间游历奇客所藏灵侍「月桂玉兔」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“月桂玉兔在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1863,6 +2051,8 @@
       "effect_value": 1,
       "summon_token": "token-02",
       "art_path": "cards/art/collectible-neutral-minion-14.jpg",
+      "lore": "山间游历奇客所藏灵侍「河灯水灵」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“河灯水灵在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1883,6 +2073,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-15.jpg",
+      "lore": "山间游历奇客所藏灵侍「守桥老翁」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“守桥老翁在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1903,6 +2095,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-16.jpg",
+      "lore": "山间游历奇客所藏灵侍「巡夜小虎」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“巡夜小虎在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1923,6 +2117,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-17.jpg",
+      "lore": "山间游历奇客所藏灵侍「云海幼龙」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“云海幼龙在此，请道友接招！”",
       "max_copies": 1,
       "combat_bonus": 0
     },
@@ -1943,6 +2139,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-minion-18.jpg",
+      "lore": "山间游历奇客所藏灵侍「镇山灵狮」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“镇山灵狮在此，请道友接招！”",
       "max_copies": 1,
       "combat_bonus": 0
     },
@@ -1963,6 +2161,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-01.jpg",
+      "lore": "山间游历奇客所藏灵符法术「灵气吐纳」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“灵气吐纳在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -1983,6 +2183,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-02.jpg",
+      "lore": "山间游历奇客所藏灵符法术「投桃报李」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“投桃报李在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2003,6 +2205,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-03.jpg",
+      "lore": "山间游历奇客所藏灵符法术「引路灯」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“引路灯在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2023,6 +2227,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-04.jpg",
+      "lore": "山间游历奇客所藏灵符法术「竹叶传声」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“竹叶传声在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2043,6 +2249,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-05.jpg",
+      "lore": "山间游历奇客所藏灵符法术「云开见月」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“云开见月在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2063,6 +2271,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-06.jpg",
+      "lore": "山间游历奇客所藏灵符法术「回风拂尘」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“回风拂尘在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2083,6 +2293,8 @@
       "effect_value": 6,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-07.jpg",
+      "lore": "山间游历奇客所藏灵符法术「山泉洗心」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“山泉洗心在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2103,6 +2315,8 @@
       "effect_value": 5,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-08.jpg",
+      "lore": "山间游历奇客所藏灵符法术「相逢赠礼」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“相逢赠礼在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2123,6 +2337,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-09.jpg",
+      "lore": "山间游历奇客所藏灵符法术「天降灵雨」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“天降灵雨在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2143,6 +2359,8 @@
       "effect_value": 7,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-10.jpg",
+      "lore": "山间游历奇客所藏灵符法术「仙音入梦」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“仙音入梦在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2163,6 +2381,8 @@
       "effect_value": 7,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-11.jpg",
+      "lore": "山间游历奇客所藏灵符法术「斗转星移」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“斗转星移在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2183,6 +2403,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-spell-12.jpg",
+      "lore": "山间游历奇客所藏灵符法术「万象归宁」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“万象归宁在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2203,6 +2425,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-relic-01.jpg",
+      "lore": "山间游历奇客所藏随身法器「竹叶护符」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“竹叶护符在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2223,6 +2447,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-relic-02.jpg",
+      "lore": "山间游历奇客所藏随身法器「桃木如意」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“桃木如意在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2243,6 +2469,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-relic-03.jpg",
+      "lore": "山间游历奇客所藏随身法器「青瓷香炉」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“青瓷香炉在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2263,6 +2491,8 @@
       "effect_value": 3,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-relic-04.jpg",
+      "lore": "山间游历奇客所藏随身法器「玉珠手串」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“玉珠手串在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2283,6 +2513,8 @@
       "effect_value": 4,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-relic-05.jpg",
+      "lore": "山间游历奇客所藏随身法器「云纹罗盘」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“云纹罗盘在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2303,6 +2535,8 @@
       "effect_value": 2,
       "summon_token": "",
       "art_path": "cards/art/collectible-neutral-relic-06.jpg",
+      "lore": "山间游历奇客所藏随身法器「葫芦灯」，偶遇牌桌，顺手助阵。",
+      "voice_line": "“葫芦灯在此，请道友接招！”",
       "max_copies": 2,
       "combat_bonus": 0
     },
@@ -2323,6 +2557,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-01.jpg",
+      "lore": "符阵召来灵影所藏灵侍「竹剑残影」，随召即现，护主不辞。",
+      "voice_line": "“竹剑残影在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2343,6 +2579,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-02.jpg",
+      "lore": "符阵召来灵影所藏灵侍「护身纸人」，随召即现，护主不辞。",
+      "voice_line": "“护身纸人在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2363,6 +2601,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-03.jpg",
+      "lore": "符阵召来灵影所藏灵侍「灵火团」，随召即现，护主不辞。",
+      "voice_line": "“灵火团在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2383,6 +2623,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-04.jpg",
+      "lore": "符阵召来灵影所藏灵侍「青木芽灵」，随召即现，护主不辞。",
+      "voice_line": "“青木芽灵在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2403,6 +2645,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-05.jpg",
+      "lore": "符阵召来灵影所藏灵侍「小雷灵」，随召即现，护主不辞。",
+      "voice_line": "“小雷灵在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2423,6 +2667,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-06.jpg",
+      "lore": "符阵召来灵影所藏灵侍「丹炉火童」，随召即现，护主不辞。",
+      "voice_line": "“丹炉火童在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2443,6 +2689,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-07.jpg",
+      "lore": "符阵召来灵影所藏灵侍「云中小鹤」，随召即现，护主不辞。",
+      "voice_line": "“云中小鹤在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2463,6 +2711,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-08.jpg",
+      "lore": "符阵召来灵影所藏灵侍「桃花小妖」，随召即现，护主不辞。",
+      "voice_line": "“桃花小妖在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2483,6 +2733,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-09.jpg",
+      "lore": "符阵召来灵影所藏灵侍「召来石卫」，随召即现，护主不辞。",
+      "voice_line": "“召来石卫在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2503,6 +2755,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-10.jpg",
+      "lore": "符阵召来灵影所藏灵侍「太极纸虎」，随召即现，护主不辞。",
+      "voice_line": "“太极纸虎在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2523,6 +2777,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-11.jpg",
+      "lore": "符阵召来灵影所藏灵侍「药香灵蝶」，随召即现，护主不辞。",
+      "voice_line": "“药香灵蝶在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2543,6 +2799,8 @@
       "effect_value": 0,
       "summon_token": "",
       "art_path": "cards/art/token-12.jpg",
+      "lore": "符阵召来灵影所藏灵侍「星砂灯灵」，随召即现，护主不辞。",
+      "voice_line": "“星砂灯灵在此，请道友接招！”",
       "max_copies": 0,
       "combat_bonus": 0
     },
@@ -2563,6 +2821,8 @@
       "effect_value": 1,
       "summon_token": "",
       "art_path": "cards/art/system-compensation-01.jpg",
+      "lore": "后手道友专享的借气灵符，零耗即引一缕天地灵气抢占先机。",
+      "voice_line": "“借得清风一缕，先手何惧！”",
       "max_copies": 0,
       "combat_bonus": 0
     }

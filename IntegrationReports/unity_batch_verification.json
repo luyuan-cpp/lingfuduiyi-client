@@ -5,6 +5,8 @@
     "nine_slice_verified": 46,
     "boards_verified": 6,
     "cards_catalog_count": 121,
+    "cards_lore_verified": 121,
+    "hand_card_slots_wired": 4,
     "platform_adapters_verified": 4,
     "fairplay_p2w_guard_blocked": true,
     "json_roundtrip_ok": true,

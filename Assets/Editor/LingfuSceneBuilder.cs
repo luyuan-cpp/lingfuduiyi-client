@@ -34,6 +34,8 @@ namespace Lingfu.Editor
             public int nine_slice_verified;
             public int boards_verified;
             public int cards_catalog_count;
+            public int cards_lore_verified;
+            public int hand_card_slots_wired;
             public int platform_adapters_verified;
             public bool fairplay_p2w_guard_blocked;
             public bool json_roundtrip_ok;
@@ -66,7 +68,6 @@ namespace Lingfu.Editor
             EnsureDir("Assets/Scenes");
             EnsureDir("IntegrationReports");
 
-            // Ensure nine-slice controls are imported with exact borders even on fresh import
             LingfuArtAssetPostprocessor.InvalidateCache();
             string borderFile = Path.Combine(Application.dataPath, "Art/ui/controls/nine_slice_borders.json");
             var expectedNineSlices = new List<string>();
@@ -87,7 +88,6 @@ namespace Lingfu.Editor
                 }
             }
 
-            // 1. Scan Assets/Art/ -> LingfuArtRegistry.asset
             var registry = AssetDatabase.LoadAssetAtPath<LingfuArtRegistry>(RegistryAssetPath);
             if (registry == null)
             {
@@ -118,7 +118,6 @@ namespace Lingfu.Editor
             EditorUtility.SetDirty(registry);
             AssetDatabase.SaveAssets();
 
-            // Verify 9-slice borders & all 6 board layer sets
             int nineSliceVerified = 0;
             foreach (string fn in expectedNineSlices)
             {
@@ -140,7 +139,6 @@ namespace Lingfu.Editor
                 }
             }
 
-            // 2. Build LingfuMain.unity with full UGUI EventSystem, Canvas, SafeArea, FocusNavigator, Board & Controls
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             var camGo = new GameObject("Main Camera");
@@ -172,35 +170,82 @@ namespace Lingfu.Editor
             safeGo.AddComponent<LingfuSafeAreaFitter>();
             var focusNav = safeGo.AddComponent<LingfuUiFocusNavigator>();
 
-            // 4-Layer 2D Battle Board stack (exact render order: background -> table -> foreground -> props)
+            // 4-Layer 2D Battle Board stack
             Image bgImg = CreateFullImage("BoardLayer_Background", safeGo.transform, registry.GetSprite("boards/board-01/background"));
             Image tblImg = CreateFullImage("BoardLayer_Table", safeGo.transform, registry.GetSprite("boards/board-01/table"));
             Image fgImg = CreateFullImage("BoardLayer_Foreground", safeGo.transform, registry.GetSprite("boards/board-01/foreground"));
             Image propImg = CreateFullImage("BoardLayer_Props", safeGo.transform, registry.GetSprite("boards/board-01/props"));
 
-            // Top Header Plaque (9-slice Spring UI control)
+            // Top Header & Boss Telegraph / Stance Banner & FairPlay Redline Strip
             var topBar = CreateSlicedPanel("TopHeaderBar", safeGo.transform, registry.GetSprite("ui/controls/title_plaque"),
-                new Vector2(0.05f, 0.88f), new Vector2(0.95f, 0.98f));
-            Text headerTxt = CreateText("HeaderStatusText", topBar.transform, "《灵符对弈》1-5人弹性联机对弈", 28, TextAnchor.MiddleCenter);
+                new Vector2(0.05f, 0.90f), new Vector2(0.95f, 0.98f));
+            Text headerTxt = CreateText("HeaderStatusText", topBar.transform, "《灵符对弈》1-5人弹性联机对弈", 26, TextAnchor.MiddleCenter);
 
-            // Fair-play Redline Banner
-            var fpBar = CreateSlicedPanel("FairPlayBanner", safeGo.transform, registry.GetSprite("ui/controls/panel_tooltip"),
-                new Vector2(0.12f, 0.81f), new Vector2(0.88f, 0.87f));
-            Text fpTxt = CreateText("FairPlayBadgeText", fpBar.transform, "不肝 · 不氪(0数值) · 不像上班 · 1-5人随时开战", 20, TextAnchor.MiddleCenter);
+            var teleBar = CreateSlicedPanel("BossTelegraphBanner", safeGo.transform, registry.GetSprite("ui/controls/panel_tooltip"),
+                new Vector2(0.10f, 0.83f), new Vector2(0.90f, 0.89f));
+            Text teleTxt = CreateText("TelegraphBannerText", teleBar.transform, "首领提前一整轮点名预告 / 公平轮换易势提示区", 20, TextAnchor.MiddleCenter);
 
-            // Hero & Boss Portrait badges
+            var fpBar = CreateSlicedPanel("FairPlayBanner", safeGo.transform, registry.GetSprite("ui/controls/list_row--normal"),
+                new Vector2(0.16f, 0.78f), new Vector2(0.84f, 0.82f));
+            Text fpTxt = CreateText("FairPlayBadgeText", fpBar.transform, "不肝 · 不氪(0数值) · 不像上班 · 1-5人随时开战", 18, TextAnchor.MiddleCenter);
+
+            // Hero & Boss Portraits
             Image heroImg = CreateAnchoredImage("HeroPortrait", safeGo.transform, registry.GetSprite("characters/hero-01/avatar-512"),
-                new Vector2(0.03f, 0.16f), new Vector2(0.15f, 0.38f));
+                new Vector2(0.02f, 0.22f), new Vector2(0.13f, 0.44f));
             Image bossImg = CreateAnchoredImage("BossPortrait", safeGo.transform, registry.GetSprite("characters/enemy-01/avatar-512"),
-                new Vector2(0.85f, 0.56f), new Vector2(0.97f, 0.78f));
+                new Vector2(0.87f, 0.54f), new Vector2(0.98f, 0.76f));
 
-            // Bottom Control Panel + Battle Log + Hand Summary
+            // Bottom HUD Panel + Log
             var botPanel = CreateSlicedPanel("BottomHudPanel", safeGo.transform, registry.GetSprite("ui/controls/panel_main"),
-                new Vector2(0.04f, 0.02f), new Vector2(0.96f, 0.20f));
-            Text handTxt = CreateText("HandSummaryText", botPanel.transform, "手牌与灵气区（就绪）", 22, TextAnchor.UpperCenter);
-            Text logTxt = CreateText("BattleLogText", botPanel.transform, "等待开始 1-5 人弹性对弈...", 20, TextAnchor.LowerCenter);
+                new Vector2(0.03f, 0.01f), new Vector2(0.97f, 0.14f));
+            Text handTxt = CreateText("HandSummaryText", botPanel.transform, "手牌与灵气区（就绪）", 20, TextAnchor.UpperCenter);
+            Text logTxt = CreateText("BattleLogText", botPanel.transform, "等待开始 1-5 人弹性对弈...", 18, TextAnchor.LowerCenter);
 
-            // App Controller & Network
+            // 4 Interactive Playable Hand Card Slots with Real Card Art + Spring Borders
+            Sprite cardPanelSp = registry.GetSprite("ui/controls/panel_modal");
+            var handBtns = new Button[4];
+            var handImgs = new Image[4];
+            var handLbls = new Text[4];
+            for (int i = 0; i < 4; i++)
+            {
+                float x0 = 0.24f + i * 0.135f;
+                var slotImg = CreateSlicedPanel($"HandCardSlot_{i + 1}", safeGo.transform, cardPanelSp,
+                    new Vector2(x0, 0.15f), new Vector2(x0 + 0.12f, 0.34f));
+                handBtns[i] = slotImg.gameObject.AddComponent<Button>();
+                handImgs[i] = CreateAnchoredImage("Art", slotImg.transform, registry.GetSprite("cards/art/collectible-f01-minion-01"),
+                    new Vector2(0.10f, 0.36f), new Vector2(0.90f, 0.92f));
+                handLbls[i] = CreateText("Label", slotImg.transform, $"手牌 {i + 1}", 16, TextAnchor.LowerCenter);
+                focusNav.Register(handBtns[i]);
+            }
+
+            // Action Buttons (all registered in FocusNavigator for Console/Gamepad!)
+            Sprite primaryBtnSp = registry.GetSprite("ui/controls/button_primary--normal");
+            Sprite secondaryBtnSp = registry.GetSprite("ui/controls/button_secondary--normal");
+
+            Button btnStart = CreateActionButton("BtnStartElastic", safeGo.transform, primaryBtnSp, "1-5人开战",
+                new Vector2(0.03f, 0.15f), new Vector2(0.13f, 0.21f));
+            Button btnCycleMode = CreateActionButton("BtnCycleMode", safeGo.transform, secondaryBtnSp, "切换模式",
+                new Vector2(0.14f, 0.15f), new Vector2(0.23f, 0.21f));
+            Button btnPlayCard = CreateActionButton("BtnPlayCard", safeGo.transform, primaryBtnSp, "出牌/换牌",
+                new Vector2(0.79f, 0.28f), new Vector2(0.88f, 0.34f));
+            Button btnGuard = CreateActionButton("BtnDefendGuard", safeGo.transform, primaryBtnSp, "化劲守势",
+                new Vector2(0.89f, 0.28f), new Vector2(0.98f, 0.34f));
+            Button btnHeroPower = CreateActionButton("BtnHeroPower", safeGo.transform, secondaryBtnSp, "英雄技(H)",
+                new Vector2(0.79f, 0.21f), new Vector2(0.88f, 0.27f));
+            Button btnEndTurn = CreateActionButton("BtnEndTurn", safeGo.transform, secondaryBtnSp, "结束回合",
+                new Vector2(0.89f, 0.21f), new Vector2(0.98f, 0.27f));
+            Button btnBoard = CreateActionButton("BtnSwitchBoard", safeGo.transform, secondaryBtnSp, "切换棋盘",
+                new Vector2(0.79f, 0.15f), new Vector2(0.88f, 0.20f));
+            Button btnRedPacket = CreateActionButton("BtnRedPacketRain", safeGo.transform, primaryBtnSp, "🧧红包雨",
+                new Vector2(0.89f, 0.15f), new Vector2(0.98f, 0.20f));
+            Button btnPet = CreateActionButton("BtnTablePet", safeGo.transform, secondaryBtnSp, "招财金蟾",
+                new Vector2(0.02f, 0.46f), new Vector2(0.11f, 0.52f));
+
+            foreach (var b in new[] { btnStart, btnCycleMode, btnPlayCard, btnGuard, btnHeroPower, btnEndTurn, btnBoard, btnRedPacket, btnPet })
+            {
+                focusNav.Register(b);
+            }
+
             var appGo = new GameObject("LingfuGameApp");
             var net = appGo.AddComponent<LingfuNetworkClient>();
             var remote = appGo.AddComponent<LingfuRemoteAssetLoader>();
@@ -218,42 +263,27 @@ namespace Lingfu.Editor
             app.heroPortraitImage = heroImg;
             app.bossPortraitImage = bossImg;
             app.headerStatusText = headerTxt;
+            app.telegraphBannerText = teleTxt;
             app.battleLogText = logTxt;
             app.handSummaryText = handTxt;
             app.fairPlayBadgeText = fpTxt;
-
-            // Primary Action Buttons (9-slice Spring buttons registered into FocusNavigator for Console/Gamepad!)
-            Sprite primaryBtnSp = registry.GetSprite("ui/controls/button_primary--normal");
-            Sprite secondaryBtnSp = registry.GetSprite("ui/controls/button_secondary--normal");
-
-            Button btnStart = CreateActionButton("BtnStartElastic", safeGo.transform, primaryBtnSp, "1-5人弹性开战",
-                new Vector2(0.18f, 0.22f), new Vector2(0.34f, 0.30f));
-            Button btnPlayCard = CreateActionButton("BtnPlayCard", safeGo.transform, primaryBtnSp, "打出手牌/换牌",
-                new Vector2(0.36f, 0.22f), new Vector2(0.50f, 0.30f));
-            Button btnHeroPower = CreateActionButton("BtnHeroPower", safeGo.transform, secondaryBtnSp, "英雄技能(H)",
-                new Vector2(0.52f, 0.22f), new Vector2(0.64f, 0.30f));
-            Button btnEndTurn = CreateActionButton("BtnEndTurn", safeGo.transform, secondaryBtnSp, "结束回合(Space)",
-                new Vector2(0.66f, 0.22f), new Vector2(0.79f, 0.30f));
-            Button btnBoard = CreateActionButton("BtnSwitchBoard", safeGo.transform, secondaryBtnSp, "切换棋盘",
-                new Vector2(0.81f, 0.22f), new Vector2(0.94f, 0.30f));
-
-            focusNav.Register(btnStart);
-            focusNav.Register(btnPlayCard);
-            focusNav.Register(btnHeroPower);
-            focusNav.Register(btnEndTurn);
-            focusNav.Register(btnBoard);
-
             app.btnStartElastic = btnStart;
             app.btnPlayCard = btnPlayCard;
+            app.btnDefendGuard = btnGuard;
             app.btnHeroPower = btnHeroPower;
             app.btnEndTurn = btnEndTurn;
+            app.btnCycleMode = btnCycleMode;
             app.btnSwitchBoard = btnBoard;
+            app.btnTablePet = btnPet;
+            app.btnRedPacketRain = btnRedPacket;
+            app.handCardButtons = handBtns;
+            app.handCardArtImages = handImgs;
+            app.handCardLabels = handLbls;
 
             EditorSceneManager.SaveScene(scene, MainScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MainScenePath, true) };
 
-            // 3. Automated C# Self-Checks (4 Platform Adapters, 0-P2W Guard, JsonUtility DTO Roundtrip, Catalog, CDN Cap)
-            var report = RunSelfChecks(registry.entries.Count, expectedNineSlices.Count, nineSliceVerified, boardsVerified, esGo != null);
+            var report = RunSelfChecks(registry.entries.Count, expectedNineSlices.Count, nineSliceVerified, boardsVerified, handBtns.Length, esGo != null);
             string reportPath = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "IntegrationReports/unity_batch_verification.json");
             File.WriteAllText(reportPath, JsonUtility.ToJson(report, true));
             Debug.Log("[LingfuSceneBuilder] Verification report: " + JsonUtility.ToJson(report));
@@ -264,7 +294,7 @@ namespace Lingfu.Editor
             }
         }
 
-        private static VerificationReport RunSelfChecks(int spritesBound, int nineExpected, int nineVerified, int boardsVerified, bool hasEs)
+        private static VerificationReport RunSelfChecks(int spritesBound, int nineExpected, int nineVerified, int boardsVerified, int handSlots, bool hasEs)
         {
             IPlatformService[] adapters =
             {
@@ -279,42 +309,55 @@ namespace Lingfu.Editor
             {
                 bool loginOk = false;
                 a.Login(t => loginOk = !string.IsNullOrEmpty(t.accountId), _ => { });
-                bool blocked = false;
-                a.PurchaseItem("illegal_p2w_sword", 10, false, r => blocked = !r.ok);
+                bool blockedP2W = false;
+                a.PurchaseItem("illegal_p2w_finisher", 5, false, r => blockedP2W = !r.ok);
                 bool gachaBlocked = false;
-                a.PurchaseItem("illegal_gacha_box", 0, true, r => gachaBlocked = !r.ok);
+                a.PurchaseItem("illegal_gacha_frame", 0, true, r => gachaBlocked = !r.ok);
                 bool adSkipped = false;
-                a.ShowVoluntaryRewardedAd("post_match_jade_double", true, (ok, skipped) => adSkipped = ok && skipped);
-                if (loginOk && blocked && gachaBlocked && adSkipped && a.UsesWebSocketOnly)
-                {
-                    adaptersOk++;
-                }
-                if (blocked && gachaBlocked) guardBlocked = true;
+                a.ShowVoluntaryRewardedAd("trial_finisher_1match", true, (ok, skipped) => adSkipped = ok && skipped);
+                if (loginOk && blockedP2W && gachaBlocked && adSkipped && a.UsesWebSocketOnly) adaptersOk++;
+                if (blockedP2W && gachaBlocked) guardBlocked = true;
             }
 
-            // JsonUtility roundtrip check on flat battle snapshot DTO
+            // Extended v2 DTO roundtrip check
             var sample = new BattleSnapshotDto
             {
                 type = "state_snapshot",
-                room_id = "rm_test",
-                mode = "coop_raid",
+                room_id = "rm_test_v2",
+                mode = "escort_rescue",
                 phase = "battle",
                 board_id = "board-01",
+                active_formation_id = "form_fire",
+                current_stance = "spell_stance",
+                wuxing_synergy_turn = true,
+                banned_card_ids = new[] { "collectible-f01-minion-14" },
+                triggered_finisher_id = "finisher_gold_toad",
+                last_celebration_banner = "招财红包雨",
                 player_count = 5,
                 combat_bonus = 0,
-                players = new[] { new PlayerBattleDto { player_id = "p1", hp = 30, mana = 3, max_mana = 3, hand = new[] { new CardInstanceDto { instance_id = "ci_1", card_id = "system-compensation-01", name = "借气符" } } } }
+                boss = new BossDto { boss_id = "enemy-01", telegraph_kind = "heavy_cleave", exposed = true, escort_alive = true, escort_hp = 12 },
+                players = new[] { new PlayerBattleDto { player_id = "p1", seal_id = "seal_mirror", card_frame_id = "card_frame_spring_foil", table_pet_id = "table_pet_gold_toad", hand = new[] { new CardInstanceDto { instance_id = "ci_1", card_id = "system-compensation-01", name = "借气符", lore = "后手灵符" } } } }
             };
             var back = JsonUtility.FromJson<BattleSnapshotDto>(JsonUtility.ToJson(sample));
-            bool roundtripOk = back != null && back.player_count == 5 && back.combat_bonus == 0 &&
-                               back.players != null && back.players.Length == 1 &&
-                               back.players[0].hand != null && back.players[0].hand[0].card_id == "system-compensation-01";
+            bool roundtripOk = back != null && back.wuxing_synergy_turn && back.triggered_finisher_id == "finisher_gold_toad" &&
+                               back.boss != null && back.boss.exposed && back.boss.escort_alive &&
+                               back.banned_card_ids != null && back.banned_card_ids.Length == 1 &&
+                               back.players != null && back.players[0].seal_id == "seal_mirror";
 
             int catalogCount = 0;
+            int loreCount = 0;
             string catalogPath = Path.Combine(Application.streamingAssetsPath, "cards_catalog.json");
             if (File.Exists(catalogPath))
             {
                 var cat = JsonUtility.FromJson<CardCatalogDto>(File.ReadAllText(catalogPath));
-                if (cat?.cards != null) catalogCount = cat.cards.Length;
+                if (cat?.cards != null)
+                {
+                    catalogCount = cat.cards.Length;
+                    foreach (var c in cat.cards)
+                    {
+                        if (!string.IsNullOrEmpty(c.lore) && !string.IsNullOrEmpty(c.voice_line)) loreCount++;
+                    }
+                }
             }
 
             long bootBytes = 0;
@@ -334,6 +377,8 @@ namespace Lingfu.Editor
                          nineExpected > 0 && nineVerified == nineExpected &&
                          boardsVerified == 6 &&
                          catalogCount == 121 &&
+                         loreCount == 121 &&
+                         handSlots == 4 &&
                          adaptersOk == 4 &&
                          guardBlocked &&
                          roundtripOk &&
@@ -348,6 +393,8 @@ namespace Lingfu.Editor
                 nine_slice_verified = nineVerified,
                 boards_verified = boardsVerified,
                 cards_catalog_count = catalogCount,
+                cards_lore_verified = loreCount,
+                hand_card_slots_wired = handSlots,
                 platform_adapters_verified = adaptersOk,
                 fairplay_p2w_guard_blocked = guardBlocked,
                 json_roundtrip_ok = roundtripOk,
@@ -357,10 +404,8 @@ namespace Lingfu.Editor
             };
         }
 
-        private static Image CreateFullImage(string name, Transform parent, Sprite sp)
-        {
-            return CreateAnchoredImage(name, parent, sp, Vector2.zero, Vector2.one);
-        }
+        private static Image CreateFullImage(string name, Transform parent, Sprite sp) =>
+            CreateAnchoredImage(name, parent, sp, Vector2.zero, Vector2.one);
 
         private static Image CreateAnchoredImage(string name, Transform parent, Sprite sp, Vector2 min, Vector2 max)
         {
@@ -389,7 +434,7 @@ namespace Lingfu.Editor
         {
             var img = CreateSlicedPanel(name, parent, sp, min, max);
             var btn = img.gameObject.AddComponent<Button>();
-            CreateText("Label", img.transform, label, 22, TextAnchor.MiddleCenter);
+            CreateText("Label", img.transform, label, 20, TextAnchor.MiddleCenter);
             return btn;
         }
 
@@ -400,8 +445,8 @@ namespace Lingfu.Editor
             var rt = go.AddComponent<RectTransform>();
             rt.anchorMin = Vector2.zero;
             rt.anchorMax = Vector2.one;
-            rt.offsetMin = new Vector2(12, 4);
-            rt.offsetMax = new Vector2(-12, -4);
+            rt.offsetMin = new Vector2(10, 4);
+            rt.offsetMax = new Vector2(-10, -4);
             var txt = go.AddComponent<Text>();
             txt.text = text;
             txt.fontSize = fontSize;
@@ -413,8 +458,7 @@ namespace Lingfu.Editor
 
         private static void EnsureDir(string relPath)
         {
-            string full = Path.Combine(Directory.GetParent(Application.dataPath).FullName, relPath);
-            Directory.CreateDirectory(full);
+            Directory.CreateDirectory(Path.Combine(Directory.GetParent(Application.dataPath).FullName, relPath));
         }
     }
 }

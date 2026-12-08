@@ -2,7 +2,7 @@ using System;
 
 namespace Lingfu.Network
 {
-    // Strictly flat JsonUtility-compatible DTOs matching lf-lobby & lf-battle.
+    // Strictly flat JsonUtility-compatible DTOs matching lf-lobby & lf-battle (v2 with Xuanming tacticals & high-ROI 0-P2W cosmetics).
 
     [Serializable]
     public class LoginRequestDto
@@ -20,6 +20,16 @@ namespace Lingfu.Network
         public string faction;
         public string hero_id;
         public string[] card_ids;
+    }
+
+    [Serializable]
+    public class LoadoutPresetDto
+    {
+        public int slot;
+        public string name;
+        public string deck_id;
+        public string seal_id;
+        public string formation_id;
     }
 
     [Serializable]
@@ -54,8 +64,16 @@ namespace Lingfu.Network
         public string token;
         public int jade;
         public int dust;
+        public int rating;
         public bool ad_free_forever;
+        public int ad_week_remaining;
+        public bool light_card_active;
+        public int light_trial_remaining;
         public string active_deck_id;
+        public string active_seal_id;
+        public string active_formation_id;
+        public int active_loadout_slot;
+        public LoadoutPresetDto[] loadouts;
         public DeckDto[] decks;
         public string[] owned_items;
         public string active_pass_volume_id;
@@ -75,6 +93,8 @@ namespace Lingfu.Network
         public string boss_id;
         public string hero_id;
         public string deck_id;
+        public bool enable_prep;
+        public int ban_slots;
     }
 
     [Serializable]
@@ -110,6 +130,9 @@ namespace Lingfu.Network
         public int min_players;
         public int max_players;
         public string status;
+        public bool enable_prep;
+        public int ban_slots;
+        public string host_formation_id;
         public string battle_ws_url;
         public RoomMemberDto[] members;
         public PartyResonanceDto party_resonance;
@@ -149,6 +172,8 @@ namespace Lingfu.Network
         public bool can_attack;
         public string effect;
         public string art_path;
+        public string lore;
+        public string voice_line;
     }
 
     [Serializable]
@@ -160,6 +185,13 @@ namespace Lingfu.Network
         public string hero_name;
         public string hero_power_name;
         public bool hero_power_used;
+        public string seal_id;
+        public string formation_id;
+        public string card_frame_id;
+        public string finisher_id;
+        public string table_pet_id;
+        public bool prep_locked;
+        public bool guard_active;
         public bool is_ai;
         public bool connected;
         public int hp;
@@ -192,6 +224,12 @@ namespace Lingfu.Network
         public int shield;
         public int base_atk;
         public string intent;
+        public string telegraph_kind;
+        public string telegraph_target_id;
+        public bool exposed;
+        public bool escort_alive;
+        public int escort_hp;
+        public int escort_max_hp;
         public CardInstanceDto[] minions;
     }
 
@@ -212,8 +250,15 @@ namespace Lingfu.Network
         public string mode;
         public string phase;
         public string board_id;
+        public string active_formation_id;
+        public string current_stance;
+        public bool wuxing_synergy_turn;
+        public int ban_slots;
+        public string[] banned_card_ids;
         public string shared_board_theme;
         public string shared_fx_skin;
+        public string triggered_finisher_id;
+        public string last_celebration_banner;
         public string weekly_affix_name;
         public int turn_number;
         public string active_player_id;
@@ -238,6 +283,10 @@ namespace Lingfu.Network
         public string attacker_id;
         public string target_id;
         public string option_id;
+        public string seal_id;
+        public string formation_id;
+        public string[] ban_card_ids;
+        public string celebration_id;
     }
 
     [Serializable]
@@ -253,6 +302,8 @@ namespace Lingfu.Network
         public int attack;
         public int health;
         public string art_path;
+        public string lore;
+        public string voice_line;
         public int combat_bonus;
     }
 
