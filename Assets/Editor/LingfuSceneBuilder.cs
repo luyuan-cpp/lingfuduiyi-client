@@ -26,10 +26,24 @@ namespace Lingfu.Editor
         private class NineSliceTable { public NineSliceItem[] borders; }
 
         [Serializable]
+        private class FxAnimFrameJson { public int[] atlasRectTopLeft; public int durationMs; }
+        [Serializable]
+        private class FxAnimJson
+        {
+            public string name;
+            public int[] atlasCanvas;
+            public bool loop;
+            public FxAnimFrameJson[] frames;
+        }
+
+        [Serializable]
         private class VerificationReport
         {
             public bool ok;
             public int total_sprites_bound;
+            public int fx_clips_bound;
+            public int ui_tabs_wired;
+            public bool fx_animator_wired;
             public int nine_slice_expected;
             public int nine_slice_verified;
             public int boards_verified;
@@ -95,6 +109,7 @@ namespace Lingfu.Editor
                 AssetDatabase.CreateAsset(registry, RegistryAssetPath);
             }
             registry.entries.Clear();
+            registry.fxClips.Clear();
 
             string[] guids = AssetDatabase.FindAssets("t:Sprite", new[] { "Assets/Art" });
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -113,6 +128,8 @@ namespace Lingfu.Editor
                     registry.entries.Add(new ArtSpriteEntry { key = key, sprite = sp });
                 }
             }
+            registry.RebuildIndex();
+            BakeFxClips(registry);
             registry.RebuildIndex();
             registry.fallbackSprite = registry.GetSprite("ui/controls/panel_main");
             EditorUtility.SetDirty(registry);
@@ -176,18 +193,36 @@ namespace Lingfu.Editor
             Image fgImg = CreateFullImage("BoardLayer_Foreground", safeGo.transform, registry.GetSprite("boards/board-01/foreground"));
             Image propImg = CreateFullImage("BoardLayer_Props", safeGo.transform, registry.GetSprite("boards/board-01/props"));
 
+            // 5-Tab Top Navigation Bar (Keyboard/Mouse/Touch/Gamepad registered!)
+            Sprite tabSelSp = registry.GetSprite("ui/controls/tab_horizontal--selected");
+            Sprite tabNormSp = registry.GetSprite("ui/controls/tab_horizontal--normal");
+            Sprite primaryBtnSp = registry.GetSprite("ui/controls/button_primary--normal");
+            Sprite secondaryBtnSp = registry.GetSprite("ui/controls/button_secondary--normal");
+            Sprite panelMainSp = registry.GetSprite("ui/controls/panel_main");
+            Sprite panelModalSp = registry.GetSprite("ui/controls/panel_modal");
+
+            string[] tabTitles = { "对弈棋盘", "收藏构筑", "幻境教学", "良心阁开包", "社交榜单" };
+            var tabBtns = new Button[5];
+            for (int i = 0; i < 5; i++)
+            {
+                float x0 = 0.04f + i * 0.184f;
+                tabBtns[i] = CreateActionButton($"TabBtn_{i}", safeGo.transform, i == 0 ? tabSelSp : tabNormSp, tabTitles[i],
+                    new Vector2(x0, 0.935f), new Vector2(x0 + 0.176f, 0.992f));
+                focusNav.Register(tabBtns[i]);
+            }
+
             // Top Header & Boss Telegraph / Stance Banner & FairPlay Redline Strip
             var topBar = CreateSlicedPanel("TopHeaderBar", safeGo.transform, registry.GetSprite("ui/controls/title_plaque"),
-                new Vector2(0.05f, 0.90f), new Vector2(0.95f, 0.98f));
-            Text headerTxt = CreateText("HeaderStatusText", topBar.transform, "《灵符对弈》1-5人弹性联机对弈", 26, TextAnchor.MiddleCenter);
+                new Vector2(0.05f, 0.875f), new Vector2(0.95f, 0.930f));
+            Text headerTxt = CreateText("HeaderStatusText", topBar.transform, "《灵符对弈》1-5人弹性联机对弈", 24, TextAnchor.MiddleCenter);
 
             var teleBar = CreateSlicedPanel("BossTelegraphBanner", safeGo.transform, registry.GetSprite("ui/controls/panel_tooltip"),
-                new Vector2(0.10f, 0.83f), new Vector2(0.90f, 0.89f));
-            Text teleTxt = CreateText("TelegraphBannerText", teleBar.transform, "首领提前一整轮点名预告 / 公平轮换易势提示区", 20, TextAnchor.MiddleCenter);
+                new Vector2(0.10f, 0.815f), new Vector2(0.90f, 0.870f));
+            Text teleTxt = CreateText("TelegraphBannerText", teleBar.transform, "首领提前一整轮点名预告 / 公平轮换易势提示区", 19, TextAnchor.MiddleCenter);
 
             var fpBar = CreateSlicedPanel("FairPlayBanner", safeGo.transform, registry.GetSprite("ui/controls/list_row--normal"),
-                new Vector2(0.16f, 0.78f), new Vector2(0.84f, 0.82f));
-            Text fpTxt = CreateText("FairPlayBadgeText", fpBar.transform, "不肝 · 不氪(0数值) · 不像上班 · 1-5人随时开战", 18, TextAnchor.MiddleCenter);
+                new Vector2(0.16f, 0.770f), new Vector2(0.84f, 0.810f));
+            Text fpTxt = CreateText("FairPlayBadgeText", fpBar.transform, "不肝 · 不氪(0数值) · 不像上班 · 1-5人随时开战", 17, TextAnchor.MiddleCenter);
 
             // Hero & Boss Portraits
             Image heroImg = CreateAnchoredImage("HeroPortrait", safeGo.transform, registry.GetSprite("characters/hero-01/avatar-512"),
@@ -195,21 +230,29 @@ namespace Lingfu.Editor
             Image bossImg = CreateAnchoredImage("BossPortrait", safeGo.transform, registry.GetSprite("characters/enemy-01/avatar-512"),
                 new Vector2(0.87f, 0.54f), new Vector2(0.98f, 0.76f));
 
+            // Center FX Spritesheet Animator Overlay (drives all 31 accepted FX atlases!)
+            Image fxImg = CreateAnchoredImage("BattleFxOverlay", safeGo.transform, null,
+                new Vector2(0.35f, 0.36f), new Vector2(0.65f, 0.75f));
+            fxImg.raycastTarget = false;
+            fxImg.enabled = false;
+            var fxAnim = fxImg.gameObject.AddComponent<LingfuSpriteSheetAnimator>();
+            fxAnim.artRegistry = registry;
+            fxAnim.targetImage = fxImg;
+
             // Bottom HUD Panel + Log
-            var botPanel = CreateSlicedPanel("BottomHudPanel", safeGo.transform, registry.GetSprite("ui/controls/panel_main"),
+            var botPanel = CreateSlicedPanel("BottomHudPanel", safeGo.transform, panelMainSp,
                 new Vector2(0.03f, 0.01f), new Vector2(0.97f, 0.14f));
             Text handTxt = CreateText("HandSummaryText", botPanel.transform, "手牌与灵气区（就绪）", 20, TextAnchor.UpperCenter);
             Text logTxt = CreateText("BattleLogText", botPanel.transform, "等待开始 1-5 人弹性对弈...", 18, TextAnchor.LowerCenter);
 
             // 4 Interactive Playable Hand Card Slots with Real Card Art + Spring Borders
-            Sprite cardPanelSp = registry.GetSprite("ui/controls/panel_modal");
             var handBtns = new Button[4];
             var handImgs = new Image[4];
             var handLbls = new Text[4];
             for (int i = 0; i < 4; i++)
             {
                 float x0 = 0.24f + i * 0.135f;
-                var slotImg = CreateSlicedPanel($"HandCardSlot_{i + 1}", safeGo.transform, cardPanelSp,
+                var slotImg = CreateSlicedPanel($"HandCardSlot_{i + 1}", safeGo.transform, panelModalSp,
                     new Vector2(x0, 0.15f), new Vector2(x0 + 0.12f, 0.34f));
                 handBtns[i] = slotImg.gameObject.AddComponent<Button>();
                 handImgs[i] = CreateAnchoredImage("Art", slotImg.transform, registry.GetSprite("cards/art/collectible-f01-minion-01"),
@@ -218,10 +261,7 @@ namespace Lingfu.Editor
                 focusNav.Register(handBtns[i]);
             }
 
-            // Action Buttons (all registered in FocusNavigator for Console/Gamepad!)
-            Sprite primaryBtnSp = registry.GetSprite("ui/controls/button_primary--normal");
-            Sprite secondaryBtnSp = registry.GetSprite("ui/controls/button_secondary--normal");
-
+            // Battle Action Buttons
             Button btnStart = CreateActionButton("BtnStartElastic", safeGo.transform, primaryBtnSp, "1-5人开战",
                 new Vector2(0.03f, 0.15f), new Vector2(0.13f, 0.21f));
             Button btnCycleMode = CreateActionButton("BtnCycleMode", safeGo.transform, secondaryBtnSp, "切换模式",
@@ -241,7 +281,61 @@ namespace Lingfu.Editor
             Button btnPet = CreateActionButton("BtnTablePet", safeGo.transform, secondaryBtnSp, "招财金蟾",
                 new Vector2(0.02f, 0.46f), new Vector2(0.11f, 0.52f));
 
-            foreach (var b in new[] { btnStart, btnCycleMode, btnPlayCard, btnGuard, btnHeroPower, btnEndTurn, btnBoard, btnRedPacket, btnPet })
+            // --- Overlay Panels for Tabs 1..4 ---
+            var tabPanels = new GameObject[5];
+            tabPanels[0] = null; // Tab 0 is the battle board itself
+
+            // Tab 1: 121-Card Collection & 7-Loadout Switcher
+            var panelColl = CreateSlicedPanel("Panel_Collection", safeGo.transform, panelMainSp, new Vector2(0.08f, 0.16f), new Vector2(0.92f, 0.76f));
+            tabPanels[1] = panelColl.gameObject;
+            Image collCardImg = CreateAnchoredImage("CollectionCardArt", panelColl.transform, registry.GetSprite("cards/art/collectible-f01-minion-01"),
+                new Vector2(0.05f, 0.18f), new Vector2(0.36f, 0.88f));
+            Text collDetailTxt = CreateText("CollectionCardDetail", panelColl.transform, "121张道家全卡册与7套三合一免费配装", 22, TextAnchor.MiddleLeft);
+            collDetailTxt.rectTransform.anchorMin = new Vector2(0.40f, 0.28f);
+            collDetailTxt.rectTransform.anchorMax = new Vector2(0.95f, 0.88f);
+            Button btnCardPrev = CreateActionButton("BtnCardPrev", panelColl.transform, secondaryBtnSp, "上一张", new Vector2(0.40f, 0.08f), new Vector2(0.56f, 0.22f));
+            Button btnCardNext = CreateActionButton("BtnCardNext", panelColl.transform, secondaryBtnSp, "下一张", new Vector2(0.58f, 0.08f), new Vector2(0.74f, 0.22f));
+            Button btnLoadout = CreateActionButton("BtnLoadoutCycle", panelColl.transform, primaryBtnSp, "切换7套配装", new Vector2(0.76f, 0.08f), new Vector2(0.95f, 0.22f));
+            panelColl.gameObject.SetActive(false);
+
+            // Tab 2: 10-Floor 《五行幻境》 Tower & 6-Stage Tutorial
+            var panelTower = CreateSlicedPanel("Panel_TowerAndTutorial", safeGo.transform, panelMainSp, new Vector2(0.08f, 0.16f), new Vector2(0.92f, 0.76f));
+            tabPanels[2] = panelTower.gameObject;
+            Text towerTxt = CreateText("TowerStatusText", panelTower.transform, "十层《五行幻境》轻肉鸽爬塔（15枚局内五行符印）与六关新手教学", 22, TextAnchor.UpperLeft);
+            towerTxt.rectTransform.anchorMin = new Vector2(0.05f, 0.30f);
+            towerTxt.rectTransform.anchorMax = new Vector2(0.95f, 0.90f);
+            Button btnTwStart = CreateActionButton("BtnTowerStart", panelTower.transform, secondaryBtnSp, "重开幻境", new Vector2(0.05f, 0.08f), new Vector2(0.25f, 0.24f));
+            Button btnTwLaunch = CreateActionButton("BtnTowerLaunch", panelTower.transform, primaryBtnSp, "挑战当前层", new Vector2(0.27f, 0.08f), new Vector2(0.49f, 0.24f));
+            Button btnTwPick = CreateActionButton("BtnTowerPickSigil", panelTower.transform, primaryBtnSp, "三选一符印", new Vector2(0.51f, 0.08f), new Vector2(0.72f, 0.24f));
+            Button btnTutNext = CreateActionButton("BtnTutorialNext", panelTower.transform, secondaryBtnSp, "通关下一教学", new Vector2(0.74f, 0.08f), new Vector2(0.95f, 0.24f));
+            panelTower.gameObject.SetActive(false);
+
+            // Tab 3: 良心阁 (0-P2W) & 免费游玩卡包开启
+            var panelShop = CreateSlicedPanel("Panel_FairShopAndPacks", safeGo.transform, panelMainSp, new Vector2(0.08f, 0.16f), new Vector2(0.92f, 0.76f));
+            tabPanels[3] = panelShop.gameObject;
+            Image packImg = CreateAnchoredImage("PackVisual", panelShop.transform, registry.GetSprite("packs/pack-01--sealed"),
+                new Vector2(0.05f, 0.18f), new Vector2(0.32f, 0.88f));
+            Text shopTxt = CreateText("FairShopSummary", panelShop.transform, "良心阁（0数值 · 0抽卡 · 4卷永不过期书架）与免费游玩卡包", 22, TextAnchor.MiddleLeft);
+            shopTxt.rectTransform.anchorMin = new Vector2(0.36f, 0.28f);
+            shopTxt.rectTransform.anchorMax = new Vector2(0.95f, 0.88f);
+            Button btnOpenPack = CreateActionButton("BtnOpenFreePack", panelShop.transform, primaryBtnSp, "开启免费卡包", new Vector2(0.36f, 0.08f), new Vector2(0.56f, 0.22f));
+            Button btnReservoir = CreateActionButton("BtnClaimReservoir", panelShop.transform, secondaryBtnSp, "领4周蓄水池", new Vector2(0.58f, 0.08f), new Vector2(0.76f, 0.22f));
+            Button btnFxPrev = CreateActionButton("BtnPlayFxPreview", panelShop.transform, secondaryBtnSp, "试播FX特效", new Vector2(0.78f, 0.08f), new Vector2(0.95f, 0.22f));
+            panelShop.gameObject.SetActive(false);
+
+            // Tab 4: 好友、系统邮件与论道/幻境双榜
+            var panelSocial = CreateSlicedPanel("Panel_SocialAndRanks", safeGo.transform, panelMainSp, new Vector2(0.08f, 0.16f), new Vector2(0.92f, 0.76f));
+            tabPanels[4] = panelSocial.gameObject;
+            Text socialTxt = CreateText("SocialSummaryText", panelSocial.transform, "好友切磋、系统邮件一键领奖与论道 Elo / 幻境最速榜", 22, TextAnchor.UpperLeft);
+            socialTxt.rectTransform.anchorMin = new Vector2(0.05f, 0.28f);
+            socialTxt.rectTransform.anchorMax = new Vector2(0.95f, 0.90f);
+            Button btnMailAll = CreateActionButton("BtnClaimAllMail", panelSocial.transform, primaryBtnSp, "一键领取邮件", new Vector2(0.15f, 0.08f), new Vector2(0.47f, 0.22f));
+            Button btnRefreshSoc = CreateActionButton("BtnRefreshSocial", panelSocial.transform, secondaryBtnSp, "刷新榜单与社交", new Vector2(0.53f, 0.08f), new Vector2(0.85f, 0.22f));
+            panelSocial.gameObject.SetActive(false);
+
+            foreach (var b in new[] { btnStart, btnCycleMode, btnPlayCard, btnGuard, btnHeroPower, btnEndTurn, btnBoard, btnRedPacket, btnPet,
+                                      btnCardPrev, btnCardNext, btnLoadout, btnTwStart, btnTwLaunch, btnTwPick, btnTutNext,
+                                      btnOpenPack, btnReservoir, btnFxPrev, btnMailAll, btnRefreshSoc })
             {
                 focusNav.Register(b);
             }
@@ -256,6 +350,9 @@ namespace Lingfu.Editor
             app.networkClient = net;
             app.remoteLoader = remote;
             app.inputController = inputCtrl;
+            app.fxAnimator = fxAnim;
+            app.tabButtons = tabBtns;
+            app.tabPanels = tabPanels;
             app.boardBackground = bgImg;
             app.boardTable = tblImg;
             app.boardForeground = fgImg;
@@ -279,11 +376,30 @@ namespace Lingfu.Editor
             app.handCardButtons = handBtns;
             app.handCardArtImages = handImgs;
             app.handCardLabels = handLbls;
+            app.collectionCardImage = collCardImg;
+            app.collectionCardDetailText = collDetailTxt;
+            app.btnCardPrev = btnCardPrev;
+            app.btnCardNext = btnCardNext;
+            app.btnLoadoutCycle = btnLoadout;
+            app.towerStatusText = towerTxt;
+            app.btnTowerStart = btnTwStart;
+            app.btnTowerLaunch = btnTwLaunch;
+            app.btnTowerPickFirstSigil = btnTwPick;
+            app.btnTutorialNext = btnTutNext;
+            app.packVisualImage = packImg;
+            app.fairShopSummaryText = shopTxt;
+            app.btnOpenFreePack = btnOpenPack;
+            app.btnClaimReservoir = btnReservoir;
+            app.btnPlayFxPreview = btnFxPrev;
+            app.socialSummaryText = socialTxt;
+            app.btnClaimAllMail = btnMailAll;
+            app.btnRefreshSocialAndRanks = btnRefreshSoc;
 
             EditorSceneManager.SaveScene(scene, MainScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MainScenePath, true) };
 
-            var report = RunSelfChecks(registry.entries.Count, expectedNineSlices.Count, nineSliceVerified, boardsVerified, handBtns.Length, esGo != null);
+            var report = RunSelfChecks(registry.entries.Count, registry.FxClipCount, tabBtns.Length, fxAnim != null,
+                expectedNineSlices.Count, nineSliceVerified, boardsVerified, handBtns.Length, esGo != null);
             string reportPath = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "IntegrationReports/unity_batch_verification.json");
             File.WriteAllText(reportPath, JsonUtility.ToJson(report, true));
             Debug.Log("[LingfuSceneBuilder] Verification report: " + JsonUtility.ToJson(report));
@@ -294,7 +410,60 @@ namespace Lingfu.Editor
             }
         }
 
-        private static VerificationReport RunSelfChecks(int spritesBound, int nineExpected, int nineVerified, int boardsVerified, int handSlots, bool hasEs)
+        private static void BakeFxClips(LingfuArtRegistry registry)
+        {
+            string fxRoot = Path.Combine(Application.dataPath, "Art/fx");
+            if (!Directory.Exists(fxRoot)) return;
+            foreach (string dir in Directory.GetDirectories(fxRoot))
+            {
+                string key = Path.GetFileName(dir);
+                string animPath = Path.Combine(dir, "animation.json");
+                if (!File.Exists(animPath)) continue;
+                Sprite atlasSp = registry.GetSprite($"fx/{key}/atlas");
+                if (atlasSp == null || atlasSp.texture == null) continue;
+
+                var meta = JsonUtility.FromJson<FxAnimJson>(File.ReadAllText(animPath));
+                if (meta?.frames == null || meta.frames.Length == 0) continue;
+
+                int atlasW = (meta.atlasCanvas != null && meta.atlasCanvas.Length >= 2) ? meta.atlasCanvas[0] : atlasSp.texture.width;
+                int atlasH = (meta.atlasCanvas != null && meta.atlasCanvas.Length >= 2) ? meta.atlasCanvas[1] : atlasSp.texture.height;
+
+                var specs = new List<FxFrameSpec>(meta.frames.Length);
+                foreach (var f in meta.frames)
+                {
+                    if (f?.atlasRectTopLeft == null || f.atlasRectTopLeft.Length < 4) continue;
+                    float x = f.atlasRectTopLeft[0];
+                    float yTop = f.atlasRectTopLeft[1];
+                    float w = f.atlasRectTopLeft[2];
+                    float h = f.atlasRectTopLeft[3];
+                    // Convert top-left JSON coordinate origin to Unity bottom-left Sprite.Create origin!
+                    float yBottom = Mathf.Max(0f, atlasH - yTop - h);
+                    specs.Add(new FxFrameSpec
+                    {
+                        x = x,
+                        y = yBottom,
+                        w = w,
+                        h = h,
+                        durationMs = f.durationMs > 0 ? f.durationMs : 80
+                    });
+                }
+                if (specs.Count == 0) continue;
+
+                registry.fxClips.Add(new FxClipEntry
+                {
+                    key = key,
+                    displayName = string.IsNullOrEmpty(meta.name) ? key : meta.name,
+                    atlasSprite = atlasSp,
+                    atlasWidth = atlasW,
+                    atlasHeight = atlasH,
+                    loop = meta.loop,
+                    frames = specs.ToArray()
+                });
+            }
+        }
+
+        private static VerificationReport RunSelfChecks(int spritesBound, int fxClipsBound, int uiTabsWired, bool fxAnimatorWired,
+            int nineExpected, int nineVerified, int boardsVerified, int handSlots, bool hasEs)
         {
             IPlatformService[] adapters =
             {
@@ -319,30 +488,48 @@ namespace Lingfu.Editor
                 if (blockedP2W && gachaBlocked) guardBlocked = true;
             }
 
-            // Extended v2 DTO roundtrip check
-            var sample = new BattleSnapshotDto
+            // Extended v3 DTO roundtrip checks (Battle + FX + Tower + Free Pack + Mail + Elo Leaderboard)
+            var sampleSnap = new BattleSnapshotDto
             {
                 type = "state_snapshot",
-                room_id = "rm_test_v2",
-                mode = "escort_rescue",
+                room_id = "rm_test_v3",
+                mode = "wuxing_tower",
                 phase = "battle",
                 board_id = "board-01",
                 active_formation_id = "form_fire",
                 current_stance = "spell_stance",
                 wuxing_synergy_turn = true,
+                last_fx_key = "spell_sword",
+                tower_floor = 7,
+                tower_sigil_ids = new[] { "sigil_metal_1", "sigil_fire_3" },
                 banned_card_ids = new[] { "collectible-f01-minion-14" },
                 triggered_finisher_id = "finisher_gold_toad",
                 last_celebration_banner = "招财红包雨",
-                player_count = 5,
+                player_count = 1,
                 combat_bonus = 0,
                 boss = new BossDto { boss_id = "enemy-01", telegraph_kind = "heavy_cleave", exposed = true, escort_alive = true, escort_hp = 12 },
-                players = new[] { new PlayerBattleDto { player_id = "p1", seal_id = "seal_mirror", card_frame_id = "card_frame_spring_foil", table_pet_id = "table_pet_gold_toad", hand = new[] { new CardInstanceDto { instance_id = "ci_1", card_id = "system-compensation-01", name = "借气符", lore = "后手灵符" } } } }
+                players = new[] { new PlayerBattleDto { player_id = "p1", seal_id = "seal_mirror", hand = new[] { new CardInstanceDto { instance_id = "ci_1", card_id = "system-compensation-01", name = "借气符", lore = "后手灵符" } } } }
             };
-            var back = JsonUtility.FromJson<BattleSnapshotDto>(JsonUtility.ToJson(sample));
-            bool roundtripOk = back != null && back.wuxing_synergy_turn && back.triggered_finisher_id == "finisher_gold_toad" &&
-                               back.boss != null && back.boss.exposed && back.boss.escort_alive &&
-                               back.banned_card_ids != null && back.banned_card_ids.Length == 1 &&
-                               back.players != null && back.players[0].seal_id == "seal_mirror";
+            var backSnap = JsonUtility.FromJson<BattleSnapshotDto>(JsonUtility.ToJson(sampleSnap));
+
+            var samplePack = new PackOpenResponseDto
+            {
+                ok = true, pack_style = "pack-01", paid_gacha = false, combat_bonus = 0, surplus_dust = 65, free_packs_left = 2,
+                revealed_cards = new[] { new RevealedPackCardDto { card_id = "collectible-f01-minion-01", name = "听风剑童", rarity = "common", is_surplus = true, dust_converted = 10 } }
+            };
+            var backPack = JsonUtility.FromJson<PackOpenResponseDto>(JsonUtility.ToJson(samplePack));
+
+            var sampleTower = new TowerStateResponseDto
+            {
+                ok = true, max_floors = 10, combat_bonus = 0,
+                tower = new TowerProgressDto { current_floor = 4, run_active = true, weekly_cleared_mask = 7, pending_offer_sigil_ids = new[] { "sigil_metal_1", "sigil_wood_2", "sigil_fire_3" } }
+            };
+            var backTower = JsonUtility.FromJson<TowerStateResponseDto>(JsonUtility.ToJson(sampleTower));
+
+            bool roundtripOk = backSnap != null && backSnap.last_fx_key == "spell_sword" && backSnap.tower_floor == 7 &&
+                               backSnap.tower_sigil_ids != null && backSnap.tower_sigil_ids.Length == 2 &&
+                               backPack != null && !backPack.paid_gacha && backPack.revealed_cards != null && backPack.revealed_cards.Length == 1 &&
+                               backTower != null && backTower.tower != null && backTower.tower.pending_offer_sigil_ids.Length == 3;
 
             int catalogCount = 0;
             int loreCount = 0;
@@ -374,6 +561,9 @@ namespace Lingfu.Editor
             }
 
             bool allOk = spritesBound > 200 &&
+                         fxClipsBound >= 30 &&
+                         uiTabsWired == 5 &&
+                         fxAnimatorWired &&
                          nineExpected > 0 && nineVerified == nineExpected &&
                          boardsVerified == 6 &&
                          catalogCount == 121 &&
@@ -389,6 +579,9 @@ namespace Lingfu.Editor
             {
                 ok = allOk,
                 total_sprites_bound = spritesBound,
+                fx_clips_bound = fxClipsBound,
+                ui_tabs_wired = uiTabsWired,
+                fx_animator_wired = fxAnimatorWired,
                 nine_slice_expected = nineExpected,
                 nine_slice_verified = nineVerified,
                 boards_verified = boardsVerified,

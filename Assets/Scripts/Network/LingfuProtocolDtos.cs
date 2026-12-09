@@ -2,7 +2,7 @@ using System;
 
 namespace Lingfu.Network
 {
-    // Strictly flat JsonUtility-compatible DTOs matching lf-lobby & lf-battle (v2 with Xuanming tacticals & high-ROI 0-P2W cosmetics).
+    // Strictly flat JsonUtility-compatible DTOs matching lf-lobby & lf-battle (v3 full gameplay + meta loops).
 
     [Serializable]
     public class LoginRequestDto
@@ -54,6 +54,213 @@ namespace Lingfu.Network
     }
 
     [Serializable]
+    public class TowerProgressDto
+    {
+        public int week_bucket;
+        public bool run_active;
+        public int run_id;
+        public int current_floor;
+        public int run_total_turns;
+        public string[] active_sigil_ids;
+        public string[] pending_offer_sigil_ids;
+        public int weekly_cleared_mask;
+        public int weekly_best_floor;
+        public int weekly_best_turns;
+    }
+
+    [Serializable]
+    public class TowerSigilDto
+    {
+        public string id;
+        public string name;
+        public string element;
+        public int tier;
+        public string tier_name;
+        public bool run_only;
+        public int combat_bonus;
+        public string effect_desc;
+    }
+
+    [Serializable]
+    public class TowerLeaderboardEntryDto
+    {
+        public int rank;
+        public string player_id;
+        public string nickname;
+        public string formation_id;
+        public int total_turns;
+        public string[] active_sigil_ids;
+        public string cleared_at;
+    }
+
+    [Serializable]
+    public class TowerStateResponseDto
+    {
+        public bool ok;
+        public TowerProgressDto tower;
+        public int max_floors;
+        public TowerSigilDto[] sigils;
+        public TowerLeaderboardEntryDto[] leaderboard;
+        public int combat_bonus;
+    }
+
+    [Serializable]
+    public class TowerLeaderboardResponseDto
+    {
+        public bool ok;
+        public int week_bucket;
+        public TowerLeaderboardEntryDto[] entries;
+    }
+
+    [Serializable]
+    public class MailMessageDto
+    {
+        public string mail_id;
+        public string title;
+        public string body;
+        public string sender;
+        public string kind;
+        public string room_code;
+        public int reward_packs;
+        public int reward_dust;
+        public int reward_jade;
+        public bool claimed;
+        public string created_at;
+    }
+
+    [Serializable]
+    public class MailListResponseDto
+    {
+        public bool ok;
+        public MailMessageDto[] mails;
+        public int unclaimed_count;
+    }
+
+    [Serializable]
+    public class MailClaimResponseDto
+    {
+        public bool ok;
+        public int claimed_count;
+        public int packs_added;
+        public int dust_added;
+        public int jade_added;
+        public int free_packs;
+        public int dust;
+        public int jade;
+        public int combat_bonus;
+    }
+
+    [Serializable]
+    public class RevealedPackCardDto
+    {
+        public string card_id;
+        public string name;
+        public string faction;
+        public string rarity;
+        public string art_path;
+        public string lore;
+        public bool is_surplus;
+        public int dust_converted;
+    }
+
+    [Serializable]
+    public class PackOpenResponseDto
+    {
+        public bool ok;
+        public string pack_style;
+        public bool paid_gacha;
+        public int combat_bonus;
+        public RevealedPackCardDto[] revealed_cards;
+        public int surplus_dust;
+        public int free_packs_left;
+        public int dust;
+    }
+
+    [Serializable]
+    public class TutorialStageDto
+    {
+        public int stage;
+        public string title;
+        public string board_id;
+        public string boss_id;
+        public string objective;
+        public int reward_packs;
+        public int reward_dust;
+        public int combat_bonus;
+        public bool completed;
+    }
+
+    [Serializable]
+    public class TutorialProgressResponseDto
+    {
+        public bool ok;
+        public int cleared_mask;
+        public int[] completed_stages;
+        public TutorialStageDto[] stages;
+    }
+
+    [Serializable]
+    public class TutorialCompleteResponseDto
+    {
+        public bool ok;
+        public int stage;
+        public bool already_completed;
+        public int packs_added;
+        public int dust_added;
+        public int cleared_mask;
+        public int free_packs;
+        public int dust;
+        public int combat_bonus;
+    }
+
+    [Serializable]
+    public class FriendEntryDto
+    {
+        public string player_id;
+        public string nickname;
+        public int rating;
+        public string active_deck_id;
+    }
+
+    [Serializable]
+    public class FriendRequestDto
+    {
+        public string request_id;
+        public string from_player_id;
+        public string from_nickname;
+        public string to_player_id;
+        public string status;
+        public string created_at;
+    }
+
+    [Serializable]
+    public class FriendsListResponseDto
+    {
+        public bool ok;
+        public FriendEntryDto[] friends;
+        public FriendRequestDto[] incoming_requests;
+    }
+
+    [Serializable]
+    public class RankLeaderboardEntryDto
+    {
+        public int rank;
+        public string player_id;
+        public string nickname;
+        public int rating;
+        public int matches_won;
+        public int matches_played;
+    }
+
+    [Serializable]
+    public class RankLeaderboardResponseDto
+    {
+        public bool ok;
+        public RankLeaderboardEntryDto[] entries;
+        public int combat_bonus;
+    }
+
+    [Serializable]
     public class ProfileResponseDto
     {
         public bool ok;
@@ -65,6 +272,9 @@ namespace Lingfu.Network
         public int jade;
         public int dust;
         public int rating;
+        public int free_packs;
+        public int tutorial_cleared_mask;
+        public int unclaimed_mail_count;
         public bool ad_free_forever;
         public int ad_week_remaining;
         public bool light_card_active;
@@ -78,6 +288,7 @@ namespace Lingfu.Network
         public string[] owned_items;
         public string active_pass_volume_id;
         public PassProgressDto[] pass_volumes;
+        public TowerProgressDto tower;
         public int cloud_save_version;
         public int reservoir_balance;
         public int season_points;
@@ -133,6 +344,9 @@ namespace Lingfu.Network
         public bool enable_prep;
         public int ban_slots;
         public string host_formation_id;
+        public int tower_floor;
+        public int tower_run_id;
+        public string[] tower_sigil_ids;
         public string battle_ws_url;
         public RoomMemberDto[] members;
         public PartyResonanceDto party_resonance;
@@ -259,6 +473,9 @@ namespace Lingfu.Network
         public string shared_fx_skin;
         public string triggered_finisher_id;
         public string last_celebration_banner;
+        public string last_fx_key;
+        public int tower_floor;
+        public string[] tower_sigil_ids;
         public string weekly_affix_name;
         public int turn_number;
         public string active_player_id;

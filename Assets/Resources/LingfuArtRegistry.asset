@@ -839,4 +839,842 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: f0badaea09c370a46afc064ebba72807, type: 3}
   - key: ui/rank/rank-06--normal
     sprite: {fileID: 21300000, guid: 09a67de27fb94f541a8059f112f9d256, type: 3}
+  fxClips:
+  - key: attack
+    displayName: "\u666E\u901A\u653B\u51FB\u547D\u4E2D"
+    atlasSprite: {fileID: 21300000, guid: 77657d74d4f232e4f8c9cd7d06f4cb2e, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 60
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 60
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 90
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 110
+  - key: board_ambient
+    displayName: "\u68CB\u76D8\u73AF\u5883\u4E91\u6C14"
+    atlasSprite: {fileID: 21300000, guid: 21a1959fe7c290c469bf1703cf71419d, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 400
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 400
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 400
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 400
+  - key: buff
+    displayName: "\u589E\u76CA"
+    atlasSprite: {fileID: 21300000, guid: 5160b151b26e31e42b1b14e88b9a4893, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 90
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 110
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 130
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 170
+  - key: button
+    displayName: "\u6309\u94AE\u70B9\u51FB"
+    atlasSprite: {fileID: 21300000, guid: d1a7fa8d4c7268741aeea228e8139e27, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 40
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 60
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 100
+  - key: card_rare
+    displayName: "\u7A00\u6709\u5361\u63ED\u793A"
+    atlasSprite: {fileID: 21300000, guid: be000530e2ba52d4ca58e9b84cdea4eb, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 140
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 180
+  - key: death
+    displayName: "\u7075\u4F8D\u9000\u573A"
+    atlasSprite: {fileID: 21300000, guid: 794aec5696ea48c4984feb2668326d02, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 130
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 170
+  - key: debuff
+    displayName: "\u51CF\u76CA"
+    atlasSprite: {fileID: 21300000, guid: 2e841343d93890a4d9aa4e57138c6c62, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 120
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 160
+  - key: defeat
+    displayName: "\u843D\u8D25\u4E91\u6563"
+    atlasSprite: {fileID: 21300000, guid: f13389da93f18c045abb50370f0ae3e8, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 140
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 180
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 220
+  - key: draw
+    displayName: "\u62BD\u724C\u4E91\u6C14"
+    atlasSprite: {fileID: 21300000, guid: b30bdc9f8a492954eb158b854566c9a4, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 90
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 110
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 140
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 160
+  - key: draw-v2
+    displayName: "\u62BD\u724C\u4E91\u6C14"
+    atlasSprite: {fileID: 21300000, guid: b1d440ae7ab9f8144bef1d046cf2c52e, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 240
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 240
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 240
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 240
+  - key: freeze
+    displayName: "\u51B0\u7F1A\u5FAA\u73AF"
+    atlasSprite: {fileID: 21300000, guid: d625f012607189349ac481cf769512a0, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 260
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 260
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 260
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 260
+  - key: heal
+    displayName: "\u56DE\u6625\u6CBB\u7597"
+    atlasSprite: {fileID: 21300000, guid: bb5118c9a8ed2854a9c6bc3ddfeac03a, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 110
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 130
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 140
+  - key: hero_power
+    displayName: "\u82F1\u96C4\u80FD\u529B"
+    atlasSprite: {fileID: 21300000, guid: 980cfb1924048ce4cbe666990a1ff504, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 70
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 90
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 110
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 150
+  - key: hurt
+    displayName: "\u53D7\u51FB\u95EA\u5149"
+    atlasSprite: {fileID: 21300000, guid: cf8e5dd8a83e32646a3e8dd9d5c5c54a, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 40
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 60
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 120
+  - key: loading
+    displayName: "\u52A0\u8F7D\u4E91\u7EB9"
+    atlasSprite: {fileID: 21300000, guid: 3d8b15fefe00bf94cb1375e54ed2e237, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 200
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 200
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 200
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 200
+  - key: pack_open
+    displayName: "\u724C\u5305\u5F00\u542F"
+    atlasSprite: {fileID: 21300000, guid: 2354714518abd6d428722cbc0bc41f7f, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 120
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 180
+  - key: play_minion
+    displayName: "\u7075\u4F8D\u5165\u573A"
+    atlasSprite: {fileID: 21300000, guid: 3c46fd317b63d3f438c2864467ca06e8, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 120
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 180
+  - key: poison
+    displayName: "\u6BD2\u96FE\u5FAA\u73AF"
+    atlasSprite: {fileID: 21300000, guid: 1c467e7b91715e546879fa37261d1f1a, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 220
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 220
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 220
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 220
+  - key: rank_up
+    displayName: "\u5347\u6BB5"
+    atlasSprite: {fileID: 21300000, guid: 1b5ff292a3a993c4fa2f99bd53db55a9, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 110
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 140
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 190
+  - key: resource
+    displayName: "\u7075\u6C14\u6062\u590D"
+    atlasSprite: {fileID: 21300000, guid: 2ab032df31133024ba14fc3fad29c918, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 120
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 160
+  - key: reward
+    displayName: "\u5956\u52B1\u9886\u53D6"
+    atlasSprite: {fileID: 21300000, guid: 95e3fc73187f7a445849bc936c7e9714, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 70
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 90
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 120
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 160
+  - key: rope
+    displayName: "\u56DE\u5408\u5012\u8BA1\u65F6"
+    atlasSprite: {fileID: 21300000, guid: 8bbb1cef5fc8745498e2a68bed26bb15, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 250
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 250
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 250
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 250
+  - key: shield
+    displayName: "\u62A4\u8EAB\u7F69\u5FAA\u73AF"
+    atlasSprite: {fileID: 21300000, guid: 7f232a5fe560cac4c899db37fcf1d552, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 240
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 240
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 240
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 240
+  - key: silence
+    displayName: "\u5C01\u672F"
+    atlasSprite: {fileID: 21300000, guid: 5c1cbcc2b6f75e44a8e37ac023dd1ca4, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 70
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 90
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 110
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 150
+  - key: spell_alchemy
+    displayName: "\u4E39\u706B\u547D\u4E2D"
+    atlasSprite: {fileID: 21300000, guid: 8ef71382076be854894f2107de93af85, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 70
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 90
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 110
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 150
+  - key: spell_sword
+    displayName: "\u5251\u6C14\u547D\u4E2D"
+    atlasSprite: {fileID: 21300000, guid: ee2af3ad3939ce44583285876efa2dcb, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 50
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 70
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 90
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 130
+  - key: spell_talisman
+    displayName: "\u7B26\u96F7\u547D\u4E2D"
+    atlasSprite: {fileID: 21300000, guid: 604a9858e64c6b341a87f7c96426981c, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 40
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 60
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 100
+  - key: summon
+    displayName: "\u884D\u751F\u53EC\u5524"
+    atlasSprite: {fileID: 21300000, guid: cfc4584e6213c834a99bab8ab7677bf1, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 80
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 120
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 160
+  - key: target
+    displayName: "\u76EE\u6807\u9009\u4E2D"
+    atlasSprite: {fileID: 21300000, guid: cd1e78a87f43fb54b93911c42c1a522b, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 220
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 220
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 220
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 220
+  - key: turn
+    displayName: "\u56DE\u5408\u5207\u6362"
+    atlasSprite: {fileID: 21300000, guid: 3f096d0af56ec1f48b6c2fca06258a69, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 70
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 90
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 110
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 150
+  - key: victory
+    displayName: "\u80DC\u5229\u7389\u5149"
+    atlasSprite: {fileID: 21300000, guid: f0f1a1685019dfc41b820533550d30e0, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 100
+    - x: 516
+      y: 516
+      w: 500
+      h: 500
+      durationMs: 140
+    - x: 8
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 180
+    - x: 516
+      y: 8
+      w: 500
+      h: 500
+      durationMs: 220
   fallbackSprite: {fileID: 21300000, guid: 38546853a5d2b764897ee9bacfb39c8a, type: 3}
