@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using Lingfu.Art;
@@ -110,6 +111,17 @@ namespace Lingfu.Gameplay
         private int _nextTutorialStage = 1;
         private TowerProgressDto _latestTower;
         private string _lastPlayedSnapshotEvent = "";
+        private string _lastPlayedAiStepsSig = "";
+        private Coroutine _aiPacingCoroutine;
+
+        private void OnDisable()
+        {
+            if (_aiPacingCoroutine != null)
+            {
+                StopCoroutine(_aiPacingCoroutine);
+                _aiPacingCoroutine = null;
+            }
+        }
 
         private void Awake()
         {
@@ -813,7 +825,19 @@ namespace Lingfu.Gameplay
                 _offlineBossExposed = _offlineGuardActive;
                 _offlineGuardActive = false;
                 fxAnimator?.Play("turn");
-                string expText = _offlineBossExposed ? "化劲成功！首领露出破绽(+25%易伤)！" : "首领下回合点名重劈，可提前化劲守势！";
+                string expText;
+                if (_offlineBossExposed)
+                {
+                    expText = "化劲成功！首领露出破绽(+25%易伤)，下回合改以蓄力回春反制！";
+                }
+                else if (_offlineBossHp <= 14 && _offlineTurn % 2 == 0)
+                {
+                    expText = "首领气血偏低，下回合蓄力回春(+4血+群攻)，可用破盾/断脉压制！";
+                }
+                else
+                {
+                    expText = "首领审时度势，下回合重劈点名，可提前化劲守势触发破绽！";
+                }
                 SetTelegraph($"[离线第{_offlineTurn}回合] {expText}");
                 SetLog($"[离线试炼] 进入第 {_offlineTurn} 回合，灵气 {_offlineMana}。{expText}");
                 return;
@@ -871,11 +895,31 @@ namespace Lingfu.Gameplay
             ApplyBoardVisuals(snap.board_id);
             if (snap.boss != null) ApplyHeroAndBossPortraits(_selectedHeroId, snap.boss.boss_id);
 
-            // Trigger matching accepted FX spritesheet animation when event updates!
-            if (!string.IsNullOrEmpty(snap.last_fx_key) && snap.last_event != _lastPlayedSnapshotEvent)
+            // Trigger human-paced AI/Boss step playback coroutine when structured steps arrive;
+            // otherwise play single matching FX clip directly.
+            if (snap.ai_turn_steps != null && snap.ai_turn_steps.Length > 0)
             {
-                _lastPlayedSnapshotEvent = snap.last_event;
-                fxAnimator?.Play(snap.last_fx_key);
+                string sig = $"{snap.turn_number}:{snap.ai_turn_steps.Length}:{snap.ai_turn_steps[snap.ai_turn_steps.Length - 1].summary}";
+                if (sig != _lastPlayedAiStepsSig)
+                {
+                    _lastPlayedAiStepsSig = sig;
+                    _lastPlayedSnapshotEvent = snap.last_event;
+                    if (_aiPacingCoroutine != null) StopCoroutine(_aiPacingCoroutine);
+                    _aiPacingCoroutine = StartCoroutine(PlayAITurnStepsCoroutine(snap.ai_turn_steps, snap.last_event));
+                }
+            }
+            else
+            {
+                if (_aiPacingCoroutine != null)
+                {
+                    StopCoroutine(_aiPacingCoroutine);
+                    _aiPacingCoroutine = null;
+                }
+                if (!string.IsNullOrEmpty(snap.last_fx_key) && snap.last_event != _lastPlayedSnapshotEvent)
+                {
+                    _lastPlayedSnapshotEvent = snap.last_event;
+                    fxAnimator?.Play(snap.last_fx_key);
+                }
             }
 
             string themeTag = string.IsNullOrEmpty(snap.shared_board_theme) ? "默认道韵" : "全队共享·春节招财";
@@ -896,7 +940,10 @@ namespace Lingfu.Gameplay
             if (!string.IsNullOrEmpty(snap.last_celebration_banner)) bannerParts.Add("🧧 " + snap.last_celebration_banner);
             SetTelegraph(bannerParts.Count > 0 ? string.Join(" | ", bannerParts) : "自由对弈中（零体力 · 随时停）");
 
-            SetLog(snap.last_event);
+            if (_aiPacingCoroutine == null)
+            {
+                SetLog(snap.last_event);
+            }
             PlayerBattleDto me = FindMe(snap);
             if (me != null)
             {
@@ -906,6 +953,21 @@ namespace Lingfu.Gameplay
                 }
                 RefreshOnlineHandSlots(me.hand);
             }
+        }
+
+        private IEnumerator PlayAITurnStepsCoroutine(AITurnStepDto[] steps, string finalEvent)
+        {
+            for (int i = 0; i < steps.Length; i++)
+            {
+                var st = steps[i];
+                if (st == null) continue;
+                if (!string.IsNullOrEmpty(st.summary)) SetLog(st.summary);
+                if (!string.IsNullOrEmpty(st.fx_key)) fxAnimator?.Play(st.fx_key);
+                float sec = Mathf.Clamp(st.delay_ms, 250, 900) / 1000f;
+                yield return new WaitForSeconds(sec);
+            }
+            if (!string.IsNullOrEmpty(finalEvent)) SetLog(finalEvent);
+            _aiPacingCoroutine = null;
         }
 
         private void RefreshOnlineHandSlots(CardInstanceDto[] hand)

@@ -456,6 +456,16 @@ namespace Lingfu.Network
     }
 
     [Serializable]
+    public class AITurnStepDto
+    {
+        public string actor_name;
+        public string action;
+        public string summary;
+        public string fx_key;
+        public int delay_ms;
+    }
+
+    [Serializable]
     public class BattleSnapshotDto
     {
         public string type;
@@ -486,6 +496,7 @@ namespace Lingfu.Network
         public bool adventure_active;
         public int adventure_rerolls;
         public AdventureOptionDto[] adventure_options;
+        public AITurnStepDto[] ai_turn_steps;
         public BossDto boss;
         public PlayerBattleDto[] players;
         public int combat_bonus;
