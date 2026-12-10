@@ -12,6 +12,13 @@ namespace Lingfu.Art
     }
 
     [Serializable]
+    public struct AudioClipEntry
+    {
+        public string key;
+        public AudioClip clip;
+    }
+
+    [Serializable]
     public struct FxFrameSpec
     {
         public float x;
@@ -38,10 +45,12 @@ namespace Lingfu.Art
     {
         public List<ArtSpriteEntry> entries = new List<ArtSpriteEntry>();
         public List<FxClipEntry> fxClips = new List<FxClipEntry>();
+        public List<AudioClipEntry> audioClips = new List<AudioClipEntry>();
         public Sprite fallbackSprite;
 
         private Dictionary<string, Sprite> _index;
         private Dictionary<string, FxClipEntry> _fxIndex;
+        private Dictionary<string, AudioClip> _audioIndex;
 
         public void RebuildIndex()
         {
@@ -59,6 +68,14 @@ namespace Lingfu.Art
                 if (c != null && !string.IsNullOrEmpty(c.key) && c.atlasSprite != null && c.frames != null && c.frames.Length > 0)
                 {
                     _fxIndex[c.key] = c;
+                }
+            }
+            _audioIndex = new Dictionary<string, AudioClip>(StringComparer.OrdinalIgnoreCase);
+            foreach (var a in audioClips)
+            {
+                if (!string.IsNullOrEmpty(a.key) && a.clip != null)
+                {
+                    _audioIndex[a.key] = a.clip;
                 }
             }
         }
@@ -89,12 +106,50 @@ namespace Lingfu.Art
             return null;
         }
 
+        public AudioClip GetAudioClip(string key)
+        {
+            if (_audioIndex == null) RebuildIndex();
+            if (!string.IsNullOrEmpty(key) && _audioIndex.TryGetValue(key, out AudioClip clip))
+            {
+                return clip;
+            }
+            return null;
+        }
+
         public int FxClipCount
         {
             get
             {
                 if (_fxIndex == null) RebuildIndex();
-                return _fxIndex.Count;
+                int n = 0;
+                foreach (var kv in _fxIndex)
+                {
+                    if (!kv.Key.StartsWith("hero-", StringComparison.OrdinalIgnoreCase)) n++;
+                }
+                return n;
+            }
+        }
+
+        public int HeroAnimClipCount
+        {
+            get
+            {
+                if (_fxIndex == null) RebuildIndex();
+                int n = 0;
+                foreach (var kv in _fxIndex)
+                {
+                    if (kv.Key.StartsWith("hero-", StringComparison.OrdinalIgnoreCase)) n++;
+                }
+                return n;
+            }
+        }
+
+        public int AudioClipCount
+        {
+            get
+            {
+                if (_audioIndex == null) RebuildIndex();
+                return _audioIndex.Count;
             }
         }
     }

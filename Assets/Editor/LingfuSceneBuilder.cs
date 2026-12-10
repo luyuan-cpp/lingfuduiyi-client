@@ -26,12 +26,19 @@ namespace Lingfu.Editor
         private class NineSliceTable { public NineSliceItem[] borders; }
 
         [Serializable]
-        private class FxAnimFrameJson { public int[] atlasRectTopLeft; public int durationMs; }
+        private class FxAnimFrameJson
+        {
+            public int[] atlasRectTopLeft;
+            public int[] atlasRectBottomLeft;
+            public int durationMs;
+        }
         [Serializable]
         private class FxAnimJson
         {
             public string name;
+            public string entityName;
             public int[] atlasCanvas;
+            public float runtimeScaleFromMaster;
             public bool loop;
             public FxAnimFrameJson[] frames;
         }
@@ -42,8 +49,13 @@ namespace Lingfu.Editor
             public bool ok;
             public int total_sprites_bound;
             public int fx_clips_bound;
+            public int hero_anim_clips_bound;
+            public int clip_frames_invalid;
+            public int audio_clips_bound;
+            public bool sprite_atlas_v2_ready;
             public int ui_tabs_wired;
             public bool fx_animator_wired;
+            public bool audio_manager_wired;
             public int nine_slice_expected;
             public int nine_slice_verified;
             public int boards_verified;
@@ -110,6 +122,18 @@ namespace Lingfu.Editor
             }
             registry.entries.Clear();
             registry.fxClips.Clear();
+            registry.audioClips.Clear();
+
+            string[] animGuids = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Art/animations" });
+            foreach (string g in animGuids)
+            {
+                string ap = AssetDatabase.GUIDToAssetPath(g);
+                if (AssetImporter.GetAtPath(ap) is TextureImporter ti && ti.maxTextureSize < 2048)
+                {
+                    AssetDatabase.ImportAsset(ap, ImportAssetOptions.ForceUpdate);
+                }
+            }
+            bool atlasReady = LingfuUiSpriteAtlasPrebuild.EnsureUiControlsAtlas();
 
             string[] guids = AssetDatabase.FindAssets("t:Sprite", new[] { "Assets/Art" });
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -130,6 +154,8 @@ namespace Lingfu.Editor
             }
             registry.RebuildIndex();
             BakeFxClips(registry);
+            BakeHeroAnimClips(registry);
+            BakeAudioClips(registry);
             registry.RebuildIndex();
             registry.fallbackSprite = registry.GetSprite("ui/controls/panel_main");
             EditorUtility.SetDirty(registry);
@@ -162,6 +188,7 @@ namespace Lingfu.Editor
             var cam = camGo.AddComponent<Camera>();
             cam.orthographic = true;
             cam.backgroundColor = new Color(0.95f, 0.92f, 0.85f, 1f);
+            camGo.AddComponent<AudioListener>();
             camGo.tag = "MainCamera";
 
             var esGo = new GameObject("EventSystem");
@@ -205,9 +232,10 @@ namespace Lingfu.Editor
             var tabBtns = new Button[5];
             for (int i = 0; i < 5; i++)
             {
-                float x0 = 0.04f + i * 0.184f;
+                // Leave top-right 0.86..1.00 clear for mini-game capsule controls
+                float x0 = 0.03f + i * 0.148f;
                 tabBtns[i] = CreateActionButton($"TabBtn_{i}", safeGo.transform, i == 0 ? tabSelSp : tabNormSp, tabTitles[i],
-                    new Vector2(x0, 0.935f), new Vector2(x0 + 0.176f, 0.992f));
+                    new Vector2(x0, 0.935f), new Vector2(x0 + 0.142f, 0.992f));
                 focusNav.Register(tabBtns[i]);
             }
 
@@ -218,17 +246,25 @@ namespace Lingfu.Editor
 
             var teleBar = CreateSlicedPanel("BossTelegraphBanner", safeGo.transform, registry.GetSprite("ui/controls/panel_tooltip"),
                 new Vector2(0.10f, 0.815f), new Vector2(0.90f, 0.870f));
-            Text teleTxt = CreateText("TelegraphBannerText", teleBar.transform, "首领提前一整轮点名预告 / 公平轮换易势提示区", 19, TextAnchor.MiddleCenter);
+            Text teleTxt = CreateText("TelegraphBannerText", teleBar.transform, "首领提前一整轮点名预告 / 公平轮换易势提示区", 21, TextAnchor.MiddleCenter);
 
             var fpBar = CreateSlicedPanel("FairPlayBanner", safeGo.transform, registry.GetSprite("ui/controls/list_row--normal"),
                 new Vector2(0.16f, 0.770f), new Vector2(0.84f, 0.810f));
-            Text fpTxt = CreateText("FairPlayBadgeText", fpBar.transform, "不肝 · 不氪(0数值) · 不像上班 · 1-5人随时开战", 17, TextAnchor.MiddleCenter);
+            Text fpTxt = CreateText("FairPlayBadgeText", fpBar.transform, "不肝 · 不氪(0数值) · 不像上班 · 1-5人随时开战", 20, TextAnchor.MiddleCenter);
 
-            // Hero & Boss Portraits
+            // Hero & Boss Portraits (Hero includes live spritesheet animator driving 22 accepted hero clips!)
             Image heroImg = CreateAnchoredImage("HeroPortrait", safeGo.transform, registry.GetSprite("characters/hero-01/avatar-512"),
                 new Vector2(0.02f, 0.22f), new Vector2(0.13f, 0.44f));
+            var heroAnim = heroImg.gameObject.AddComponent<LingfuSpriteSheetAnimator>();
+            heroAnim.artRegistry = registry;
+            heroAnim.targetImage = heroImg;
+            heroAnim.hideTargetOnStop = false;
+            heroAnim.autoReturnClipKey = "hero-01/front3q/idle";
             Image bossImg = CreateAnchoredImage("BossPortrait", safeGo.transform, registry.GetSprite("characters/enemy-01/avatar-512"),
                 new Vector2(0.87f, 0.54f), new Vector2(0.98f, 0.76f));
+            Button btnMute = CreateActionButton("BtnToggleMute", safeGo.transform, secondaryBtnSp, "音效开",
+                new Vector2(0.780f, 0.935f), new Vector2(0.855f, 0.992f));
+            focusNav.Register(btnMute);
 
             // Center FX Spritesheet Animator Overlay (drives all 31 accepted FX atlases!)
             Image fxImg = CreateAnchoredImage("BattleFxOverlay", safeGo.transform, null,
@@ -242,22 +278,23 @@ namespace Lingfu.Editor
             // Bottom HUD Panel + Log
             var botPanel = CreateSlicedPanel("BottomHudPanel", safeGo.transform, panelMainSp,
                 new Vector2(0.03f, 0.01f), new Vector2(0.97f, 0.14f));
-            Text handTxt = CreateText("HandSummaryText", botPanel.transform, "手牌与灵气区（就绪）", 20, TextAnchor.UpperCenter);
-            Text logTxt = CreateText("BattleLogText", botPanel.transform, "等待开始 1-5 人弹性对弈...", 18, TextAnchor.LowerCenter);
+            Text handTxt = CreateText("HandSummaryText", botPanel.transform, "手牌与灵气区（就绪）", 21, TextAnchor.UpperCenter);
+            Text logTxt = CreateText("BattleLogText", botPanel.transform, "等待开始 1-5 人弹性对弈...", 20, TextAnchor.LowerCenter);
 
-            // 4 Interactive Playable Hand Card Slots with Real Card Art + Spring Borders
-            var handBtns = new Button[4];
-            var handImgs = new Image[4];
-            var handLbls = new Text[4];
-            for (int i = 0; i < 4; i++)
+            // Up to 10 Interactive Fanned Playable Hand Card Slots matching MaxHandSize=10
+            var handBtns = new Button[10];
+            var handImgs = new Image[10];
+            var handLbls = new Text[10];
+            for (int i = 0; i < 10; i++)
             {
-                float x0 = 0.24f + i * 0.135f;
+                float x0 = 0.24f + (i % 4) * 0.135f;
                 var slotImg = CreateSlicedPanel($"HandCardSlot_{i + 1}", safeGo.transform, panelModalSp,
-                    new Vector2(x0, 0.15f), new Vector2(x0 + 0.12f, 0.34f));
+                    new Vector2(x0, 0.15f), new Vector2(x0 + 0.115f, 0.34f));
                 handBtns[i] = slotImg.gameObject.AddComponent<Button>();
                 handImgs[i] = CreateAnchoredImage("Art", slotImg.transform, registry.GetSprite("cards/art/collectible-f01-minion-01"),
-                    new Vector2(0.10f, 0.36f), new Vector2(0.90f, 0.92f));
-                handLbls[i] = CreateText("Label", slotImg.transform, $"手牌 {i + 1}", 16, TextAnchor.LowerCenter);
+                    new Vector2(0.10f, 0.38f), new Vector2(0.90f, 0.92f));
+                handLbls[i] = CreateText("Label", slotImg.transform, $"手牌 {i + 1}", 19, TextAnchor.LowerCenter);
+                slotImg.gameObject.SetActive(i < 4);
                 focusNav.Register(handBtns[i]);
             }
 
@@ -344,6 +381,13 @@ namespace Lingfu.Editor
             var net = appGo.AddComponent<LingfuNetworkClient>();
             var remote = appGo.AddComponent<LingfuRemoteAssetLoader>();
             var inputCtrl = appGo.AddComponent<LingfuUnifiedInputController>();
+            var audioMgr = appGo.AddComponent<LingfuAudioManager>();
+            audioMgr.artRegistry = registry;
+            var gameFeel = appGo.AddComponent<LingfuGameFeelController>();
+            gameFeel.shakeTarget = safeRt;
+            gameFeel.fxParent = canvasGo.transform;
+            gameFeel.heroPortraitImage = heroImg;
+            gameFeel.bossPortraitImage = bossImg;
             inputCtrl.focusNavigator = focusNav;
             var app = appGo.AddComponent<LingfuGameApp>();
             app.artRegistry = registry;
@@ -351,6 +395,10 @@ namespace Lingfu.Editor
             app.remoteLoader = remote;
             app.inputController = inputCtrl;
             app.fxAnimator = fxAnim;
+            app.heroAnimator = heroAnim;
+            app.audioManager = audioMgr;
+            app.gameFeel = gameFeel;
+            app.btnToggleMute = btnMute;
             app.tabButtons = tabBtns;
             app.tabPanels = tabPanels;
             app.boardBackground = bgImg;
@@ -398,7 +446,8 @@ namespace Lingfu.Editor
             EditorSceneManager.SaveScene(scene, MainScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MainScenePath, true) };
 
-            var report = RunSelfChecks(registry.entries.Count, registry.FxClipCount, tabBtns.Length, fxAnim != null,
+            var report = RunSelfChecks(registry, registry.entries.Count, registry.FxClipCount, registry.HeroAnimClipCount, registry.AudioClipCount,
+                atlasReady, tabBtns.Length, fxAnim != null, audioMgr != null,
                 expectedNineSlices.Count, nineSliceVerified, boardsVerified, handBtns.Length, esGo != null);
             string reportPath = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "IntegrationReports/unity_batch_verification.json");
             File.WriteAllText(reportPath, JsonUtility.ToJson(report, true));
@@ -462,7 +511,114 @@ namespace Lingfu.Editor
             }
         }
 
-        private static VerificationReport RunSelfChecks(int spritesBound, int fxClipsBound, int uiTabsWired, bool fxAnimatorWired,
+        private static void BakeHeroAnimClips(LingfuArtRegistry registry)
+        {
+            string animRoot = Path.Combine(Application.dataPath, "Art/animations");
+            if (!Directory.Exists(animRoot)) return;
+            foreach (string animPath in Directory.GetFiles(animRoot, "animation.json", SearchOption.AllDirectories))
+            {
+                string dir = Path.GetDirectoryName(animPath);
+                if (string.IsNullOrEmpty(dir)) continue;
+                string relDir = dir.Substring(animRoot.Length + 1).Replace("\\", "/");
+                Sprite atlasSp = registry.GetSprite($"animations/{relDir}/atlas");
+                if (atlasSp == null || atlasSp.texture == null) continue;
+
+                var meta = JsonUtility.FromJson<FxAnimJson>(File.ReadAllText(animPath));
+                if (meta?.frames == null || meta.frames.Length == 0) continue;
+
+                float scale = meta.runtimeScaleFromMaster > 0f ? meta.runtimeScaleFromMaster : 1f;
+                int texW = atlasSp.texture.width;
+                int texH = atlasSp.texture.height;
+                string fullAtlasPath = Path.Combine(dir, "atlas.png");
+                if (TryReadPngSize(fullAtlasPath, out int pngW, out int pngH))
+                {
+                    texW = pngW;
+                    texH = pngH;
+                }
+
+                int n = meta.frames.Length;
+                int cols = Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(n)));
+                int rows = Mathf.Max(1, Mathf.CeilToInt((float)n / cols));
+                float cellW = (float)texW / cols;
+                float cellH = (float)texH / rows;
+
+                var specs = new List<FxFrameSpec>(n);
+                for (int fi = 0; fi < n; fi++)
+                {
+                    var f = meta.frames[fi];
+                    int dur = (f != null && f.durationMs > 0) ? f.durationMs : 120;
+                    if (f?.atlasRectBottomLeft != null && f.atlasRectBottomLeft.Length >= 4)
+                    {
+                        float x = f.atlasRectBottomLeft[0] * scale;
+                        float y = f.atlasRectBottomLeft[1] * scale;
+                        float w = f.atlasRectBottomLeft[2] * scale;
+                        float h = f.atlasRectBottomLeft[3] * scale;
+                        specs.Add(new FxFrameSpec
+                        {
+                            x = Mathf.Clamp(x, 0f, texW - 1f),
+                            y = Mathf.Clamp(y, 0f, texH - 1f),
+                            w = Mathf.Clamp(w, 1f, texW - Mathf.Max(0f, x)),
+                            h = Mathf.Clamp(h, 1f, texH - Mathf.Max(0f, y)),
+                            durationMs = dur
+                        });
+                    }
+                    else if (f?.atlasRectTopLeft != null && f.atlasRectTopLeft.Length >= 4)
+                    {
+                        float x = f.atlasRectTopLeft[0] * scale;
+                        float yTop = f.atlasRectTopLeft[1] * scale;
+                        float w = f.atlasRectTopLeft[2] * scale;
+                        float h = f.atlasRectTopLeft[3] * scale;
+                        float yBottom = Mathf.Max(0f, texH - yTop - h);
+                        specs.Add(new FxFrameSpec
+                        {
+                            x = Mathf.Clamp(x, 0f, texW - 1f),
+                            y = Mathf.Clamp(yBottom, 0f, texH - 1f),
+                            w = Mathf.Clamp(w, 1f, texW - Mathf.Max(0f, x)),
+                            h = Mathf.Clamp(h, 1f, texH - Mathf.Max(0f, yBottom)),
+                            durationMs = dur
+                        });
+                    }
+                    else
+                    {
+                        int col = fi % cols;
+                        int row = fi / cols;
+                        specs.Add(new FxFrameSpec { x = col * cellW, y = Mathf.Max(0f, texH - (row + 1) * cellH), w = cellW, h = cellH, durationMs = dur });
+                    }
+                }
+                if (specs.Count == 0) continue;
+
+                registry.fxClips.Add(new FxClipEntry
+                {
+                    key = relDir,
+                    displayName = string.IsNullOrEmpty(meta.entityName) ? relDir : meta.entityName,
+                    atlasSprite = atlasSp,
+                    atlasWidth = texW,
+                    atlasHeight = texH,
+                    loop = meta.loop,
+                    frames = specs.ToArray()
+                });
+            }
+        }
+
+        private static void BakeAudioClips(LingfuArtRegistry registry)
+        {
+            string[] guids = AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/Art/audio" });
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string guid in guids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                if (clip == null) continue;
+                string key = Path.GetFileNameWithoutExtension(path);
+                if (seen.Add(key))
+                {
+                    registry.audioClips.Add(new AudioClipEntry { key = key, clip = clip });
+                }
+            }
+        }
+
+        private static VerificationReport RunSelfChecks(LingfuArtRegistry registry, int spritesBound, int fxClipsBound, int heroAnimClipsBound, int audioClipsBound,
+            bool atlasReady, int uiTabsWired, bool fxAnimatorWired, bool audioManagerWired,
             int nineExpected, int nineVerified, int boardsVerified, int handSlots, bool hasEs)
         {
             IPlatformService[] adapters =
@@ -505,6 +661,11 @@ namespace Lingfu.Editor
                 banned_card_ids = new[] { "collectible-f01-minion-14" },
                 triggered_finisher_id = "finisher_gold_toad",
                 last_celebration_banner = "招财红包雨",
+                ai_turn_steps = new[]
+                {
+                    new AITurnStepDto { actor_name = "云台切磋道友·青风(AI)", action = "think", summary = "正在审视场面思索对策……", fx_key = "turn", delay_ms = 460 },
+                    new AITurnStepDto { actor_name = "云台切磋道友·青风(AI)", action = "play_card", summary = "打出「清风一剑」", fx_key = "spell_sword", delay_ms = 560 }
+                },
                 player_count = 1,
                 combat_bonus = 0,
                 boss = new BossDto { boss_id = "enemy-01", telegraph_kind = "heavy_cleave", exposed = true, escort_alive = true, escort_hp = 12 },
@@ -528,6 +689,7 @@ namespace Lingfu.Editor
 
             bool roundtripOk = backSnap != null && backSnap.last_fx_key == "spell_sword" && backSnap.tower_floor == 7 &&
                                backSnap.tower_sigil_ids != null && backSnap.tower_sigil_ids.Length == 2 &&
+                               backSnap.ai_turn_steps != null && backSnap.ai_turn_steps.Length == 2 && backSnap.ai_turn_steps[0].action == "think" &&
                                backPack != null && !backPack.paid_gacha && backPack.revealed_cards != null && backPack.revealed_cards.Length == 1 &&
                                backTower != null && backTower.tower != null && backTower.tower.pending_offer_sigil_ids.Length == 3;
 
@@ -560,15 +722,41 @@ namespace Lingfu.Editor
                 }
             }
 
+            int clipFramesInvalid = 0;
+            if (registry != null && registry.fxClips != null)
+            {
+                foreach (var clip in registry.fxClips)
+                {
+                    if (clip == null || clip.atlasWidth <= 0 || clip.atlasHeight <= 0 || clip.frames == null || clip.frames.Length == 0)
+                    {
+                        clipFramesInvalid++;
+                        continue;
+                    }
+                    foreach (var fr in clip.frames)
+                    {
+                        if (fr.w <= 16f || fr.h <= 16f || fr.x < -1f || fr.y < -1f ||
+                            fr.x + fr.w > clip.atlasWidth + 2f || fr.y + fr.h > clip.atlasHeight + 2f)
+                        {
+                            clipFramesInvalid++;
+                        }
+                    }
+                }
+            }
+
             bool allOk = spritesBound > 200 &&
                          fxClipsBound >= 30 &&
+                         heroAnimClipsBound >= 22 &&
+                         clipFramesInvalid == 0 &&
+                         audioClipsBound >= 12 &&
+                         atlasReady &&
                          uiTabsWired == 5 &&
                          fxAnimatorWired &&
+                         audioManagerWired &&
                          nineExpected > 0 && nineVerified == nineExpected &&
                          boardsVerified == 6 &&
                          catalogCount == 121 &&
                          loreCount == 121 &&
-                         handSlots == 4 &&
+                         handSlots >= 4 &&
                          adaptersOk == 4 &&
                          guardBlocked &&
                          roundtripOk &&
@@ -580,8 +768,13 @@ namespace Lingfu.Editor
                 ok = allOk,
                 total_sprites_bound = spritesBound,
                 fx_clips_bound = fxClipsBound,
+                hero_anim_clips_bound = heroAnimClipsBound,
+                clip_frames_invalid = clipFramesInvalid,
+                audio_clips_bound = audioClipsBound,
+                sprite_atlas_v2_ready = atlasReady,
                 ui_tabs_wired = uiTabsWired,
                 fx_animator_wired = fxAnimatorWired,
+                audio_manager_wired = audioManagerWired,
                 nine_slice_expected = nineExpected,
                 nine_slice_verified = nineVerified,
                 boards_verified = boardsVerified,
@@ -644,9 +837,36 @@ namespace Lingfu.Editor
             txt.text = text;
             txt.fontSize = fontSize;
             txt.alignment = align;
-            txt.color = new Color(0.18f, 0.14f, 0.10f, 1f);
+            txt.color = new Color(0.14f, 0.10f, 0.07f, 1f);
             txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var sh = go.AddComponent<Shadow>();
+            sh.effectColor = new Color(0.98f, 0.94f, 0.85f, 0.65f);
+            sh.effectDistance = new Vector2(1.2f, -1.2f);
             return txt;
+        }
+
+        private static bool TryReadPngSize(string fullPath, out int w, out int h)
+        {
+            w = 0;
+            h = 0;
+            if (!File.Exists(fullPath)) return false;
+            try
+            {
+                using (var fs = File.OpenRead(fullPath))
+                {
+                    if (fs.Length < 24) return false;
+                    byte[] hdr = new byte[24];
+                    if (fs.Read(hdr, 0, 24) < 24) return false;
+                    if (hdr[0] != 0x89 || hdr[1] != 0x50 || hdr[2] != 0x4E || hdr[3] != 0x47) return false;
+                    w = (hdr[16] << 24) | (hdr[17] << 16) | (hdr[18] << 8) | hdr[19];
+                    h = (hdr[20] << 24) | (hdr[21] << 16) | (hdr[22] << 8) | hdr[23];
+                    return w > 0 && h > 0;
+                }
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         private static void EnsureDir(string relPath)

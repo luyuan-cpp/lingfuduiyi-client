@@ -13,6 +13,50 @@ MonoBehaviour:
   m_Name: LingfuArtRegistry
   m_EditorClassIdentifier: Assembly-CSharp::Lingfu.Art.LingfuArtRegistry
   entries:
+  - key: animations/hero-01/front3q/attack/atlas
+    sprite: {fileID: 21300000, guid: 7dbf547e2fe7f66469f9232dd423c546, type: 3}
+  - key: animations/hero-01/front3q/cast/atlas
+    sprite: {fileID: 21300000, guid: ea366f4e51871374c84710d3c4a123e5, type: 3}
+  - key: animations/hero-01/front3q/defeat/atlas
+    sprite: {fileID: 21300000, guid: daf24a74f30ee8747959fbdec8cfe55e, type: 3}
+  - key: animations/hero-01/front3q/enter/atlas
+    sprite: {fileID: 21300000, guid: 42b7d71021533f64bbcdb1f9a40eb695, type: 3}
+  - key: animations/hero-01/front3q/hurt/atlas
+    sprite: {fileID: 21300000, guid: cdceb730fc89813488b88413f8a584e7, type: 3}
+  - key: animations/hero-01/front3q/idle/atlas
+    sprite: {fileID: 21300000, guid: d39219bb90fe76347b1163c05b227113, type: 3}
+  - key: animations/hero-01/front3q/victory/atlas
+    sprite: {fileID: 21300000, guid: 1455508e51906c24d83d711bb2f33032, type: 3}
+  - key: animations/hero-01/portrait/attack/atlas
+    sprite: {fileID: 21300000, guid: f7b27049e527cca4481485a935ca75ce, type: 3}
+  - key: animations/hero-02/front3q/attack/atlas
+    sprite: {fileID: 21300000, guid: 037a8a0c42bace04387f0c5d23fb33b1, type: 3}
+  - key: animations/hero-02/front3q/cast/atlas
+    sprite: {fileID: 21300000, guid: f7af36903e73c364e938eb4f36036409, type: 3}
+  - key: animations/hero-02/front3q/defeat/atlas
+    sprite: {fileID: 21300000, guid: a291a6221752bc2458fd715dd2a4d4c2, type: 3}
+  - key: animations/hero-02/front3q/enter/atlas
+    sprite: {fileID: 21300000, guid: 946a07af51829514788c3dce5a1a47bf, type: 3}
+  - key: animations/hero-02/front3q/hurt/atlas
+    sprite: {fileID: 21300000, guid: 21d0519622fc31b44823175159e9f3e1, type: 3}
+  - key: animations/hero-02/front3q/idle/atlas
+    sprite: {fileID: 21300000, guid: dc456c88e0810b54abfc1d9150182372, type: 3}
+  - key: animations/hero-02/front3q/victory/atlas
+    sprite: {fileID: 21300000, guid: 50ce98dbc022cf04d94daadd6727dcad, type: 3}
+  - key: animations/hero-03/front3q/attack/atlas
+    sprite: {fileID: 21300000, guid: e4307f5f0fbc9f24f819e7c0982bbe0e, type: 3}
+  - key: animations/hero-03/front3q/cast/atlas
+    sprite: {fileID: 21300000, guid: 3d51c93db9ba00647b43fccb371bbaac, type: 3}
+  - key: animations/hero-03/front3q/defeat/atlas
+    sprite: {fileID: 21300000, guid: 727bfc7ea3a329f4cb6ecff83a62fde5, type: 3}
+  - key: animations/hero-03/front3q/enter/atlas
+    sprite: {fileID: 21300000, guid: 6eac909d8698e51499528f80be75abb0, type: 3}
+  - key: animations/hero-03/front3q/hurt/atlas
+    sprite: {fileID: 21300000, guid: 22c4c55fd2ade144d890803d27fb1935, type: 3}
+  - key: animations/hero-03/front3q/idle/atlas
+    sprite: {fileID: 21300000, guid: dc5d0e8cfaf548b40bd5789191bd63a8, type: 3}
+  - key: animations/hero-03/front3q/victory/atlas
+    sprite: {fileID: 21300000, guid: c1e279671db0eaf43b1393af0035b779, type: 3}
   - key: boards/board-01/background
     sprite: {fileID: 21300000, guid: 88a6a95f011aea443a564478c4eca832, type: 3}
   - key: boards/board-01/foreground
@@ -1677,4 +1721,682 @@ MonoBehaviour:
       w: 500
       h: 500
       durationMs: 220
+  - key: hero-01/front3q/cast
+    displayName: "\u6C88\u9752\u5C9A"
+    atlasSprite: {fileID: 21300000, guid: ea366f4e51871374c84710d3c4a123e5, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 100
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 100
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 90
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 140
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 170
+  - key: hero-01/front3q/defeat
+    displayName: "\u6C88\u9752\u5C9A"
+    atlasSprite: {fileID: 21300000, guid: daf24a74f30ee8747959fbdec8cfe55e, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 90
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 100
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 110
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 120
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 130
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 170
+  - key: hero-01/front3q/enter
+    displayName: "\u6C88\u9752\u5C9A"
+    atlasSprite: {fileID: 21300000, guid: 42b7d71021533f64bbcdb1f9a40eb695, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 80
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 80
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 90
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 100
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 100
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 110
+  - key: hero-01/front3q/idle
+    displayName: "\u6C88\u9752\u5C9A"
+    atlasSprite: {fileID: 21300000, guid: d39219bb90fe76347b1163c05b227113, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 1368
+      w: 1344
+      h: 1344
+      durationMs: 500
+    - x: 1368
+      y: 1368
+      w: 1344
+      h: 1344
+      durationMs: 420
+    - x: 4.517648
+      y: 4.517648
+      w: 758.9649
+      h: 758.9649
+      durationMs: 180
+    - x: 1368
+      y: 8
+      w: 1344
+      h: 1344
+      durationMs: 500
+  - key: hero-01/front3q/victory
+    displayName: "\u6C88\u9752\u5C9A"
+    atlasSprite: {fileID: 21300000, guid: 1455508e51906c24d83d711bb2f33032, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 140
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 160
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 160
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 170
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 210
+  - key: hero-02/front3q/attack
+    displayName: "\u82CF\u5C0F\u94C3"
+    atlasSprite: {fileID: 21300000, guid: 037a8a0c42bace04387f0c5d23fb33b1, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 100
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 140
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 70
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 90
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 100
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 140
+  - key: hero-02/front3q/cast
+    displayName: "\u82CF\u5C0F\u94C3"
+    atlasSprite: {fileID: 21300000, guid: f7af36903e73c364e938eb4f36036409, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 100
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 100
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 90
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 140
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 170
+  - key: hero-02/front3q/defeat
+    displayName: "\u82CF\u5C0F\u94C3"
+    atlasSprite: {fileID: 21300000, guid: a291a6221752bc2458fd715dd2a4d4c2, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 120
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 120
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 120
+  - key: hero-02/front3q/enter
+    displayName: "\u82CF\u5C0F\u94C3"
+    atlasSprite: {fileID: 21300000, guid: 946a07af51829514788c3dce5a1a47bf, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 80
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 80
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 90
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 100
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 100
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 110
+  - key: hero-02/front3q/hurt
+    displayName: "\u82CF\u5C0F\u94C3"
+    atlasSprite: {fileID: 21300000, guid: 21d0519622fc31b44823175159e9f3e1, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 1368
+      w: 1344
+      h: 1344
+      durationMs: 70
+    - x: 1368
+      y: 1368
+      w: 1344
+      h: 1344
+      durationMs: 90
+    - x: 4.517648
+      y: 4.517648
+      w: 758.9649
+      h: 758.9649
+      durationMs: 100
+    - x: 1368
+      y: 8
+      w: 1344
+      h: 1344
+      durationMs: 140
+  - key: hero-02/front3q/idle
+    displayName: "\u82CF\u5C0F\u94C3"
+    atlasSprite: {fileID: 21300000, guid: dc456c88e0810b54abfc1d9150182372, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 1368
+      w: 1344
+      h: 1344
+      durationMs: 500
+    - x: 1368
+      y: 1368
+      w: 1344
+      h: 1344
+      durationMs: 420
+    - x: 4.517648
+      y: 4.517648
+      w: 758.9649
+      h: 758.9649
+      durationMs: 180
+    - x: 1368
+      y: 8
+      w: 1344
+      h: 1344
+      durationMs: 500
+  - key: hero-02/front3q/victory
+    displayName: "\u82CF\u5C0F\u94C3"
+    atlasSprite: {fileID: 21300000, guid: 50ce98dbc022cf04d94daadd6727dcad, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 140
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 160
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 180
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 180
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 180
+  - key: hero-03/front3q/attack
+    displayName: "\u80E1\u767E\u8349"
+    atlasSprite: {fileID: 21300000, guid: e4307f5f0fbc9f24f819e7c0982bbe0e, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 100
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 140
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 70
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 90
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 100
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 140
+  - key: hero-03/front3q/cast
+    displayName: "\u80E1\u767E\u8349"
+    atlasSprite: {fileID: 21300000, guid: 3d51c93db9ba00647b43fccb371bbaac, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 100
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 100
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 90
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 140
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 170
+  - key: hero-03/front3q/defeat
+    displayName: "\u80E1\u767E\u8349"
+    atlasSprite: {fileID: 21300000, guid: 727bfc7ea3a329f4cb6ecff83a62fde5, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 120
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 120
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 120
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 120
+  - key: hero-03/front3q/enter
+    displayName: "\u80E1\u767E\u8349"
+    atlasSprite: {fileID: 21300000, guid: 6eac909d8698e51499528f80be75abb0, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 70
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 80
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 90
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 90
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 100
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 130
+  - key: hero-03/front3q/hurt
+    displayName: "\u80E1\u767E\u8349"
+    atlasSprite: {fileID: 21300000, guid: 22c4c55fd2ade144d890803d27fb1935, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 70
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 90
+    - x: 4.491232
+      y: 13.473696
+      w: 754.527
+      h: 754.527
+      durationMs: 100
+    - x: 1368
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 140
+  - key: hero-03/front3q/idle
+    displayName: "\u80E1\u767E\u8349"
+    atlasSprite: {fileID: 21300000, guid: dc5d0e8cfaf548b40bd5789191bd63a8, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 1024
+    loop: 1
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 500
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 420
+    - x: 4.491232
+      y: 13.473696
+      w: 754.527
+      h: 754.527
+      durationMs: 180
+    - x: 1368
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 500
+  - key: hero-03/front3q/victory
+    displayName: "\u80E1\u767E\u8349"
+    atlasSprite: {fileID: 21300000, guid: c1e279671db0eaf43b1393af0035b779, type: 3}
+    atlasWidth: 1024
+    atlasHeight: 684
+    loop: 0
+    frames:
+    - x: 8
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 160
+    - x: 1368
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 160
+    - x: 2728
+      y: 1384
+      w: 1344
+      h: 1344
+      durationMs: 160
+    - x: 3
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 160
+    - x: 513
+      y: 9
+      w: 504
+      h: 504
+      durationMs: 160
+    - x: 2728
+      y: 24
+      w: 1344
+      h: 1344
+      durationMs: 160
+  audioClips:
+  - key: bgm_battle
+    clip: {fileID: 8300000, guid: 29f3659208fcb1b4996eb5012fa01688, type: 3}
+  - key: bgm_lobby
+    clip: {fileID: 8300000, guid: 57ba0af09c3d40b4cabeddfc68966e4c, type: 3}
+  - key: sfx_attack
+    clip: {fileID: 8300000, guid: 7cee3add08768f24489b5b88ebe69dcb, type: 3}
+  - key: sfx_button
+    clip: {fileID: 8300000, guid: 596b4b0f4cc1e7f4fbc4fd2aee920df8, type: 3}
+  - key: sfx_card_play
+    clip: {fileID: 8300000, guid: b1f6aa32fd814e343a72d2071edb8cd9, type: 3}
+  - key: sfx_defeat
+    clip: {fileID: 8300000, guid: da99a132ce53b72448b0ac16064f3a6c, type: 3}
+  - key: sfx_heal
+    clip: {fileID: 8300000, guid: 57954183552a3b2499ba08cb6a815d2f, type: 3}
+  - key: sfx_pack_open
+    clip: {fileID: 8300000, guid: 2a4e9c972b968e14a935c71c34c7e3e8, type: 3}
+  - key: sfx_reward
+    clip: {fileID: 8300000, guid: 4caa5bad65d6c7844b60f030b4353b5b, type: 3}
+  - key: sfx_shield
+    clip: {fileID: 8300000, guid: a8607bc8e237bb9489aeec44bf271f7f, type: 3}
+  - key: sfx_spell
+    clip: {fileID: 8300000, guid: 959e96af859d1f44793a0efa010165b8, type: 3}
+  - key: sfx_victory
+    clip: {fileID: 8300000, guid: 9091673a4bff79649b69ae478d8242f6, type: 3}
   fallbackSprite: {fileID: 21300000, guid: 38546853a5d2b764897ee9bacfb39c8a, type: 3}

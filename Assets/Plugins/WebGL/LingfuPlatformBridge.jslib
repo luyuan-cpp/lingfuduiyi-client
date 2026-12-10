@@ -108,5 +108,25 @@ mergeInto(LibraryManager.library, {
       }
     } catch (e) {}
     notify(true);
+  },
+
+  // Returns fractional width [0..0.35] occupied by top-right mini-game capsule controls.
+  LF_GetCapsuleRightInsetRatio: function () {
+    try {
+      var mini = (typeof wx !== "undefined" && wx.getMenuButtonBoundingClientRect) ? wx
+        : (typeof tt !== "undefined" && tt.getMenuButtonBoundingClientRect) ? tt
+        : (typeof ks !== "undefined" && ks.getMenuButtonBoundingClientRect) ? ks
+        : (typeof qq !== "undefined" && qq.getMenuButtonBoundingClientRect) ? qq
+        : null;
+      if (mini && typeof mini.getMenuButtonBoundingClientRect === "function" && typeof mini.getSystemInfoSync === "function") {
+        var rect = mini.getMenuButtonBoundingClientRect();
+        var sys = mini.getSystemInfoSync();
+        if (rect && sys && sys.windowWidth > 0 && rect.left > 0) {
+          var ratio = (sys.windowWidth - rect.left) / sys.windowWidth;
+          if (ratio > 0 && ratio < 0.35) return ratio;
+        }
+      }
+    } catch (e) {}
+    return 0.0;
   }
 });

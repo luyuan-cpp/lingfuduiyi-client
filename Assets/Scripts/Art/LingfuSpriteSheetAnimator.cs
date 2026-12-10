@@ -13,7 +13,10 @@ namespace Lingfu.Art
     {
         public LingfuArtRegistry artRegistry;
         public Image targetImage;
+        public bool hideTargetOnStop = true;
+        public string autoReturnClipKey;
 
+        public event Action<string> OnClipCompleted;
         public string LastPlayedKey { get; private set; }
         public bool IsPlaying { get; private set; }
 
@@ -26,7 +29,7 @@ namespace Lingfu.Art
         private void Awake()
         {
             if (targetImage == null) targetImage = GetComponent<Image>();
-            if (targetImage != null) targetImage.enabled = false;
+            if (targetImage != null && hideTargetOnStop) targetImage.enabled = false;
         }
 
         public bool Play(string fxKey)
@@ -56,10 +59,16 @@ namespace Lingfu.Art
 
         public void Stop()
         {
+            string finishedKey = _currentClip != null ? _currentClip.key : LastPlayedKey;
             IsPlaying = false;
             _currentClip = null;
             _currentFrames = null;
-            if (targetImage != null) targetImage.enabled = false;
+            if (targetImage != null && hideTargetOnStop) targetImage.enabled = false;
+            OnClipCompleted?.Invoke(finishedKey);
+            if (!string.IsNullOrEmpty(autoReturnClipKey) && !string.Equals(finishedKey, autoReturnClipKey, StringComparison.OrdinalIgnoreCase))
+            {
+                Play(autoReturnClipKey);
+            }
         }
 
         private void Update()

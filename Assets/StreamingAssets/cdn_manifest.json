@@ -8,8 +8,16 @@
       "zip_file": "core-boot.zip",
       "bytes": 2691777,
       "file_count": 23,
-      "sha256": "0cfa5414e819ebf78940e82cad1024e4ba585ff9058e7d6559ee103f37ba1e0f",
+      "sha256": "7c73875739c358264d7fe38ee2a69164d2e5663f118d826198b1939457c18f67",
       "is_boot_package": true
+    },
+    {
+      "name": "remote-audio-pack",
+      "zip_file": "remote-audio-pack.zip",
+      "bytes": 817899,
+      "file_count": 13,
+      "sha256": "eabb2817baf9b320c6a0b052c2ec8d5deddaff158cd686ba4cd99f07d3e5b678",
+      "is_boot_package": false
     },
     {
       "name": "remote-boards-scenes",
@@ -30,9 +38,9 @@
     {
       "name": "remote-characters-fx",
       "zip_file": "remote-characters-fx.zip",
-      "bytes": 25502090,
-      "file_count": 71,
-      "sha256": "711f1c3f36ecfcb68512fee260ac0c7ee7c89b1a428d7cbe480407bae14fcb97",
+      "bytes": 62417404,
+      "file_count": 115,
+      "sha256": "a63357862271438998e4d889442e27affc17df8d795dc6b79098976b1ca8125a",
       "is_boot_package": false
     },
     {

@@ -62,6 +62,7 @@ namespace Lingfu.Editor
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.mipmapEnabled = false;
+            importer.isReadable = false;
             importer.spritePixelsPerUnit = 100f;
             importer.alphaIsTransparency = assetPath.EndsWith(".png", StringComparison.OrdinalIgnoreCase);
 
@@ -80,7 +81,7 @@ namespace Lingfu.Editor
                 }
             }
 
-            int maxSize = assetPath.Contains("/boards/") || assetPath.Contains("/scenes/") ? 2048 : 1024;
+            int maxSize = (assetPath.Contains("/boards/") || assetPath.Contains("/scenes/") || assetPath.Contains("/animations/")) ? 2048 : 1024;
             importer.maxTextureSize = maxSize;
 
             var android = importer.GetPlatformTextureSettings("Android");
@@ -100,6 +101,22 @@ namespace Lingfu.Editor
             webgl.maxTextureSize = 1024;
             webgl.compressionQuality = 50;
             importer.SetPlatformTextureSettings(webgl);
+        }
+
+        private void OnPreprocessAudio()
+        {
+            if (!assetPath.StartsWith("Assets/Art/audio/", StringComparison.OrdinalIgnoreCase)) return;
+
+            var importer = (AudioImporter)assetImporter;
+            bool isBgm = Path.GetFileNameWithoutExtension(assetPath).StartsWith("bgm_", StringComparison.OrdinalIgnoreCase);
+            importer.forceToMono = !isBgm;
+            importer.loadInBackground = isBgm;
+
+            AudioImporterSampleSettings def = importer.defaultSampleSettings;
+            def.loadType = isBgm ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad;
+            def.compressionFormat = isBgm ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM;
+            def.quality = isBgm ? 0.5f : 0.7f;
+            importer.defaultSampleSettings = def;
         }
     }
 }

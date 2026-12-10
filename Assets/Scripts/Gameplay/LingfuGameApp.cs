@@ -7,6 +7,7 @@ using Lingfu.InputSystemBridge;
 using Lingfu.Network;
 using Lingfu.Platform;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.UI;
 
 namespace Lingfu.Gameplay
@@ -25,10 +26,14 @@ namespace Lingfu.Gameplay
         public LingfuRemoteAssetLoader remoteLoader;
         public LingfuUnifiedInputController inputController;
         public LingfuSpriteSheetAnimator fxAnimator;
+        public LingfuSpriteSheetAnimator heroAnimator;
+        public LingfuAudioManager audioManager;
+        public LingfuGameFeelController gameFeel;
 
         [Header("5-Tab Navigation")]
         public Button[] tabButtons;        // 0:对弈 1:收藏构筑 2:幻境教学 3:良心阁开包 4:社交榜单
         public GameObject[] tabPanels;     // Panel 1..4 overlay roots (Tab 0 shows live battle board)
+        public Button btnToggleMute;
 
         [Header("Layered Board & Battle HUD (Tab 0)")]
         public Image boardBackground;
@@ -54,7 +59,7 @@ namespace Lingfu.Gameplay
         public Button btnTablePet;
         public Button btnRedPacketRain;
 
-        [Header("Playable Hand Card Slots (4 visible quick slots)")]
+        [Header("Playable Hand Card Slots (up to 10 fanned cards)")]
         public Button[] handCardButtons;
         public Image[] handCardArtImages;
         public Text[] handCardLabels;
@@ -126,12 +131,22 @@ namespace Lingfu.Gameplay
         private void Awake()
         {
             Platform = PlatformServiceFactory.CreateDefault();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            Application.targetFrameRate = -1;
+#endif
             if (artRegistry == null)
             {
                 artRegistry = Resources.Load<LingfuArtRegistry>("LingfuArtRegistry");
             }
             if (artRegistry != null) artRegistry.RebuildIndex();
             if (fxAnimator != null && fxAnimator.artRegistry == null) fxAnimator.artRegistry = artRegistry;
+            if (heroAnimator != null)
+            {
+                if (heroAnimator.artRegistry == null) heroAnimator.artRegistry = artRegistry;
+                heroAnimator.hideTargetOnStop = false;
+                heroAnimator.autoReturnClipKey = $"{_selectedHeroId}/front3q/idle";
+            }
+            if (audioManager != null && audioManager.artRegistry == null) audioManager.artRegistry = artRegistry;
         }
 
         private void Start()
@@ -201,26 +216,42 @@ namespace Lingfu.Gameplay
             if (btnPlayFxPreview != null) btnPlayFxPreview.onClick.AddListener(OnClickCycleFxPreview);
             if (btnClaimAllMail != null) btnClaimAllMail.onClick.AddListener(OnClickClaimAllMail);
             if (btnRefreshSocialAndRanks != null) btnRefreshSocialAndRanks.onClick.AddListener(RefreshSocialAndLeaderboards);
+            if (btnToggleMute != null) btnToggleMute.onClick.AddListener(OnClickToggleMute);
 
             remoteLoader?.LoadManifest(m =>
             {
                 if (m != null)
                 {
-                    SetLog($"CDN分包就绪：首包 {m.boot_bytes / 1024f:F1} KiB（< 4 MiB 红线），共 {m.bundles.Length} 个包 · 31套FX帧动画就绪。");
+                    SetLog($"CDN分包就绪：首包 {m.boot_bytes / 1024f:F1} KiB（< 4 MiB 红线），共 {m.bundles.Length} 个包 · 31套FX + 22套英雄动作 + 12首道家音画就绪。");
                 }
             });
 
             LoadLocalCardCatalog();
             ApplyBoardVisuals(_selectedBoardId);
             ApplyHeroAndBossPortraits(_selectedHeroId, "enemy-01");
+            heroAnimator?.Play($"{_selectedHeroId}/front3q/idle");
+            audioManager?.PlayBgm("bgm_lobby");
             RefreshOfflineHandSlots();
             SelectTab(0);
             AutoLoginOnline();
         }
 
+        public void OnClickToggleMute()
+        {
+            if (audioManager == null) return;
+            bool muted = audioManager.ToggleMute();
+            if (btnToggleMute != null)
+            {
+                Text lbl = btnToggleMute.GetComponentInChildren<Text>();
+                if (lbl != null) lbl.text = muted ? "静音中" : "音效开";
+            }
+            SetLog(muted ? "已静音（道家音画可随时点击恢复）。" : "已恢复道家五音配乐与招式音效。");
+        }
+
         public void SelectTab(int index)
         {
             ActiveTabIndex = index;
+            audioManager?.PlaySfx("sfx_button");
             Sprite tabSel = artRegistry != null ? artRegistry.GetSprite("ui/controls/tab_horizontal--selected") : null;
             Sprite tabNorm = artRegistry != null ? artRegistry.GetSprite("ui/controls/tab_horizontal--normal") : null;
             if (tabButtons != null)
@@ -245,6 +276,14 @@ namespace Lingfu.Gameplay
             if (index == 2) RefreshTowerAndTutorial();
             if (index == 3) RefreshFairShopSummary();
             if (index == 4) RefreshSocialAndLeaderboards();
+            inputController?.focusNavigator?.FocusFirstActive();
+        }
+
+        public void ToggleReduceMotion()
+        {
+            if (gameFeel == null) return;
+            gameFeel.reduceMotion = !gameFeel.reduceMotion;
+            SetLog(gameFeel.reduceMotion ? "已开启「减弱动态震动」无障碍模式。" : "已恢复默认出牌飞符与受击震屏手感。");
         }
 
         public void AutoLoginOnline()
@@ -288,7 +327,27 @@ namespace Lingfu.Gameplay
                     RenderCollectionCard();
                 }
             }
+#else
+            StartCoroutine(LoadCatalogWebCoroutine());
 #endif
+        }
+
+        private IEnumerator LoadCatalogWebCoroutine()
+        {
+            string url = Path.Combine(Application.streamingAssetsPath, "cards_catalog.json");
+            using (UnityWebRequest req = UnityWebRequest.Get(url))
+            {
+                yield return req.SendWebRequest();
+                if (req.result == UnityWebRequest.Result.Success && !string.IsNullOrEmpty(req.downloadHandler.text))
+                {
+                    var cat = JsonUtility.FromJson<CardCatalogDto>(req.downloadHandler.text);
+                    if (cat?.cards != null && cat.cards.Length > 0)
+                    {
+                        _catalogCards = cat.cards;
+                        RenderCollectionCard();
+                    }
+                }
+            }
         }
 
         private void StepCatalog(int delta)
@@ -490,6 +549,7 @@ namespace Lingfu.Gameplay
                 SetImageSprite(packVisualImage, artRegistry.GetSprite("packs/pack-01--open_shell"));
             }
             fxAnimator?.Play("pack_open");
+            audioManager?.PlaySfx("sfx_pack_open");
 
             if (Profile == null || networkClient == null)
             {
@@ -735,6 +795,11 @@ namespace Lingfu.Gameplay
                 hand_instance_id = card.instance_id,
                 target_id = "boss"
             });
+            if (gameFeel != null && handCardArtImages != null && slotIdx < handCardArtImages.Length && handCardArtImages[slotIdx] != null)
+            {
+                Vector3 dst = bossPortraitImage != null ? bossPortraitImage.transform.position : (fxAnimator != null ? fxAnimator.transform.position : handCardArtImages[slotIdx].transform.position + Vector3.up * 200f);
+                gameFeel.PlayCardFly(handCardArtImages[slotIdx].sprite, handCardArtImages[slotIdx].transform.position, dst);
+            }
             if (!string.IsNullOrEmpty(card.voice_line))
             {
                 SetLog($"打出「{card.name}」{card.voice_line}");
@@ -750,7 +815,11 @@ namespace Lingfu.Gameplay
                     _offlineMana--;
                     int dmg = _offlineBossExposed ? 4 : 3;
                     _offlineBossHp = Mathf.Max(0, _offlineBossHp - dmg);
-                    fxAnimator?.Play(_offlineBossHp <= 0 ? "victory" : "spell_sword");
+                    string fx = _offlineBossHp <= 0 ? "victory" : "spell_sword";
+                    fxAnimator?.Play(fx);
+                    audioManager?.PlayForFxKey(fx);
+                    heroAnimator?.Play(_offlineBossHp <= 0 ? $"{_selectedHeroId}/front3q/victory" : $"{_selectedHeroId}/front3q/attack");
+                    RefreshOfflineHandSlots();
                     SetLog($"[离线试炼] 施放清风一剑造成 {dmg} 伤！“风起竹动，请道友赐教！” 首领余血：{_offlineBossHp}");
                     if (_offlineBossHp <= 0) SetLog("[离线试炼] 试炼首领伏诛！触发金蟾镇印终结演出！");
                 }
@@ -793,6 +862,8 @@ namespace Lingfu.Gameplay
                     _offlineMana--;
                     _offlineGuardActive = true;
                     fxAnimator?.Play("shield");
+                    audioManager?.PlaySfx("sfx_shield");
+                    RefreshOfflineHandSlots();
                     SetLog("[离线试炼] 运起化劲守势（+4护甲），下回合成功化解重劈将触发首领破绽(+25%易伤)！");
                 }
                 return;
@@ -809,6 +880,9 @@ namespace Lingfu.Gameplay
                     _offlineMana -= 2;
                     _offlineBossHp = Mathf.Max(0, _offlineBossHp - 2);
                     fxAnimator?.Play("hero_power");
+                    audioManager?.PlaySfx("sfx_spell");
+                    heroAnimator?.Play($"{_selectedHeroId}/front3q/cast");
+                    RefreshOfflineHandSlots();
                     SetLog($"[离线试炼] 发动剑气斩！首领余血：{_offlineBossHp}");
                 }
                 return;
@@ -840,6 +914,7 @@ namespace Lingfu.Gameplay
                 }
                 SetTelegraph($"[离线第{_offlineTurn}回合] {expText}");
                 SetLog($"[离线试炼] 进入第 {_offlineTurn} 回合，灵气 {_offlineMana}。{expText}");
+                RefreshOfflineHandSlots();
                 return;
             }
             networkClient?.SendBattleAction(new ClientActionDto { type = "end_turn" });
@@ -875,6 +950,7 @@ namespace Lingfu.Gameplay
             _offlineGuardActive = false;
             _offlineBossExposed = false;
             fxAnimator?.Play("turn");
+            audioManager?.PlayBgm("bgm_battle");
             SetHeader("离线单人秒开沙盒 | 第 1 回合 | 灵气 2 | 守门小道 HP 26");
             SetTelegraph("首领预告：下回合重劈点名！点击「化劲守势」接招可触发破绽(+25%易伤)");
             SetLog("已启动单人离线沙盒：支持点击手牌、化劲守势、英雄技能（H）、结束回合（Space）与全桌红包雨（F）。");
@@ -883,6 +959,7 @@ namespace Lingfu.Gameplay
 
         private void HandleWsConnected()
         {
+            audioManager?.PlayBgm("bgm_battle");
             SetLog("战斗服 WebSocket 已连通，等待权威牌局状态快照...");
         }
 
@@ -919,6 +996,8 @@ namespace Lingfu.Gameplay
                 {
                     _lastPlayedSnapshotEvent = snap.last_event;
                     fxAnimator?.Play(snap.last_fx_key);
+                    audioManager?.PlayForFxKey(snap.last_fx_key);
+                    TriggerHeroCombatFeedback(snap.last_fx_key, snap.phase, snap.winner_team);
                 }
             }
 
@@ -951,7 +1030,49 @@ namespace Lingfu.Gameplay
                 {
                     handSummaryText.text = $"元气:{me.hp}/{me.max_hp}(甲{me.armor}) | 灵气:{me.mana}/{me.max_mana} | 道印:{me.seal_id} | 牌库:{me.deck_count}";
                 }
-                RefreshOnlineHandSlots(me.hand);
+                RefreshOnlineHandSlots(me.hand, me.mana);
+            }
+        }
+
+        private void TriggerHeroCombatFeedback(string fxKey, string phase, string winnerTeam)
+        {
+            string hid = string.IsNullOrEmpty(_selectedHeroId) ? "hero-01" : _selectedHeroId;
+            if (phase == "finished")
+            {
+                bool won = winnerTeam == "players" || (Profile != null && winnerTeam == Profile.player_id);
+                if (heroAnimator != null)
+                {
+                    heroAnimator.autoReturnClipKey = "";
+                    heroAnimator.Play($"{hid}/front3q/{(won ? "victory" : "defeat")}");
+                }
+                gameFeel?.AddTrauma(won ? 0.25f : 0.40f);
+                return;
+            }
+            if (heroAnimator != null) heroAnimator.autoReturnClipKey = $"{hid}/front3q/idle";
+            switch (fxKey)
+            {
+                case "attack":
+                    heroAnimator?.Play($"{hid}/front3q/attack");
+                    gameFeel?.AddTrauma(0.28f);
+                    gameFeel?.FlashBoss(new Color(1f, 0.88f, 0.55f, 1f), 0.75f);
+                    break;
+                case "spell_sword":
+                case "spell_talisman":
+                case "spell_alchemy":
+                case "hero_power":
+                    heroAnimator?.Play($"{hid}/front3q/cast");
+                    gameFeel?.AddTrauma(0.18f);
+                    gameFeel?.FlashBoss(new Color(1f, 0.85f, 0.45f, 1f), 0.65f);
+                    break;
+                case "debuff":
+                    heroAnimator?.Play($"{hid}/front3q/hurt");
+                    gameFeel?.AddTrauma(0.25f);
+                    gameFeel?.FlashHero(new Color(0.95f, 0.35f, 0.30f, 1f), 0.75f);
+                    break;
+                case "heal":
+                case "shield":
+                    gameFeel?.FlashHero(new Color(0.55f, 0.96f, 0.68f, 1f), 0.55f);
+                    break;
             }
         }
 
@@ -962,46 +1083,86 @@ namespace Lingfu.Gameplay
                 var st = steps[i];
                 if (st == null) continue;
                 if (!string.IsNullOrEmpty(st.summary)) SetLog(st.summary);
-                if (!string.IsNullOrEmpty(st.fx_key)) fxAnimator?.Play(st.fx_key);
+                if (!string.IsNullOrEmpty(st.fx_key))
+                {
+                    fxAnimator?.Play(st.fx_key);
+                    audioManager?.PlayForFxKey(st.fx_key);
+                    TriggerHeroCombatFeedback(st.fx_key, LatestSnapshot != null ? LatestSnapshot.phase : "battle", LatestSnapshot != null ? LatestSnapshot.winner_team : "");
+                }
                 float sec = Mathf.Clamp(st.delay_ms, 250, 900) / 1000f;
-                yield return new WaitForSeconds(sec);
+                yield return new WaitForSecondsRealtime(sec);
             }
             if (!string.IsNullOrEmpty(finalEvent)) SetLog(finalEvent);
             _aiPacingCoroutine = null;
         }
 
-        private void RefreshOnlineHandSlots(CardInstanceDto[] hand)
+        private void RefreshOnlineHandSlots(CardInstanceDto[] hand, int manaAvailable)
         {
             if (handCardButtons == null) return;
-            for (int i = 0; i < handCardButtons.Length; i++)
+            int count = hand != null ? Mathf.Min(hand.Length, handCardButtons.Length) : 0;
+            LayoutFannedHand(count, i =>
             {
-                bool hasCard = hand != null && i < hand.Length;
-                if (handCardButtons[i] != null) handCardButtons[i].interactable = hasCard;
-                if (handCardLabels != null && i < handCardLabels.Length && handCardLabels[i] != null)
+                var card = hand[i];
+                Sprite sp = null;
+                if (artRegistry != null && !string.IsNullOrEmpty(card.art_path))
                 {
-                    handCardLabels[i].text = hasCard ? $"{hand[i].name}\n{hand[i].cost}灵 {hand[i].attack}/{hand[i].health}" : "空手牌槽";
+                    sp = artRegistry.GetSprite(card.art_path.Replace(".jpg", "").Replace(".png", ""));
                 }
-                if (handCardArtImages != null && i < handCardArtImages.Length && handCardArtImages[i] != null && artRegistry != null && hasCard)
-                {
-                    string key = hand[i].art_path.Replace(".jpg", "").Replace(".png", "");
-                    Sprite sp = artRegistry.GetSprite(key);
-                    if (sp != null) handCardArtImages[i].sprite = sp;
-                }
-            }
+                return (sp, $"{card.name}\n{card.cost}灵 {card.attack}/{card.health}", card.cost <= manaAvailable);
+            });
         }
 
         private void RefreshOfflineHandSlots()
         {
-            if (handCardLabels == null || handCardArtImages == null || artRegistry == null) return;
+            if (handCardButtons == null || artRegistry == null) return;
             string[] sampleIds = { "collectible-f01-minion-01", "collectible-f01-spell-01", "collectible-f02-spell-06", "system-compensation-01" };
             string[] sampleNames = { "听风剑童\n1灵 2/2", "清风一剑\n1灵 伤3", "借风换位\n4灵 映法", "借气符\n0灵 +1灵" };
-            for (int i = 0; i < handCardLabels.Length && i < sampleIds.Length; i++)
+            int[] sampleCosts = { 1, 1, 4, 0 };
+            int count = Mathf.Min(sampleIds.Length, handCardButtons.Length);
+            LayoutFannedHand(count, i => (
+                artRegistry.GetSprite("cards/art/" + sampleIds[i]),
+                sampleNames[i],
+                sampleCosts[i] <= _offlineMana
+            ));
+        }
+
+        private void LayoutFannedHand(int activeCount, Func<int, (Sprite art, string label, bool affordable)> getCardInfo)
+        {
+            int slots = handCardButtons.Length;
+            float centerX = 0.505f;
+            float spanWidth = Mathf.Min(0.46f, Mathf.Max(0.14f, activeCount * 0.088f));
+            float halfW = 0.056f;
+            for (int i = 0; i < slots; i++)
             {
-                if (handCardLabels[i] != null) handCardLabels[i].text = sampleNames[i];
-                if (handCardArtImages[i] != null)
+                Button btn = handCardButtons[i];
+                if (btn == null) continue;
+                bool active = i < activeCount;
+                btn.gameObject.SetActive(active);
+                if (!active) continue;
+
+                var info = getCardInfo(i);
+                btn.interactable = true;
+                float t = activeCount <= 1 ? 0f : (i / (float)(activeCount - 1)) * 2f - 1f; // -1..+1
+                float xCenter = centerX + t * (spanWidth * 0.5f);
+                float yLift = (1f - t * t) * 0.022f;
+                var rt = btn.transform as RectTransform;
+                if (rt != null)
                 {
-                    Sprite sp = artRegistry.GetSprite("cards/art/" + sampleIds[i]);
-                    if (sp != null) handCardArtImages[i].sprite = sp;
+                    rt.anchorMin = new Vector2(xCenter - halfW, 0.148f + yLift);
+                    rt.anchorMax = new Vector2(xCenter + halfW, 0.338f + yLift);
+                    rt.localRotation = Quaternion.Euler(0f, 0f, -t * Mathf.Min(8f, activeCount * 1.1f));
+                }
+                if (btn.targetGraphic != null)
+                {
+                    btn.targetGraphic.color = info.affordable ? Color.white : new Color(0.76f, 0.72f, 0.68f, 0.90f);
+                }
+                if (handCardLabels != null && i < handCardLabels.Length && handCardLabels[i] != null)
+                {
+                    handCardLabels[i].text = info.label;
+                }
+                if (handCardArtImages != null && i < handCardArtImages.Length && handCardArtImages[i] != null && info.art != null)
+                {
+                    handCardArtImages[i].sprite = info.art;
                 }
             }
         }
@@ -1030,6 +1191,10 @@ namespace Lingfu.Gameplay
             if (artRegistry == null) return;
             SetImageSprite(heroPortraitImage, artRegistry.GetSprite($"characters/{heroId}/avatar-512"));
             SetImageSprite(bossPortraitImage, artRegistry.GetSprite($"characters/{bossId}/avatar-512"));
+            if (heroAnimator != null && !string.IsNullOrEmpty(heroId))
+            {
+                heroAnimator.autoReturnClipKey = $"{heroId}/front3q/idle";
+            }
         }
 
         private static void SetImageSprite(Image img, Sprite sp) { if (img != null && sp != null) img.sprite = sp; }
