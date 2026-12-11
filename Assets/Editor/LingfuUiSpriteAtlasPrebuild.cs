@@ -36,11 +36,7 @@ namespace Lingfu.Editor
             DefaultAsset controlsFolder = AssetDatabase.LoadAssetAtPath<DefaultAsset>(UiControlsFolderPath);
             if (controlsFolder == null) return false;
 
-            SpriteAtlasAsset atlas = SpriteAtlasAsset.Load(UiControlsAtlasPath);
-            if (atlas == null)
-            {
-                atlas = new SpriteAtlasAsset();
-            }
+            var atlas = new SpriteAtlasAsset();
 
             atlas.SetPackingSettings(new SpriteAtlasPackingSettings
             {
@@ -56,10 +52,10 @@ namespace Lingfu.Editor
                 sRGB = true,
                 filterMode = FilterMode.Bilinear
             });
-            atlas.Add(new Object[] { controlsFolder });
+            atlas.Add(new UnityEngine.Object[] { controlsFolder });
             SpriteAtlasAsset.Save(atlas, UiControlsAtlasPath);
             AssetDatabase.ImportAsset(UiControlsAtlasPath, ImportAssetOptions.ForceUpdate);
-            return AssetDatabase.LoadAssetAtPath<Object>(UiControlsAtlasPath) != null;
+            return AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(UiControlsAtlasPath) != null;
         }
     }
 }
