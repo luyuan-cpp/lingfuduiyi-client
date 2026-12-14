@@ -1,0 +1,11 @@
+{
+    "ok": true,
+    "target": "WebGL",
+    "result": "Succeeded",
+    "output_path": "Builds/WebGL",
+    "total_output_bytes": 330992890,
+    "output_file_count": 19,
+    "total_errors": 0,
+    "total_warnings": 114,
+    "duration_seconds": 327.02
+}

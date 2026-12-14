@@ -30,6 +30,7 @@ namespace Lingfu.Editor
         {
             public int[] atlasRectTopLeft;
             public int[] atlasRectBottomLeft;
+            public float[] pivotNormalizedUnityBottomLeft;
             public int durationMs;
         }
         [Serializable]
@@ -44,17 +45,38 @@ namespace Lingfu.Editor
         }
 
         [Serializable]
+        private class RuntimeAtlasFrameJson
+        {
+            public int frameIndex;
+            public int[] rectTopLeft;
+            public int[] rectUnityBottomLeft;
+            public float[] pivotNormalizedUnityBottomLeft;
+            public int durationMs;
+        }
+        [Serializable]
+        private class RuntimeAtlasJson
+        {
+            public string entityName;
+            public int[] atlasSize;
+            public bool loop;
+            public RuntimeAtlasFrameJson[] frames;
+        }
+
+        [Serializable]
         private class VerificationReport
         {
             public bool ok;
             public int total_sprites_bound;
             public int fx_clips_bound;
             public int hero_anim_clips_bound;
+            public int boss_anim_clips_bound;
+            public int character_anim_clips_bound;
             public int clip_frames_invalid;
             public int audio_clips_bound;
             public bool sprite_atlas_v2_ready;
             public int ui_tabs_wired;
             public bool fx_animator_wired;
+            public bool boss_animator_wired;
             public bool audio_manager_wired;
             public int nine_slice_expected;
             public int nine_slice_verified;
@@ -154,7 +176,7 @@ namespace Lingfu.Editor
             }
             registry.RebuildIndex();
             BakeFxClips(registry);
-            BakeHeroAnimClips(registry);
+            BakeCharacterAnimClips(registry);
             BakeAudioClips(registry);
             registry.RebuildIndex();
             registry.fallbackSprite = registry.GetSprite("ui/controls/panel_main");
@@ -252,7 +274,7 @@ namespace Lingfu.Editor
                 new Vector2(0.16f, 0.770f), new Vector2(0.84f, 0.810f));
             Text fpTxt = CreateText("FairPlayBadgeText", fpBar.transform, "不肝 · 不氪(0数值) · 不像上班 · 1-5人随时开战", 20, TextAnchor.MiddleCenter);
 
-            // Hero & Boss Portraits (Hero includes live spritesheet animator driving 22 accepted hero clips!)
+            // Hero & Boss Portraits (both wired to live spritesheet animators driving all 456 accepted actions!)
             Image heroImg = CreateAnchoredImage("HeroPortrait", safeGo.transform, registry.GetSprite("characters/hero-01/avatar-512"),
                 new Vector2(0.02f, 0.22f), new Vector2(0.13f, 0.44f));
             var heroAnim = heroImg.gameObject.AddComponent<LingfuSpriteSheetAnimator>();
@@ -262,6 +284,11 @@ namespace Lingfu.Editor
             heroAnim.autoReturnClipKey = "hero-01/front3q/idle";
             Image bossImg = CreateAnchoredImage("BossPortrait", safeGo.transform, registry.GetSprite("characters/enemy-01/avatar-512"),
                 new Vector2(0.87f, 0.54f), new Vector2(0.98f, 0.76f));
+            var bossAnim = bossImg.gameObject.AddComponent<LingfuSpriteSheetAnimator>();
+            bossAnim.artRegistry = registry;
+            bossAnim.targetImage = bossImg;
+            bossAnim.hideTargetOnStop = false;
+            bossAnim.autoReturnClipKey = "enemy-01/front3q/idle";
             Button btnMute = CreateActionButton("BtnToggleMute", safeGo.transform, secondaryBtnSp, "音效开",
                 new Vector2(0.780f, 0.935f), new Vector2(0.855f, 0.992f));
             focusNav.Register(btnMute);
@@ -396,6 +423,7 @@ namespace Lingfu.Editor
             app.inputController = inputCtrl;
             app.fxAnimator = fxAnim;
             app.heroAnimator = heroAnim;
+            app.bossAnimator = bossAnim;
             app.audioManager = audioMgr;
             app.gameFeel = gameFeel;
             app.btnToggleMute = btnMute;
@@ -446,8 +474,9 @@ namespace Lingfu.Editor
             EditorSceneManager.SaveScene(scene, MainScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MainScenePath, true) };
 
-            var report = RunSelfChecks(registry, registry.entries.Count, registry.FxClipCount, registry.HeroAnimClipCount, registry.AudioClipCount,
-                atlasReady, tabBtns.Length, fxAnim != null, audioMgr != null,
+            var report = RunSelfChecks(registry, registry.entries.Count, registry.FxClipCount, registry.HeroAnimClipCount,
+                registry.BossAnimClipCount, registry.CharacterAnimClipCount, registry.AudioClipCount,
+                atlasReady, tabBtns.Length, fxAnim != null, bossAnim != null, audioMgr != null,
                 expectedNineSlices.Count, nineSliceVerified, boardsVerified, handBtns.Length, esGo != null);
             string reportPath = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "IntegrationReports/unity_batch_verification.json");
             File.WriteAllText(reportPath, JsonUtility.ToJson(report, true));
@@ -493,6 +522,8 @@ namespace Lingfu.Editor
                         y = yBottom,
                         w = w,
                         h = h,
+                        pivotX = 0.5f,
+                        pivotY = 0.5f,
                         durationMs = f.durationMs > 0 ? f.durationMs : 80
                     });
                 }
@@ -511,90 +542,126 @@ namespace Lingfu.Editor
             }
         }
 
-        private static void BakeHeroAnimClips(LingfuArtRegistry registry)
+        private static void BakeCharacterAnimClips(LingfuArtRegistry registry)
         {
             string animRoot = Path.Combine(Application.dataPath, "Art/animations");
             if (!Directory.Exists(animRoot)) return;
-            foreach (string animPath in Directory.GetFiles(animRoot, "animation.json", SearchOption.AllDirectories))
+            foreach (string pngPath in Directory.GetFiles(animRoot, "atlas.png", SearchOption.AllDirectories))
             {
-                string dir = Path.GetDirectoryName(animPath);
+                string dir = Path.GetDirectoryName(pngPath);
                 if (string.IsNullOrEmpty(dir)) continue;
                 string relDir = dir.Substring(animRoot.Length + 1).Replace("\\", "/");
                 Sprite atlasSp = registry.GetSprite($"animations/{relDir}/atlas");
                 if (atlasSp == null || atlasSp.texture == null) continue;
 
-                var meta = JsonUtility.FromJson<FxAnimJson>(File.ReadAllText(animPath));
-                if (meta?.frames == null || meta.frames.Length == 0) continue;
-
-                float scale = meta.runtimeScaleFromMaster > 0f ? meta.runtimeScaleFromMaster : 1f;
                 int texW = atlasSp.texture.width;
                 int texH = atlasSp.texture.height;
-                string fullAtlasPath = Path.Combine(dir, "atlas.png");
-                if (TryReadPngSize(fullAtlasPath, out int pngW, out int pngH))
+                if (TryReadPngSize(pngPath, out int pngW, out int pngH))
                 {
                     texW = pngW;
                     texH = pngH;
                 }
 
-                int n = meta.frames.Length;
-                int cols = Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(n)));
-                int rows = Mathf.Max(1, Mathf.CeilToInt((float)n / cols));
-                float cellW = (float)texW / cols;
-                float cellH = (float)texH / rows;
+                string atlasJsonPath = Path.Combine(dir, "atlas.json");
+                string animJsonPath = Path.Combine(dir, "animation.json");
+                var specs = new List<FxFrameSpec>();
+                bool loop = false;
+                string displayName = relDir;
 
-                var specs = new List<FxFrameSpec>(n);
-                for (int fi = 0; fi < n; fi++)
+                if (File.Exists(atlasJsonPath))
                 {
-                    var f = meta.frames[fi];
-                    int dur = (f != null && f.durationMs > 0) ? f.durationMs : 120;
-                    if (f?.atlasRectBottomLeft != null && f.atlasRectBottomLeft.Length >= 4)
+                    var atlasMeta = JsonUtility.FromJson<RuntimeAtlasJson>(File.ReadAllText(atlasJsonPath));
+                    if (atlasMeta?.frames != null && atlasMeta.frames.Length > 0)
                     {
-                        float x = f.atlasRectBottomLeft[0] * scale;
-                        float y = f.atlasRectBottomLeft[1] * scale;
-                        float w = f.atlasRectBottomLeft[2] * scale;
-                        float h = f.atlasRectBottomLeft[3] * scale;
-                        specs.Add(new FxFrameSpec
+                        loop = atlasMeta.loop;
+                        if (!string.IsNullOrEmpty(atlasMeta.entityName)) displayName = atlasMeta.entityName;
+                        if (atlasMeta.atlasSize != null && atlasMeta.atlasSize.Length >= 2 && atlasMeta.atlasSize[0] > 0 && atlasMeta.atlasSize[1] > 0)
                         {
-                            x = Mathf.Clamp(x, 0f, texW - 1f),
-                            y = Mathf.Clamp(y, 0f, texH - 1f),
-                            w = Mathf.Clamp(w, 1f, texW - Mathf.Max(0f, x)),
-                            h = Mathf.Clamp(h, 1f, texH - Mathf.Max(0f, y)),
-                            durationMs = dur
-                        });
-                    }
-                    else if (f?.atlasRectTopLeft != null && f.atlasRectTopLeft.Length >= 4)
-                    {
-                        float x = f.atlasRectTopLeft[0] * scale;
-                        float yTop = f.atlasRectTopLeft[1] * scale;
-                        float w = f.atlasRectTopLeft[2] * scale;
-                        float h = f.atlasRectTopLeft[3] * scale;
-                        float yBottom = Mathf.Max(0f, texH - yTop - h);
-                        specs.Add(new FxFrameSpec
+                            texW = atlasMeta.atlasSize[0];
+                            texH = atlasMeta.atlasSize[1];
+                        }
+                        foreach (var f in atlasMeta.frames)
                         {
-                            x = Mathf.Clamp(x, 0f, texW - 1f),
-                            y = Mathf.Clamp(yBottom, 0f, texH - 1f),
-                            w = Mathf.Clamp(w, 1f, texW - Mathf.Max(0f, x)),
-                            h = Mathf.Clamp(h, 1f, texH - Mathf.Max(0f, yBottom)),
-                            durationMs = dur
-                        });
-                    }
-                    else
-                    {
-                        int col = fi % cols;
-                        int row = fi / cols;
-                        specs.Add(new FxFrameSpec { x = col * cellW, y = Mathf.Max(0f, texH - (row + 1) * cellH), w = cellW, h = cellH, durationMs = dur });
+                            if (f == null) continue;
+                            int dur = f.durationMs > 0 ? f.durationMs : 120;
+                            float px = (f.pivotNormalizedUnityBottomLeft != null && f.pivotNormalizedUnityBottomLeft.Length >= 2) ? f.pivotNormalizedUnityBottomLeft[0] : 0.5f;
+                            float py = (f.pivotNormalizedUnityBottomLeft != null && f.pivotNormalizedUnityBottomLeft.Length >= 2) ? f.pivotNormalizedUnityBottomLeft[1] : 0.5f;
+                            if (f.rectUnityBottomLeft != null && f.rectUnityBottomLeft.Length >= 4)
+                            {
+                                float x = Mathf.Clamp(f.rectUnityBottomLeft[0], 0f, texW - 1f);
+                                float y = Mathf.Clamp(f.rectUnityBottomLeft[1], 0f, texH - 1f);
+                                float w = Mathf.Clamp(f.rectUnityBottomLeft[2], 1f, texW - x);
+                                float h = Mathf.Clamp(f.rectUnityBottomLeft[3], 1f, texH - y);
+                                specs.Add(new FxFrameSpec { x = x, y = y, w = w, h = h, pivotX = px, pivotY = py, durationMs = dur });
+                            }
+                            else if (f.rectTopLeft != null && f.rectTopLeft.Length >= 4)
+                            {
+                                float x = Mathf.Clamp(f.rectTopLeft[0], 0f, texW - 1f);
+                                float yTop = f.rectTopLeft[1];
+                                float w = Mathf.Clamp(f.rectTopLeft[2], 1f, texW - x);
+                                float h = Mathf.Clamp(f.rectTopLeft[3], 1f, texH);
+                                float y = Mathf.Clamp(texH - yTop - h, 0f, texH - 1f);
+                                specs.Add(new FxFrameSpec { x = x, y = y, w = w, h = h, pivotX = px, pivotY = py, durationMs = dur });
+                            }
+                        }
                     }
                 }
+                else if (File.Exists(animJsonPath))
+                {
+                    var meta = JsonUtility.FromJson<FxAnimJson>(File.ReadAllText(animJsonPath));
+                    if (meta?.frames != null && meta.frames.Length > 0)
+                    {
+                        loop = meta.loop;
+                        if (!string.IsNullOrEmpty(meta.entityName)) displayName = meta.entityName;
+                        float scale = meta.runtimeScaleFromMaster > 0f ? meta.runtimeScaleFromMaster : 1f;
+                        int n = meta.frames.Length;
+                        int cols = Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(n)));
+                        int rows = Mathf.Max(1, Mathf.CeilToInt((float)n / cols));
+                        float cellW = (float)texW / cols;
+                        float cellH = (float)texH / rows;
+                        for (int fi = 0; fi < n; fi++)
+                        {
+                            var f = meta.frames[fi];
+                            int dur = (f != null && f.durationMs > 0) ? f.durationMs : 120;
+                            float px = (f?.pivotNormalizedUnityBottomLeft != null && f.pivotNormalizedUnityBottomLeft.Length >= 2) ? f.pivotNormalizedUnityBottomLeft[0] : 0.5f;
+                            float py = (f?.pivotNormalizedUnityBottomLeft != null && f.pivotNormalizedUnityBottomLeft.Length >= 2) ? f.pivotNormalizedUnityBottomLeft[1] : 0.5f;
+                            if (f?.atlasRectBottomLeft != null && f.atlasRectBottomLeft.Length >= 4)
+                            {
+                                float x = Mathf.Clamp(f.atlasRectBottomLeft[0] * scale, 0f, texW - 1f);
+                                float y = Mathf.Clamp(f.atlasRectBottomLeft[1] * scale, 0f, texH - 1f);
+                                float w = Mathf.Clamp(f.atlasRectBottomLeft[2] * scale, 1f, texW - x);
+                                float h = Mathf.Clamp(f.atlasRectBottomLeft[3] * scale, 1f, texH - y);
+                                specs.Add(new FxFrameSpec { x = x, y = y, w = w, h = h, pivotX = px, pivotY = py, durationMs = dur });
+                            }
+                            else if (f?.atlasRectTopLeft != null && f.atlasRectTopLeft.Length >= 4)
+                            {
+                                float x = Mathf.Clamp(f.atlasRectTopLeft[0] * scale, 0f, texW - 1f);
+                                float yTop = f.atlasRectTopLeft[1] * scale;
+                                float w = Mathf.Clamp(f.atlasRectTopLeft[2] * scale, 1f, texW - x);
+                                float h = Mathf.Clamp(f.atlasRectTopLeft[3] * scale, 1f, texH);
+                                float y = Mathf.Clamp(texH - yTop - h, 0f, texH - 1f);
+                                specs.Add(new FxFrameSpec { x = x, y = y, w = w, h = h, pivotX = px, pivotY = py, durationMs = dur });
+                            }
+                            else
+                            {
+                                int col = fi % cols;
+                                int row = fi / cols;
+                                specs.Add(new FxFrameSpec { x = col * cellW, y = Mathf.Max(0f, texH - (row + 1) * cellH), w = cellW, h = cellH, pivotX = px, pivotY = py, durationMs = dur });
+                            }
+                        }
+                    }
+                }
+
                 if (specs.Count == 0) continue;
 
                 registry.fxClips.Add(new FxClipEntry
                 {
                     key = relDir,
-                    displayName = string.IsNullOrEmpty(meta.entityName) ? relDir : meta.entityName,
+                    displayName = displayName,
                     atlasSprite = atlasSp,
                     atlasWidth = texW,
                     atlasHeight = texH,
-                    loop = meta.loop,
+                    loop = loop,
                     frames = specs.ToArray()
                 });
             }
@@ -617,8 +684,9 @@ namespace Lingfu.Editor
             }
         }
 
-        private static VerificationReport RunSelfChecks(LingfuArtRegistry registry, int spritesBound, int fxClipsBound, int heroAnimClipsBound, int audioClipsBound,
-            bool atlasReady, int uiTabsWired, bool fxAnimatorWired, bool audioManagerWired,
+        private static VerificationReport RunSelfChecks(LingfuArtRegistry registry, int spritesBound, int fxClipsBound,
+            int heroAnimClipsBound, int bossAnimClipsBound, int characterAnimClipsBound, int audioClipsBound,
+            bool atlasReady, int uiTabsWired, bool fxAnimatorWired, bool bossAnimatorWired, bool audioManagerWired,
             int nineExpected, int nineVerified, int boardsVerified, int handSlots, bool hasEs)
         {
             IPlatformService[] adapters =
@@ -743,14 +811,17 @@ namespace Lingfu.Editor
                 }
             }
 
-            bool allOk = spritesBound > 200 &&
+            bool allOk = spritesBound > 800 &&
                          fxClipsBound >= 30 &&
                          heroAnimClipsBound >= 22 &&
+                         bossAnimClipsBound >= 30 &&
+                         characterAnimClipsBound >= 457 &&
                          clipFramesInvalid == 0 &&
                          audioClipsBound >= 12 &&
                          atlasReady &&
                          uiTabsWired == 5 &&
                          fxAnimatorWired &&
+                         bossAnimatorWired &&
                          audioManagerWired &&
                          nineExpected > 0 && nineVerified == nineExpected &&
                          boardsVerified == 6 &&
@@ -769,11 +840,14 @@ namespace Lingfu.Editor
                 total_sprites_bound = spritesBound,
                 fx_clips_bound = fxClipsBound,
                 hero_anim_clips_bound = heroAnimClipsBound,
+                boss_anim_clips_bound = bossAnimClipsBound,
+                character_anim_clips_bound = characterAnimClipsBound,
                 clip_frames_invalid = clipFramesInvalid,
                 audio_clips_bound = audioClipsBound,
                 sprite_atlas_v2_ready = atlasReady,
                 ui_tabs_wired = uiTabsWired,
                 fx_animator_wired = fxAnimatorWired,
+                boss_animator_wired = bossAnimatorWired,
                 audio_manager_wired = audioManagerWired,
                 nine_slice_expected = nineExpected,
                 nine_slice_verified = nineVerified,

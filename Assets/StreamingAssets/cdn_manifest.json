@@ -8,8 +8,48 @@
       "zip_file": "core-boot.zip",
       "bytes": 2691777,
       "file_count": 23,
-      "sha256": "7c73875739c358264d7fe38ee2a69164d2e5663f118d826198b1939457c18f67",
+      "sha256": "8e1bb631ae804a6422803d5b625771804bdd5f337ce2651d93a3fea40fc4b172",
       "is_boot_package": true
+    },
+    {
+      "name": "remote-anim-minions-f01",
+      "zip_file": "remote-anim-minions-f01.zip",
+      "bytes": 58996073,
+      "file_count": 210,
+      "sha256": "eb90b318b426b52d32bcf6c5181c4f7c792d2a348ebc1eb5ba4cd07d1c7f1070",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-anim-minions-f02",
+      "zip_file": "remote-anim-minions-f02.zip",
+      "bytes": 63397530,
+      "file_count": 210,
+      "sha256": "19b1822702730860500f3b7b45362eae353f8b73ed76da71f559b1806fc04edd",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-anim-minions-f03",
+      "zip_file": "remote-anim-minions-f03.zip",
+      "bytes": 66231849,
+      "file_count": 210,
+      "sha256": "2e3a895cc7e872b12967f39455e072157b3822f5603bee2cbde604afe844138c",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-anim-minions-neutral",
+      "zip_file": "remote-anim-minions-neutral.zip",
+      "bytes": 70830323,
+      "file_count": 270,
+      "sha256": "f6804dcd42875a531212022bfb0192dc003d12e5bd6db8efc43ff6fcf9b382ed",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-anim-tokens-classic",
+      "zip_file": "remote-anim-tokens-classic.zip",
+      "bytes": 81369702,
+      "file_count": 315,
+      "sha256": "14c8ecb863f2deae5ed382faa52fc7cd240802a44d1300683ad8ba1ec7fd5f9b",
+      "is_boot_package": false
     },
     {
       "name": "remote-audio-pack",
@@ -38,9 +78,9 @@
     {
       "name": "remote-characters-fx",
       "zip_file": "remote-characters-fx.zip",
-      "bytes": 62417404,
-      "file_count": 115,
-      "sha256": "a63357862271438998e4d889442e27affc17df8d795dc6b79098976b1ca8125a",
+      "bytes": 114592222,
+      "file_count": 227,
+      "sha256": "3dcfc0114ec06267885dc7c3cb730c4f0109e3cdecfd7beeb06988243bc73d92",
       "is_boot_package": false
     },
     {

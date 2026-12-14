@@ -27,6 +27,7 @@ namespace Lingfu.Gameplay
         public LingfuUnifiedInputController inputController;
         public LingfuSpriteSheetAnimator fxAnimator;
         public LingfuSpriteSheetAnimator heroAnimator;
+        public LingfuSpriteSheetAnimator bossAnimator;
         public LingfuAudioManager audioManager;
         public LingfuGameFeelController gameFeel;
 
@@ -103,6 +104,7 @@ namespace Lingfu.Gameplay
         private string _selectedMode = "coop_raid";
         private string _selectedBoardId = "board-01";
         private string _selectedHeroId = "hero-01";
+        private string _selectedBossId = "enemy-01";
         private bool _offlineSandboxActive;
         private int _offlineTurn = 1;
         private int _offlineMana = 2;
@@ -145,6 +147,12 @@ namespace Lingfu.Gameplay
                 if (heroAnimator.artRegistry == null) heroAnimator.artRegistry = artRegistry;
                 heroAnimator.hideTargetOnStop = false;
                 heroAnimator.autoReturnClipKey = $"{_selectedHeroId}/front3q/idle";
+            }
+            if (bossAnimator != null)
+            {
+                if (bossAnimator.artRegistry == null) bossAnimator.artRegistry = artRegistry;
+                bossAnimator.hideTargetOnStop = false;
+                bossAnimator.autoReturnClipKey = $"{_selectedBossId}/front3q/idle";
             }
             if (audioManager != null && audioManager.artRegistry == null) audioManager.artRegistry = artRegistry;
         }
@@ -222,14 +230,18 @@ namespace Lingfu.Gameplay
             {
                 if (m != null)
                 {
-                    SetLog($"CDN分包就绪：首包 {m.boot_bytes / 1024f:F1} KiB（< 4 MiB 红线），共 {m.bundles.Length} 个包 · 31套FX + 22套英雄动作 + 12首道家音画就绪。");
+                    int fxCnt = artRegistry != null ? artRegistry.FxClipCount : 31;
+                    int animCnt = artRegistry != null ? artRegistry.CharacterAnimClipCount : 457;
+                    int audCnt = artRegistry != null ? artRegistry.AudioClipCount : 12;
+                    SetLog($"CDN分包就绪：首包 {m.boot_bytes / 1024f:F1} KiB（< 4 MiB 红线），共 {m.bundles.Length} 个包 · {fxCnt}套FX + {animCnt}套角色动作 + {audCnt}首道家音画就绪。");
                 }
             });
 
             LoadLocalCardCatalog();
             ApplyBoardVisuals(_selectedBoardId);
-            ApplyHeroAndBossPortraits(_selectedHeroId, "enemy-01");
+            ApplyHeroAndBossPortraits(_selectedHeroId, _selectedBossId);
             heroAnimator?.Play($"{_selectedHeroId}/front3q/idle");
+            bossAnimator?.Play($"{_selectedBossId}/front3q/idle");
             audioManager?.PlayBgm("bgm_lobby");
             RefreshOfflineHandSlots();
             SelectTab(0);
@@ -374,8 +386,11 @@ namespace Lingfu.Gameplay
             string loadoutInfo = Profile != null
                 ? $"当前三合一配装：预设{_loadoutSlot}/7 · 道印:{Profile.active_seal_id} · 阵法:{Profile.active_formation_id}"
                 : $"离线三合一配装：预设{_loadoutSlot}/7（7套全免费）";
+            string animTag = (artRegistry != null && artRegistry.GetFxClip($"{c.id}/front3q/idle") != null)
+                ? " · 已绑全套5段帧动画"
+                : "";
             collectionCardDetailText.text =
-                $"【{_catalogIndex + 1}/{_catalogCards.Length}】{c.name}（{c.faction} · {c.rarity} · {c.cost}灵 {c.attack}/{c.health}）\n" +
+                $"【{_catalogIndex + 1}/{_catalogCards.Length}】{c.name}（{c.faction} · {c.rarity} · {c.cost}灵 {c.attack}/{c.health}{animTag}）\n" +
                 $"典故：{c.lore}\n台词：{c.voice_line}\n{loadoutInfo}";
         }
 
@@ -819,6 +834,11 @@ namespace Lingfu.Gameplay
                     fxAnimator?.Play(fx);
                     audioManager?.PlayForFxKey(fx);
                     heroAnimator?.Play(_offlineBossHp <= 0 ? $"{_selectedHeroId}/front3q/victory" : $"{_selectedHeroId}/front3q/attack");
+                    if (bossAnimator != null)
+                    {
+                        if (_offlineBossHp <= 0) bossAnimator.autoReturnClipKey = "";
+                        bossAnimator.Play(_offlineBossHp <= 0 ? $"{_selectedBossId}/front3q/defeat" : $"{_selectedBossId}/front3q/hurt");
+                    }
                     RefreshOfflineHandSlots();
                     SetLog($"[离线试炼] 施放清风一剑造成 {dmg} 伤！“风起竹动，请道友赐教！” 首领余血：{_offlineBossHp}");
                     if (_offlineBossHp <= 0) SetLog("[离线试炼] 试炼首领伏诛！触发金蟾镇印终结演出！");
@@ -882,6 +902,11 @@ namespace Lingfu.Gameplay
                     fxAnimator?.Play("hero_power");
                     audioManager?.PlaySfx("sfx_spell");
                     heroAnimator?.Play($"{_selectedHeroId}/front3q/cast");
+                    if (bossAnimator != null)
+                    {
+                        if (_offlineBossHp <= 0) bossAnimator.autoReturnClipKey = "";
+                        bossAnimator.Play(_offlineBossHp <= 0 ? $"{_selectedBossId}/front3q/defeat" : $"{_selectedBossId}/front3q/hurt");
+                    }
                     RefreshOfflineHandSlots();
                     SetLog($"[离线试炼] 发动剑气斩！首领余血：{_offlineBossHp}");
                 }
@@ -899,6 +924,7 @@ namespace Lingfu.Gameplay
                 _offlineBossExposed = _offlineGuardActive;
                 _offlineGuardActive = false;
                 fxAnimator?.Play("turn");
+                bossAnimator?.Play($"{_selectedBossId}/front3q/attack");
                 string expText;
                 if (_offlineBossExposed)
                 {
@@ -951,6 +977,16 @@ namespace Lingfu.Gameplay
             _offlineBossExposed = false;
             fxAnimator?.Play("turn");
             audioManager?.PlayBgm("bgm_battle");
+            if (heroAnimator != null)
+            {
+                heroAnimator.autoReturnClipKey = $"{_selectedHeroId}/front3q/idle";
+                heroAnimator.Play($"{_selectedHeroId}/front3q/enter");
+            }
+            if (bossAnimator != null)
+            {
+                bossAnimator.autoReturnClipKey = $"{_selectedBossId}/front3q/idle";
+                bossAnimator.Play($"{_selectedBossId}/front3q/enter");
+            }
             SetHeader("离线单人秒开沙盒 | 第 1 回合 | 灵气 2 | 守门小道 HP 26");
             SetTelegraph("首领预告：下回合重劈点名！点击「化劲守势」接招可触发破绽(+25%易伤)");
             SetLog("已启动单人离线沙盒：支持点击手牌、化劲守势、英雄技能（H）、结束回合（Space）与全桌红包雨（F）。");
@@ -1037,6 +1073,7 @@ namespace Lingfu.Gameplay
         private void TriggerHeroCombatFeedback(string fxKey, string phase, string winnerTeam)
         {
             string hid = string.IsNullOrEmpty(_selectedHeroId) ? "hero-01" : _selectedHeroId;
+            string bid = string.IsNullOrEmpty(_selectedBossId) ? "enemy-01" : _selectedBossId;
             if (phase == "finished")
             {
                 bool won = winnerTeam == "players" || (Profile != null && winnerTeam == Profile.player_id);
@@ -1045,14 +1082,21 @@ namespace Lingfu.Gameplay
                     heroAnimator.autoReturnClipKey = "";
                     heroAnimator.Play($"{hid}/front3q/{(won ? "victory" : "defeat")}");
                 }
+                if (bossAnimator != null)
+                {
+                    bossAnimator.autoReturnClipKey = "";
+                    bossAnimator.Play($"{bid}/front3q/{(won ? "defeat" : "attack")}");
+                }
                 gameFeel?.AddTrauma(won ? 0.25f : 0.40f);
                 return;
             }
             if (heroAnimator != null) heroAnimator.autoReturnClipKey = $"{hid}/front3q/idle";
+            if (bossAnimator != null) bossAnimator.autoReturnClipKey = $"{bid}/front3q/idle";
             switch (fxKey)
             {
                 case "attack":
                     heroAnimator?.Play($"{hid}/front3q/attack");
+                    bossAnimator?.Play($"{bid}/front3q/hurt");
                     gameFeel?.AddTrauma(0.28f);
                     gameFeel?.FlashBoss(new Color(1f, 0.88f, 0.55f, 1f), 0.75f);
                     break;
@@ -1061,11 +1105,13 @@ namespace Lingfu.Gameplay
                 case "spell_alchemy":
                 case "hero_power":
                     heroAnimator?.Play($"{hid}/front3q/cast");
+                    bossAnimator?.Play($"{bid}/front3q/hurt");
                     gameFeel?.AddTrauma(0.18f);
                     gameFeel?.FlashBoss(new Color(1f, 0.85f, 0.45f, 1f), 0.65f);
                     break;
                 case "debuff":
                     heroAnimator?.Play($"{hid}/front3q/hurt");
+                    bossAnimator?.Play($"{bid}/front3q/attack");
                     gameFeel?.AddTrauma(0.25f);
                     gameFeel?.FlashHero(new Color(0.95f, 0.35f, 0.30f, 1f), 0.75f);
                     break;
@@ -1189,11 +1235,23 @@ namespace Lingfu.Gameplay
         public void ApplyHeroAndBossPortraits(string heroId, string bossId)
         {
             if (artRegistry == null) return;
-            SetImageSprite(heroPortraitImage, artRegistry.GetSprite($"characters/{heroId}/avatar-512"));
-            SetImageSprite(bossPortraitImage, artRegistry.GetSprite($"characters/{bossId}/avatar-512"));
-            if (heroAnimator != null && !string.IsNullOrEmpty(heroId))
+            if (!string.IsNullOrEmpty(heroId)) _selectedHeroId = heroId;
+            bool bossChanged = !string.IsNullOrEmpty(bossId) && !string.Equals(_selectedBossId, bossId, StringComparison.OrdinalIgnoreCase);
+            if (!string.IsNullOrEmpty(bossId)) _selectedBossId = bossId;
+            SetImageSprite(heroPortraitImage, artRegistry.GetSprite($"characters/{_selectedHeroId}/avatar-512"));
+            SetImageSprite(bossPortraitImage, artRegistry.GetSprite($"characters/{_selectedBossId}/avatar-512"));
+            if (heroAnimator != null)
             {
-                heroAnimator.autoReturnClipKey = $"{heroId}/front3q/idle";
+                heroAnimator.autoReturnClipKey = $"{_selectedHeroId}/front3q/idle";
+            }
+            if (bossAnimator != null)
+            {
+                string idleKey = $"{_selectedBossId}/front3q/idle";
+                bossAnimator.autoReturnClipKey = idleKey;
+                if (bossChanged || !bossAnimator.IsPlaying)
+                {
+                    bossAnimator.Play(idleKey);
+                }
             }
         }
 

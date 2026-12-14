@@ -112,7 +112,10 @@ namespace Lingfu.Art
                 float ry = Mathf.Clamp(f.y * sy, 0f, tex.height - 1f);
                 float rw = Mathf.Clamp(f.w * sx, 1f, tex.width - rx);
                 float rh = Mathf.Clamp(f.h * sy, 1f, tex.height - ry);
-                list[i] = Sprite.Create(tex, new Rect(rx, ry, rw, rh), new Vector2(0.5f, 0.5f), 100f);
+                Vector2 pivot = (f.pivotX > 0f || f.pivotY > 0f)
+                    ? new Vector2(Mathf.Clamp01(f.pivotX), Mathf.Clamp01(f.pivotY))
+                    : new Vector2(0.5f, 0.5f);
+                list[i] = Sprite.Create(tex, new Rect(rx, ry, rw, rh), pivot, 100f);
             }
             _runtimeFrameCache[clip.key] = list;
             return list;

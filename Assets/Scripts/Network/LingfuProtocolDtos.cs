@@ -441,6 +441,7 @@ namespace Lingfu.Network
         public string telegraph_kind;
         public string telegraph_target_id;
         public bool exposed;
+        public int exposed_bonus_pct;
         public bool escort_alive;
         public int escort_hp;
         public int escort_max_hp;
@@ -487,6 +488,8 @@ namespace Lingfu.Network
         public int tower_floor;
         public string[] tower_sigil_ids;
         public string weekly_affix_name;
+        public string custom_pve_code;
+        public string custom_pve_name;
         public int turn_number;
         public string active_player_id;
         public int player_count;
@@ -552,6 +555,32 @@ namespace Lingfu.Network
         public int file_count;
         public string sha256;
         public bool is_boot_package;
+    }
+
+    [Serializable]
+    public class CustomPVETemplateDto
+    {
+        public string template_id;
+        public string share_code;
+        public string name;
+        public string creator_nickname;
+        public string boss_id;
+        public int boss_hp_pct;
+        public int boss_atk_pct;
+        public string boss_personality;
+        public int feint_rate_pct;
+        public bool enable_free_llm_advisor;
+        public bool enable_spring_easter_egg;
+        public int plays_count;
+    }
+
+    [Serializable]
+    public class PVETemplateListResponseDto
+    {
+        public bool ok;
+        public CustomPVETemplateDto[] templates;
+        public CustomPVETemplateDto lookup_template;
+        public int combat_bonus;
     }
 
     [Serializable]

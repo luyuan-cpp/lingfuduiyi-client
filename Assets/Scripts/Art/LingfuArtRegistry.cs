@@ -25,6 +25,8 @@ namespace Lingfu.Art
         public float y;
         public float w;
         public float h;
+        public float pivotX;
+        public float pivotY;
         public int durationMs;
     }
 
@@ -116,6 +118,9 @@ namespace Lingfu.Art
             return null;
         }
 
+        public static bool IsCharacterAnimKey(string key) =>
+            !string.IsNullOrEmpty(key) && key.IndexOf('/') >= 0;
+
         public int FxClipCount
         {
             get
@@ -124,7 +129,7 @@ namespace Lingfu.Art
                 int n = 0;
                 foreach (var kv in _fxIndex)
                 {
-                    if (!kv.Key.StartsWith("hero-", StringComparison.OrdinalIgnoreCase)) n++;
+                    if (!IsCharacterAnimKey(kv.Key)) n++;
                 }
                 return n;
             }
@@ -139,6 +144,34 @@ namespace Lingfu.Art
                 foreach (var kv in _fxIndex)
                 {
                     if (kv.Key.StartsWith("hero-", StringComparison.OrdinalIgnoreCase)) n++;
+                }
+                return n;
+            }
+        }
+
+        public int BossAnimClipCount
+        {
+            get
+            {
+                if (_fxIndex == null) RebuildIndex();
+                int n = 0;
+                foreach (var kv in _fxIndex)
+                {
+                    if (kv.Key.StartsWith("enemy-", StringComparison.OrdinalIgnoreCase)) n++;
+                }
+                return n;
+            }
+        }
+
+        public int CharacterAnimClipCount
+        {
+            get
+            {
+                if (_fxIndex == null) RebuildIndex();
+                int n = 0;
+                foreach (var kv in _fxIndex)
+                {
+                    if (IsCharacterAnimKey(kv.Key)) n++;
                 }
                 return n;
             }
