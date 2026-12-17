@@ -97,7 +97,11 @@ namespace Lingfu.Gameplay
         public BattleSnapshotDto LatestSnapshot { get; private set; }
         public int ActiveTabIndex { get; private set; }
 
-        private static readonly string[] ModesCycle = { "coop_raid", "escort_rescue", "stance_shift", "duel_pvp" };
+        private static readonly string[] ModesCycle =
+        {
+            "coop_raid", "escort_rescue", "stance_shift", "duel_pvp",
+            "draft_ghost", "async_ghost", "landlord_1v2", "duo_2v2", "blitz_sync", "puzzle_lab"
+        };
         private static readonly string[] FxPreviewCycle = { "attack", "spell_sword", "spell_talisman", "spell_alchemy", "shield", "heal", "pack_open", "victory" };
         private int _modeIndex;
         private int _fxPreviewIndex;
@@ -105,6 +109,8 @@ namespace Lingfu.Gameplay
         private string _selectedBoardId = "board-01";
         private string _selectedHeroId = "hero-01";
         private string _selectedBossId = "enemy-01";
+        private DraftRunDto _latestDraft;
+        private int _nextPuzzleIndex;
         private bool _offlineSandboxActive;
         private int _offlineTurn = 1;
         private int _offlineMana = 2;
@@ -445,10 +451,14 @@ namespace Lingfu.Gameplay
                     string pending = resp.tower.pending_offer_sigil_ids != null && resp.tower.pending_offer_sigil_ids.Length > 0
                         ? string.Join(" / ", resp.tower.pending_offer_sigil_ids) : "无（可直接挑战当前层）";
                     int sigilCount = resp.tower.active_sigil_ids != null ? resp.tower.active_sigil_ids.Length : 0;
+                    int runDeckCount = resp.tower.run_deck_card_ids != null ? resp.tower.run_deck_card_ids.Length : 0;
+                    int refinedCount = resp.tower.refined_card_ids != null ? resp.tower.refined_card_ids.Length : 0;
+                    string campHint = resp.tower.deck_action_available ? "【营地修牌可用：加牌/删废牌/精炼-1费】" : "暂无营地修牌";
                     if (towerStatusText != null)
                     {
                         towerStatusText.text =
                             $"《五行幻境》第 {resp.tower.current_floor}/{resp.max_floors} 层 | 轮次#{resp.tower.run_id} | 累计回合:{resp.tower.run_total_turns}\n" +
+                            $"局内肉鸽牌组:{runDeckCount}张（已精炼:{refinedCount} / 已删:{resp.tower.removed_count}）| {campHint}\n" +
                             $"本轮局内五行符印({sigilCount}/9)：{(sigilCount > 0 ? string.Join(",", resp.tower.active_sigil_ids) : "暂无")}\n" +
                             $"待三选一符印：{pending} | 本周最佳层数：{resp.tower.weekly_best_floor}/10\n" +
                             $"六关新手教学位图：{Profile.tutorial_cleared_mask}/63（每关送免费卡包+尘灰）";
@@ -509,6 +519,38 @@ namespace Lingfu.Gameplay
                     SetLog($"已选取局内符印「{pickId}」，晋级第 {resp.tower.current_floor} 层！");
                 }
             }, err => SetLog("选取符印失败：" + err));
+        }
+
+        public void OnClickTowerDeckAction(string action)
+        {
+            if (Profile == null || networkClient == null || _latestTower == null || !_latestTower.deck_action_available)
+            {
+                SetLog("当前暂无可用营地修牌操作（通关幻境层后解锁一次免费加牌/删废牌/精炼）。");
+                return;
+            }
+            string cardId = "";
+            if (action == "add_card" && _latestTower.pending_card_offers != null && _latestTower.pending_card_offers.Length > 0)
+            {
+                cardId = _latestTower.pending_card_offers[0];
+            }
+            else if ((action == "remove_card" || action == "refine_card") && _latestTower.run_deck_card_ids != null && _latestTower.run_deck_card_ids.Length > 0)
+            {
+                cardId = _latestTower.run_deck_card_ids[0];
+            }
+            networkClient.PostJson<TowerStateResponseDto>("/api/v1/tower/deck_action", new TowerDeckActionPayload
+            {
+                action = action,
+                card_id = cardId
+            }, resp =>
+            {
+                if (resp != null && resp.ok)
+                {
+                    _latestTower = resp.tower;
+                    fxAnimator?.Play("buff");
+                    RefreshTowerAndTutorial();
+                    SetLog($"幻境营地修牌完成（{action}：{cardId}），零数值溢出，出塔自动清空！");
+                }
+            }, err => SetLog("幻境修牌失败：" + err));
         }
 
         public void OnClickCompleteNextTutorial()
@@ -688,6 +730,12 @@ namespace Lingfu.Gameplay
                 "escort_rescue" => "公平轮换·护卫救援(1-5人防误杀)",
                 "stance_shift" => "公平轮换·灵侍法术易势(免费预设)",
                 "duel_pvp" => "1v1 实时对弈(单人配AI)",
+                "draft_ghost" => "云游试剑·现开三选一+异步真人镜像(随时停/7胜3命)",
+                "async_ghost" => "异步镜像天梯(零等待/不掉线/随时停)",
+                "landlord_1v2" => "1v2 掌教斗地主(45血掌教vs2小道士)",
+                "duo_2v2" => "2v2 双人组排对抗(队友互奶免误伤)",
+                "blitz_sync" => "3分钟同步极速·立誓倍筹(6回合20血)",
+                "puzzle_lab" => "残局破阵解谜(无限重试+6位码自出题)",
                 _ => "1-5人弹性秘境共斗"
             };
             SetTelegraph($"当前模式：{cn}");
@@ -715,6 +763,18 @@ namespace Lingfu.Gameplay
                 return;
             }
             _offlineSandboxActive = false;
+            if (_selectedMode == "draft_ghost" || _selectedMode == "async_ghost")
+            {
+                OnClickDraftQuickLaunch(_selectedMode);
+                return;
+            }
+            if (_selectedMode == "puzzle_lab")
+            {
+                string pid = $"puzzle_{(_nextPuzzleIndex % 6) + 1:D2}";
+                _nextPuzzleIndex = (_nextPuzzleIndex + 1) % 6;
+                OnClickLaunchPuzzle(pid);
+                return;
+            }
             networkClient.PostJson<RoomResponseDto>("/api/v1/rooms/create", new RoomCreateRequestDto
             {
                 mode = _selectedMode,
@@ -871,6 +931,105 @@ namespace Lingfu.Gameplay
                 }
             }
             SetLog("当前无足够灵气可打出的手牌，可化劲守势、发动英雄技能或结束回合。");
+        }
+
+        public void OnClickVowDouble()
+        {
+            if (networkClient == null || !networkClient.IsConnected)
+            {
+                SetLog("立誓倍筹仅在 3 分钟同步极速对弈（blitz_sync）联机中可用。");
+                return;
+            }
+            networkClient.SendBattleAction(new ClientActionDto { type = "vow_double" });
+        }
+
+        public void OnClickDraftQuickLaunch(string mode)
+        {
+            if (Profile == null || networkClient == null) { StartOfflineSoloSandbox(); return; }
+            networkClient.GetJson<DraftStateResponseDto>("/api/v1/draft/state", st =>
+            {
+                if (st != null && st.ok && st.draft != null && st.draft.active && st.draft.mode == mode && st.draft.picks_needed == 0)
+                {
+                    _latestDraft = st.draft;
+                    LaunchDraftGhostBattle();
+                    return;
+                }
+                networkClient.PostJson<DraftStateResponseDto>("/api/v1/draft/start", new DraftStartPayload
+                {
+                    mode = mode,
+                    faction = "f01",
+                    hero_id = _selectedHeroId
+                }, started =>
+                {
+                    if (started == null || !started.ok || started.draft == null) { StartOfflineSoloSandbox(); return; }
+                    _latestDraft = started.draft;
+                    if (_latestDraft.picks_needed > 0)
+                    {
+                        AutoCompleteDraftPicksAndLaunch();
+                    }
+                    else
+                    {
+                        LaunchDraftGhostBattle();
+                    }
+                }, _ => StartOfflineSoloSandbox());
+            }, _ => StartOfflineSoloSandbox());
+        }
+
+        private void AutoCompleteDraftPicksAndLaunch()
+        {
+            if (_latestDraft == null || _latestDraft.picks_needed <= 0)
+            {
+                LaunchDraftGhostBattle();
+                return;
+            }
+            string cardId = _latestDraft.current_offers != null && _latestDraft.current_offers.Length > 0
+                ? _latestDraft.current_offers[0] : "";
+            networkClient.PostJson<DraftStateResponseDto>("/api/v1/draft/pick", new DraftPickPayload { card_id = cardId }, resp =>
+            {
+                if (resp != null && resp.ok && resp.draft != null)
+                {
+                    _latestDraft = resp.draft;
+                    SetLog($"云游试剑三选一构筑中：剩余 {_latestDraft.picks_needed} 轮...");
+                    AutoCompleteDraftPicksAndLaunch();
+                }
+            }, err => SetLog("现开选牌失败：" + err));
+        }
+
+        private void LaunchDraftGhostBattle()
+        {
+            networkClient.PostJson<DraftLaunchResponseDto>("/api/v1/draft/launch_battle", new DraftLaunchPayload
+            {
+                board_id = _selectedBoardId
+            }, resp =>
+            {
+                if (resp == null || !resp.ok || resp.room == null) { StartOfflineSoloSandbox(); return; }
+                CurrentRoom = resp.room;
+                string gName = resp.ghost_opponent != null ? resp.ghost_opponent.nickname : "云游镜像";
+                SetLog($"云游试剑匹配真实玩家快照「{gName}」（随时停/零等待），开战！");
+                ConnectCurrentRoomSocket();
+            }, _ => StartOfflineSoloSandbox());
+        }
+
+        public void OnClickLaunchPuzzle(string puzzleIdOrCode)
+        {
+            if (Profile == null || networkClient == null) { StartOfflineSoloSandbox(); return; }
+            var payload = new PuzzleLaunchPayload();
+            if (!string.IsNullOrEmpty(puzzleIdOrCode) && puzzleIdOrCode.Length == 6 && !puzzleIdOrCode.StartsWith("puzzle_"))
+            {
+                payload.share_code = puzzleIdOrCode;
+            }
+            else
+            {
+                payload.puzzle_id = string.IsNullOrEmpty(puzzleIdOrCode) ? "puzzle_01" : puzzleIdOrCode;
+            }
+            networkClient.PostJson<PuzzleLaunchResponseDto>("/api/v1/puzzles/launch", payload, resp =>
+            {
+                if (resp == null || !resp.ok || resp.room == null) { StartOfflineSoloSandbox(); return; }
+                CurrentRoom = resp.room;
+                string title = resp.puzzle != null ? resp.puzzle.title : payload.puzzle_id;
+                SetLog($"已进入残局破阵「{title}」（无时限 · 零体力 · 无限重试）！");
+                ConnectCurrentRoomSocket();
+            }, _ => StartOfflineSoloSandbox());
         }
 
         public void OnClickDefendGuard()
@@ -1039,15 +1198,23 @@ namespace Lingfu.Gameplay
 
             string themeTag = string.IsNullOrEmpty(snap.shared_board_theme) ? "默认道韵" : "全队共享·春节招财";
             string floorTag = snap.tower_floor > 0 ? $" · 幻境第{snap.tower_floor}层" : "";
+            string turnTag = snap.max_turns > 0 ? $"回合{snap.turn_number}/{snap.max_turns}" : $"回合{snap.turn_number}";
+            string vowTag = snap.mode == "blitz_sync" ? $" · 筹码x{Math.Max(1, snap.vow_multiplier)}" : "";
             string bossPart = snap.boss != null ? $" | 首领:{snap.boss.name} {snap.boss.hp}/{snap.boss.max_hp}(盾{snap.boss.shield})" : "";
-            SetHeader($"[{snap.mode}·{snap.player_count}人{floorTag}] 回合{snap.turn_number}({snap.phase}) | {themeTag}{bossPart}");
+            SetHeader($"[{snap.mode}·{snap.player_count}人{floorTag}] {turnTag}{vowTag}({snap.phase}) | {themeTag}{bossPart}");
 
             var bannerParts = new List<string>();
             if (snap.wuxing_synergy_turn) bannerParts.Add("【五行相生合击回合 +2伤/+2疗】");
             if (!string.IsNullOrEmpty(snap.current_stance)) bannerParts.Add("当前易势:" + snap.current_stance);
+            if (!string.IsNullOrEmpty(snap.ghost_opponent_name)) bannerParts.Add($"异步镜像对手:{snap.ghost_opponent_name}");
+            if (!string.IsNullOrEmpty(snap.puzzle_title)) bannerParts.Add($"残局「{snap.puzzle_title}」提示:{snap.puzzle_hint}");
             if (snap.boss != null)
             {
-                if (snap.boss.exposed) bannerParts.Add("【首领破绽 +25%易伤】");
+                if (snap.boss.exposed)
+                {
+                    int pct = snap.boss.exposed_bonus_pct > 0 ? snap.boss.exposed_bonus_pct : 25;
+                    bannerParts.Add($"【首领破绽 +{pct}%易伤】");
+                }
                 if (snap.boss.escort_alive) bannerParts.Add($"回春护卫HP:{snap.boss.escort_hp}/{snap.boss.escort_max_hp}(勿误杀)");
                 if (!string.IsNullOrEmpty(snap.boss.intent)) bannerParts.Add(snap.boss.intent);
             }
@@ -1064,7 +1231,8 @@ namespace Lingfu.Gameplay
             {
                 if (handSummaryText != null)
                 {
-                    handSummaryText.text = $"元气:{me.hp}/{me.max_hp}(甲{me.armor}) | 灵气:{me.mana}/{me.max_mana} | 道印:{me.seal_id} | 牌库:{me.deck_count}";
+                    string teamTag = string.IsNullOrEmpty(me.team) ? "" : $" | {me.team}队{(string.IsNullOrEmpty(me.role) ? "" : "·" + me.role)}";
+                    handSummaryText.text = $"元气:{me.hp}/{me.max_hp}(甲{me.armor}) | 灵气:{me.mana}/{me.max_mana} | 道印:{me.seal_id}{teamTag} | 牌库:{me.deck_count}";
                 }
                 RefreshOnlineHandSlots(me.hand, me.mana);
             }
@@ -1267,6 +1435,11 @@ namespace Lingfu.Gameplay
         [Serializable] private class TutorialStagePayload { public int stage; }
         [Serializable] private class PackOpenPayload { public string pack_style; }
         [Serializable] private class MailClaimPayload { public string mail_id; }
+        [Serializable] private class TowerDeckActionPayload { public string action; public string card_id; }
+        [Serializable] private class DraftStartPayload { public string mode; public string faction; public string hero_id; }
+        [Serializable] private class DraftPickPayload { public string card_id; }
+        [Serializable] private class DraftLaunchPayload { public string board_id; }
+        [Serializable] private class PuzzleLaunchPayload { public string puzzle_id; public string share_code; }
         [Serializable]
         private class SaveLoadoutPayload
         {

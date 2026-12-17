@@ -63,6 +63,11 @@ namespace Lingfu.Network
         public int run_total_turns;
         public string[] active_sigil_ids;
         public string[] pending_offer_sigil_ids;
+        public string[] run_deck_card_ids;
+        public string[] refined_card_ids;
+        public string[] pending_card_offers;
+        public bool deck_action_available;
+        public int removed_count;
         public int weekly_cleared_mask;
         public int weekly_best_floor;
         public int weekly_best_turns;
@@ -383,6 +388,7 @@ namespace Lingfu.Network
         public int durability;
         public bool taunt;
         public bool rush;
+        public bool refined;
         public bool can_attack;
         public string effect;
         public string art_path;
@@ -399,6 +405,9 @@ namespace Lingfu.Network
         public string hero_name;
         public string hero_power_name;
         public bool hero_power_used;
+        public string team;
+        public string role;
+        public bool vow_doubled;
         public string seal_id;
         public string formation_id;
         public string card_frame_id;
@@ -490,6 +499,13 @@ namespace Lingfu.Network
         public string weekly_affix_name;
         public string custom_pve_code;
         public string custom_pve_name;
+        public int vow_multiplier;
+        public int max_turns;
+        public string ghost_opponent_name;
+        public int ghost_win_tier;
+        public string puzzle_id;
+        public string puzzle_title;
+        public string puzzle_hint;
         public int turn_number;
         public string active_player_id;
         public int player_count;
@@ -590,5 +606,97 @@ namespace Lingfu.Network
         public long boot_bytes;
         public long boot_limit_bytes;
         public CdnBundleEntryDto[] bundles;
+    }
+
+    [Serializable]
+    public class DraftRunDto
+    {
+        public int run_id;
+        public bool active;
+        public string mode;
+        public string hero_id;
+        public string faction;
+        public int picks_needed;
+        public string[] picked_card_ids;
+        public string[] current_offers;
+        public int wins;
+        public int losses;
+        public int max_wins;
+        public int max_losses;
+        public string last_room_id;
+        public int best_wins;
+        public int runs_completed;
+    }
+
+    [Serializable]
+    public class DraftStateResponseDto
+    {
+        public bool ok;
+        public DraftRunDto draft;
+        public int ghost_pool_size;
+        public int entry_fee;
+        public int combat_bonus;
+    }
+
+    [Serializable]
+    public class GhostOpponentDto
+    {
+        public string nickname;
+        public string source_player_name;
+        public string hero_id;
+        public string faction;
+        public string seal_id;
+        public string formation_id;
+        public int win_tier;
+    }
+
+    [Serializable]
+    public class DraftLaunchResponseDto
+    {
+        public bool ok;
+        public LobbyRoomDto room;
+        public GhostOpponentDto ghost_opponent;
+        public int draft_run_id;
+        public int combat_bonus;
+    }
+
+    [Serializable]
+    public class PuzzleDefDto
+    {
+        public string puzzle_id;
+        public string share_code;
+        public string title;
+        public string difficulty;
+        public string hint;
+        public string board_id;
+        public string hero_id;
+        public int player_hp;
+        public int player_mana;
+        public string enemy_name;
+        public int enemy_hp;
+        public int enemy_shield;
+        public int turn_limit;
+        public bool cleared;
+        public int combat_bonus;
+    }
+
+    [Serializable]
+    public class PuzzleListResponseDto
+    {
+        public bool ok;
+        public PuzzleDefDto[] builtin_puzzles;
+        public PuzzleDefDto[] custom_puzzles;
+        public bool unlimited_retry;
+        public bool no_stamina_wall;
+        public int combat_bonus;
+    }
+
+    [Serializable]
+    public class PuzzleLaunchResponseDto
+    {
+        public bool ok;
+        public LobbyRoomDto room;
+        public PuzzleDefDto puzzle;
+        public int combat_bonus;
     }
 }
