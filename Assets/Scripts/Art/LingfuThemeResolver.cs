@@ -35,6 +35,7 @@ namespace Lingfu.Art
         Sprite ResolveIcon(string logicalKey);
         Sprite ResolveMasterShell(string screenId);
         Sprite ResolveMasterSlice(string screenId, string sliceId);
+        MasterLayoutDto ResolveMasterLayout(string screenId);
         Sprite ResolveBoardPreview(string boardId);
         Sprite ResolveHeroPreview(string heroId);
     }
@@ -56,6 +57,7 @@ namespace Lingfu.Art
         private readonly List<string> _availableThemes = new List<string>(3);
         private readonly Dictionary<string, SpriteAtlas> _commonAtlases = new Dictionary<string, SpriteAtlas>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, SpriteAtlas> _iconAtlases = new Dictionary<string, SpriteAtlas>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, MasterLayoutDto> _layoutCache = new Dictionary<string, MasterLayoutDto>(StringComparer.OrdinalIgnoreCase);
 
         public string ActiveThemeId { get; private set; }
         public string[] AvailableThemes => _availableThemes.ToArray();
@@ -254,6 +256,22 @@ namespace Lingfu.Art
                 if (_registry.ContainsKey(baseKey)) return _registry.GetSprite(baseKey);
             }
             return TryGetFromAtlas(sliceId, preferIconAtlas: false);
+        }
+
+        public MasterLayoutDto ResolveMasterLayout(string screenId)
+        {
+            if (string.IsNullOrEmpty(screenId)) return null;
+            string activeKey = $"{ActiveThemeId}_{screenId}";
+            if (_layoutCache.TryGetValue(activeKey, out var cached)) return cached;
+            var ta = Resources.Load<TextAsset>($"ThemeLayouts/{activeKey}");
+            if (ta == null && !string.Equals(ActiveThemeId, ThemeDaoQ, StringComparison.OrdinalIgnoreCase))
+            {
+                ta = Resources.Load<TextAsset>($"ThemeLayouts/{ThemeDaoQ}_{screenId}");
+            }
+            if (ta == null || string.IsNullOrEmpty(ta.text)) return null;
+            var dto = JsonUtility.FromJson<MasterLayoutDto>(ta.text);
+            if (dto != null) _layoutCache[activeKey] = dto;
+            return dto;
         }
 
         public Sprite ResolveBoardPreview(string boardId)

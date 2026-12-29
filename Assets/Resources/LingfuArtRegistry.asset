@@ -1451,8 +1451,110 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 92a069291db13b2438a24002ad4953cf, type: 3}
   - key: scenes/result/background
     sprite: {fileID: 21300000, guid: 9d62e748760057c4e916669f604d48f0, type: 3}
+  - key: themes/coc_cartoon/boards/board-01/preview
+    sprite: {fileID: 21300000, guid: 2cb2f56c2cf266041b3b8f6ea8cdd551, type: 3}
   - key: themes/coc_cartoon/characters/hero_preview
     sprite: {fileID: 21300000, guid: d3010c373fb7fbe419593e4fd1809e0f, type: 3}
+  - key: themes/coc_cartoon/ui/battle_hud/shell_empty
+    sprite: {fileID: 21300000, guid: 24e5ede19696aa34daa8d32470851e42, type: 3}
+  - key: themes/coc_cartoon/ui/battle_hud/slices/btn_jade_endturn
+    sprite: {fileID: 21300000, guid: c336f06190727984e955c6a0fb9b73e9, type: 3}
+  - key: themes/coc_cartoon/ui/battle_hud/slices/btn_left_pill
+    sprite: {fileID: 21300000, guid: ed07dfc5211b77349817fd35b0cbc3fa, type: 3}
+  - key: themes/coc_cartoon/ui/battle_hud/slices/btn_return_hall
+    sprite: {fileID: 21300000, guid: 3f377e5a2f56de048b08277d8f72b01d, type: 3}
+  - key: themes/coc_cartoon/ui/battle_hud/slices/btn_right_utility
+    sprite: {fileID: 21300000, guid: 882c7825524b32145a2452d9a7ee79b3, type: 3}
+  - key: themes/coc_cartoon/ui/battle_hud/slices/btn_vermilion_guard
+    sprite: {fileID: 21300000, guid: af3fa7494f5e05548ab966ef980ef0a6, type: 3}
+  - key: themes/coc_cartoon/ui/battle_hud/slices/hero_power_orb
+    sprite: {fileID: 21300000, guid: a6b19de4a2c4c9644b89ae6fe53a3372, type: 3}
+  - key: themes/coc_cartoon/ui/hall/shell_empty
+    sprite: {fileID: 21300000, guid: 7f11b4c4ab29f1a459ab71e38c4e17d2, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/btn_back
+    sprite: {fileID: 21300000, guid: 0dee78348da67fe4d802fb890a71d086, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/btn_collection
+    sprite: {fileID: 21300000, guid: 8d6fd258c5b67454a8671cbc454d64dd, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/btn_enter_battle
+    sprite: {fileID: 21300000, guid: 60c0d0389b20cea46b46770ff510d8c1, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/btn_fairshop
+    sprite: {fileID: 21300000, guid: c96cf6c7b74241f438cf521e4464d652, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/btn_modes
+    sprite: {fileID: 21300000, guid: 0d4344e4663d9b542b615c0a3ecb5fb4, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/btn_tower
+    sprite: {fileID: 21300000, guid: 907af98066910f14998a2d9e25c32b25, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/btn_tutorial
+    sprite: {fileID: 21300000, guid: 5a37cd6f0468a0646b503fe77e736330, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/dock_friends
+    sprite: {fileID: 21300000, guid: 28bccbddf71d28c4a9d77df918e0c782, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/dock_mail
+    sprite: {fileID: 21300000, guid: 6cde08904601fb94fa109c7137b53838, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/dock_rank
+    sprite: {fileID: 21300000, guid: cb71bb38854fe0a428946a8eb5566b8c, type: 3}
+  - key: themes/coc_cartoon/ui/hall/slices/dock_settings
+    sprite: {fileID: 21300000, guid: cd2de1fea277ff94b9426e415ae020e3, type: 3}
+  - key: themes/coc_cartoon/ui/modes/shell_empty
+    sprite: {fileID: 21300000, guid: 0f1157099ba89744d9b51730db957e52, type: 3}
+  - key: themes/coc_cartoon/ui/modes/slices/btn_close
+    sprite: {fileID: 21300000, guid: fc6892ea77e040a48962fafef73aa871, type: 3}
+  - key: themes/coc_cartoon/ui/modes/slices/btn_import
+    sprite: {fileID: 21300000, guid: 15e3b0c2beb1d7d4285337e1c1f04a2c, type: 3}
+  - key: themes/coc_cartoon/ui/modes/slices/btn_play
+    sprite: {fileID: 21300000, guid: 25befd9aa9c48904fa35499ce62c6030, type: 3}
+  - key: themes/coc_cartoon/ui/modes/slices/input_code
+    sprite: {fileID: 21300000, guid: 0eb53d9af7086e34fa9d1699f163f299, type: 3}
+  - key: themes/native/boards/board-01/preview
+    sprite: {fileID: 21300000, guid: b6586c25524a9724b939a50edbf5bca1, type: 3}
+  - key: themes/native/characters/hero_preview
+    sprite: {fileID: 21300000, guid: c23d52a33cd9f9d4b9016beb5f906565, type: 3}
+  - key: themes/native/ui/battle_hud/shell_empty
+    sprite: {fileID: 21300000, guid: a66e1f8549fc7654387e6a206a743247, type: 3}
+  - key: themes/native/ui/battle_hud/slices/btn_jade_endturn
+    sprite: {fileID: 21300000, guid: cb226281a32b32147ad392e13a495c47, type: 3}
+  - key: themes/native/ui/battle_hud/slices/btn_left_pill
+    sprite: {fileID: 21300000, guid: 794793a5c2431bb4f9019366e3d26540, type: 3}
+  - key: themes/native/ui/battle_hud/slices/btn_return_hall
+    sprite: {fileID: 21300000, guid: f6d7ade42a3e6974e9387d29a89e3fec, type: 3}
+  - key: themes/native/ui/battle_hud/slices/btn_right_utility
+    sprite: {fileID: 21300000, guid: a856176ab50169f48b3320cc3c53e743, type: 3}
+  - key: themes/native/ui/battle_hud/slices/btn_vermilion_guard
+    sprite: {fileID: 21300000, guid: e5a3bd70630170f488f3b3a36460a0e0, type: 3}
+  - key: themes/native/ui/battle_hud/slices/hero_power_orb
+    sprite: {fileID: 21300000, guid: eaf0158e0425d654b90e0c4a78811395, type: 3}
+  - key: themes/native/ui/hall/shell_empty
+    sprite: {fileID: 21300000, guid: 47e67033667041d4ba67d6216e80f096, type: 3}
+  - key: themes/native/ui/hall/slices/btn_back
+    sprite: {fileID: 21300000, guid: 8beb7ef7cdbf3c2408259a098c8773eb, type: 3}
+  - key: themes/native/ui/hall/slices/btn_collection
+    sprite: {fileID: 21300000, guid: eac4089566b5d8b4a90f3c922b06b9cf, type: 3}
+  - key: themes/native/ui/hall/slices/btn_enter_battle
+    sprite: {fileID: 21300000, guid: b4ccd4b32b8f4f74593fb9bcdef1413e, type: 3}
+  - key: themes/native/ui/hall/slices/btn_fairshop
+    sprite: {fileID: 21300000, guid: c12a7bd550e96244db870a68fbfadda3, type: 3}
+  - key: themes/native/ui/hall/slices/btn_modes
+    sprite: {fileID: 21300000, guid: 3e10f38595e5f704695e1d89941fe692, type: 3}
+  - key: themes/native/ui/hall/slices/btn_tower
+    sprite: {fileID: 21300000, guid: 833e9d9f69b82424dbe3cfb6ab7cc580, type: 3}
+  - key: themes/native/ui/hall/slices/btn_tutorial
+    sprite: {fileID: 21300000, guid: 69226d73a35e8a349812b6588dbe4f87, type: 3}
+  - key: themes/native/ui/hall/slices/dock_friends
+    sprite: {fileID: 21300000, guid: c4bbf41583e05594bbd9f646113c80c3, type: 3}
+  - key: themes/native/ui/hall/slices/dock_mail
+    sprite: {fileID: 21300000, guid: d166cb7e11634d1448e6100277816917, type: 3}
+  - key: themes/native/ui/hall/slices/dock_rank
+    sprite: {fileID: 21300000, guid: 8d65913ec00ab2e40a8c320c93c31674, type: 3}
+  - key: themes/native/ui/hall/slices/dock_settings
+    sprite: {fileID: 21300000, guid: a8d992786278470478a74fba344480c4, type: 3}
+  - key: themes/native/ui/modes/shell_empty
+    sprite: {fileID: 21300000, guid: 21004c0bea21fdb469763b0346e4a3a9, type: 3}
+  - key: themes/native/ui/modes/slices/btn_close
+    sprite: {fileID: 21300000, guid: b834641cd2882154bbf970e56b21bc97, type: 3}
+  - key: themes/native/ui/modes/slices/btn_import
+    sprite: {fileID: 21300000, guid: 8bb8379b3f729c84c9826353c62d3f60, type: 3}
+  - key: themes/native/ui/modes/slices/btn_play
+    sprite: {fileID: 21300000, guid: 1197341defd034043ae01f05588369ef, type: 3}
+  - key: themes/native/ui/modes/slices/input_code
+    sprite: {fileID: 21300000, guid: 0fc5b3d954d95a742bd2bf2cf50df9a5, type: 3}
   - key: ui/controls/avatar_frame--locked
     sprite: {fileID: 21300000, guid: aca806707a3aea5479c236ef595189a5, type: 3}
   - key: ui/controls/avatar_frame--normal

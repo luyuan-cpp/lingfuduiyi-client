@@ -98,6 +98,9 @@ namespace Lingfu.Editor
             public bool fx_animator_wired;
             public bool boss_animator_wired;
             public bool audio_manager_wired;
+            public bool interactive_tutorial_wired;
+            public bool wuxing_combo_wired;
+            public bool challenge_code_wired;
             public int nine_slice_expected;
             public int nine_slice_verified;
             public int boards_verified;
@@ -136,10 +139,13 @@ namespace Lingfu.Editor
         private static void BuildAllInternal(bool strictSelfCheck = true)
         {
             EnsureDir("Assets/Resources");
+            EnsureDir("Assets/Resources/ThemeLayouts");
             EnsureDir("Assets/Scenes");
             EnsureDir("Assets/Settings");
             EnsureDir("IntegrationReports");
             EnsureUrpPipelineAssigned();
+            SyncThemeLayoutsToResources();
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
             LingfuArtAssetPostprocessor.InvalidateCache();
             string borderFile = Path.Combine(Application.dataPath, "Art/ui/controls/nine_slice_borders.json");
@@ -334,7 +340,8 @@ namespace Lingfu.Editor
             Button btnRedPacket = CreateMasterButton("BtnRedPacketRain", battleRoot, registry, "battle_hud", battleLayout, "btn_red_packet", "招财红包雨", 22, "#8C231D");
             Button btnHeroPower = CreateMasterButton("BtnHeroPower", battleRoot, registry, "battle_hud", battleLayout, "btn_hero_power", "", 22, "#2D221C");
             Button btnGuard = CreateMasterButton("BtnDefendGuard", battleRoot, registry, "battle_hud", battleLayout, "btn_defend_guard", "化劲守势", 28, "#FFF4D0");
-            Button btnVowDouble = CreateSameSourceOverlayButton("BtnVowDouble", battleRoot, registry.GetSprite("ui/master1to1/battle_hud/slices/btn_vermilion_guard"), 1620, 766, 238, 56, "立誓倍筹 x2", 24, "#FFF4D0");
+            Button btnVowDouble = CreateSameSourceOverlayButton("BtnVowDouble", battleRoot, registry.GetSprite("ui/master1to1/battle_hud/slices/btn_vermilion_guard"), 1626, 836, 250, 50, "立誓倍筹 x2", 22, "#FFF4D0");
+            Button btnWuxingCombo = CreateSameSourceOverlayButton("BtnWuxingCombo", battleRoot, registry.GetSprite("ui/master1to1/battle_hud/slices/btn_jade_endturn"), 1626, 892, 250, 52, "五行合体(1/3)", 21, "#FFF6D6");
             Button btnEndTurn = CreateMasterButton("BtnEndTurn", battleRoot, registry, "battle_hud", battleLayout, "btn_end_turn", "结束回合", 36, "#FFF6D6");
             Button btnMute = CreateMasterButton("BtnToggleMute", battleRoot, registry, "battle_hud", battleLayout, "btn_toggle_mute", "音效开", 23, "#2D221C");
 
@@ -484,8 +491,8 @@ namespace Lingfu.Editor
             Button btnHallRank = CreateMasterButton("BtnHall_Rank", hallRoot, registry, "hall", hallLayout, "dock_rank", "", 22, "#2D221C");
             Button btnHallSettings = CreateMasterButton("BtnHall_Settings", hallRoot, registry, "hall", hallLayout, "dock_settings", "", 22, "#2D221C");
             Button btnHallThemeSwitch = CreateSameSourceOverlayButton("BtnHall_ThemeSwitch", hallRoot,
-                registry.GetSprite("ui/master1to1/hall/slices/btn_back") ?? registry.GetSprite("ui/controls/button_secondary--normal"),
-                204, 32, 206, 58, "画风:道家Q版", 22, "#2D221C");
+                registry.GetSprite("ui/controls/button_secondary--normal"),
+                232, 36, 198, 56, "画风:道家Q版", 21, "#2D221C");
 
             // Keep 5-tab mapping intact for keyboard/gamepad navigation and automated tests
             var tabBtns = new Button[5]
@@ -603,6 +610,8 @@ namespace Lingfu.Editor
             Button btnReservoir = CreateMasterButton("BtnClaimReservoir", shopShell, registry, "fairshop", shopLayout, "btn_reservoir", "领4周蓄水池", 32, "#FFF5D2");
             Button btnFxPrev = CreateMasterButton("BtnPlayFxPreview", shopShell, registry, "fairshop", shopLayout, "btn_fx_preview", "试播FX特效", 32, "#2D221C");
             Button btnCyclePass = CreateTransparentHitButton("BtnFairShopCyclePass", shopShell, 850, 402, 286, 198);
+            Button btnFairShopTrial = CreateTransparentHitButton("BtnFairShopTrial1Match", shopShell, 1148, 402, 286, 198);
+            Button btnFairShopGapBundle = CreateTransparentHitButton("BtnFairShopGapBundle", shopShell, 850, 210, 584, 176);
             panelShopOverlay.SetActive(false);
 
             // --- Modal 4: Social, Mail & Leaderboard (`social`) ---
@@ -648,12 +657,16 @@ namespace Lingfu.Editor
             Text resultDetailTxt = CreateMasterLabel("ResultDetailText", resShell, resLayout, "lbl_result_detail", "云台道友 · 剑修 · 1-5人弹性共斗\n回合数：8 回合  ·  良心校验：0数值公平", 24, "#4A3A2E");
             Button btnResultReturn = CreateMasterButton("BtnResultReturnHall", resShell, registry, "result", resLayout, "btn_return_hall", "返回云台", 32, "#2D221C");
             Button btnResultAgain = CreateMasterButton("BtnResultPlayAgain", resShell, registry, "result", resLayout, "btn_play_again", "再来一局", 32, "#FFF5D2");
+            Button btnResultCopyCode = CreateSameSourceOverlayButton("BtnResultCopyChallengeCode", resShell,
+                registry.GetSprite("ui/master1to1/result/slices/btn_return_hall") ?? registry.GetSprite("ui/controls/button_secondary--normal"),
+                916, 456, 356, 52, "复制挑衅码 LF2026", 22, "#2D221C");
             panelResultOverlay.SetActive(false);
 
             // --- Modal 6: 6 Non-Grindy Variant Modes & 6-Digit Share Code Hub (`modes`) ---
             MasterLayoutDto modesLayout = layouts.ContainsKey("modes") ? layouts["modes"] : null;
             GameObject panelModesOverlay = CreateModalOverlay("Panel_ModesHub", safeGo.transform, registry, "modes", modesLayout, out RectTransform modesShell);
-            modalCloseBtns.Add(CreateMasterButton("BtnCloseModes", modesShell, registry, "modes", modesLayout, "btn_close", "", 22, "#FFF5D2"));
+            Button btnCloseModes = CreateMasterButton("BtnCloseModes", modesShell, registry, "modes", modesLayout, "btn_close", "", 22, "#FFF5D2");
+            modalCloseBtns.Add(btnCloseModes);
             Text modesBannerTxt = CreateMasterLabel("ModesBannerText", modesShell, modesLayout, "lbl_modes_banner", "零体力 · 零门票 · 随时开局 · 缺位自动补拟人AI", 25, "#2D221C");
             var modeCardBtns = new Button[6];
             for (int i = 0; i < 6; i++)
@@ -712,11 +725,11 @@ namespace Lingfu.Editor
             {
                 btnHallEnterBattle, btnHallCollection, btnHallTower, btnHallFairShop, btnHallModes, btnHallTutorial,
                 btnHallFriends, btnHallMail, btnHallRank, btnHallSettings, btnHallThemeSwitch,
-                btnReturnHall, btnStart, btnCycleMode, btnBoard, btnRedPacket, btnHeroPower, btnGuard, btnVowDouble, btnEndTurn, btnMute, btnPet,
+                btnReturnHall, btnStart, btnCycleMode, btnBoard, btnRedPacket, btnHeroPower, btnGuard, btnVowDouble, btnWuxingCombo, btnEndTurn, btnMute, btnPet,
                 btnManageDecks, btnCollPrevPage, btnCollNextPage, btnCardPrev, btnCardNext, btnLoadout,
                 btnTwStart, btnTwLaunch, btnTwPick, btnTutNext, btnTwCamp,
-                btnOpenPack, btnReservoir, btnFxPrev, btnCyclePass, btnMailAll, btnRefreshSoc,
-                btnResultReturn, btnResultAgain,
+                btnOpenPack, btnReservoir, btnFxPrev, btnCyclePass, btnFairShopTrial, btnFairShopGapBundle, btnMailAll, btnRefreshSoc,
+                btnResultReturn, btnResultAgain, btnResultCopyCode,
                 btnModesImport, btnModesPlay,
                 btnCampAdd, btnCampRemove, btnCampRefine, btnDraftLaunch
             })
@@ -726,6 +739,14 @@ namespace Lingfu.Editor
             foreach (var mb in modeCardBtns) if (mb != null) focusNav.Register(mb);
             foreach (var pb in draftPickBtns) if (pb != null) focusNav.Register(pb);
             foreach (var cb in modalCloseBtns) if (cb != null) focusNav.Register(cb);
+
+            // Non-blocking 45-Second Interactive New-Player Tutorial overlay inside BattleHud1to1Root
+            LingfuInteractiveTutorial interactiveTutorial = CreateInteractiveTutorialOverlay(
+                battleRoot, registry,
+                handBtns[0].transform as RectTransform,
+                btnGuard.transform as RectTransform,
+                btnWuxingCombo.transform as RectTransform,
+                btnEndTurn.transform as RectTransform);
 
             // Wire LingfuGameApp controller
             var appGo = new GameObject("LingfuGameApp");
@@ -751,6 +772,7 @@ namespace Lingfu.Editor
             app.bossAnimator = bossAnim;
             app.audioManager = audioMgr;
             app.gameFeel = gameFeel;
+            app.interactiveTutorial = interactiveTutorial;
 
             app.hallRootPanel = hallRoot.gameObject;
             app.hallShellImage = hallRoot.GetComponent<Image>();
@@ -776,10 +798,59 @@ namespace Lingfu.Editor
                 (btnHeroPower, "battle_hud", "hero_power_orb"),
                 (btnGuard, "battle_hud", "btn_vermilion_guard"),
                 (btnVowDouble, "battle_hud", "btn_vermilion_guard"),
+                (btnWuxingCombo, "battle_hud", "btn_jade_endturn"),
                 (btnEndTurn, "battle_hud", "btn_jade_endturn"),
                 (btnMute, "battle_hud", "btn_right_utility"),
+                (btnCloseModes, "modes", "btn_close"),
                 (btnModesImport, "modes", "btn_import"),
                 (btnModesPlay, "modes", "btn_play")
+            );
+            // Also bind modes share-code InputField background image for multi-theme hot-swap
+            var sliceList = new List<LingfuGameApp.ThemeSliceBinding>(app.themeSliceBindings);
+            if (modesCodeInput != null && modesCodeInput.GetComponent<Image>() != null)
+            {
+                sliceList.Add(new LingfuGameApp.ThemeSliceBinding { image = modesCodeInput.GetComponent<Image>(), screenId = "modes", sliceId = "input_code" });
+            }
+            app.themeSliceBindings = sliceList.ToArray();
+            app.themeNodeBindings = BuildThemeNodeBindings(
+                (hallNameTxt.rectTransform, "hall", "lbl_player_name", hallNameTxt),
+                (hallSubTxt.rectTransform, "hall", "lbl_player_sub", hallSubTxt),
+                (btnHallEnterBattle.transform as RectTransform, "hall", "btn_enter_battle", null),
+                (btnHallCollection.transform as RectTransform, "hall", "btn_collection", null),
+                (btnHallTower.transform as RectTransform, "hall", "btn_tower", null),
+                (btnHallFairShop.transform as RectTransform, "hall", "btn_fairshop", null),
+                (btnHallModes.transform as RectTransform, "hall", "btn_modes", null),
+                (btnHallTutorial.transform as RectTransform, "hall", "btn_tutorial", null),
+                (btnHallFriends.transform as RectTransform, "hall", "dock_friends", null),
+                (btnHallMail.transform as RectTransform, "hall", "dock_mail", null),
+                (btnHallRank.transform as RectTransform, "hall", "dock_rank", null),
+                (btnHallSettings.transform as RectTransform, "hall", "dock_settings", null),
+                (btnReturnHall.transform as RectTransform, "battle_hud", "btn_return_hall", null),
+                (teleTxt.rectTransform, "battle_hud", "lbl_telegraph", teleTxt),
+                (bossNameTxt.rectTransform, "battle_hud", "lbl_boss_name", bossNameTxt),
+                (bossHpTxt.rectTransform, "battle_hud", "lbl_boss_hp", bossHpTxt),
+                (headerTxt.rectTransform, "battle_hud", "lbl_turn_num", headerTxt),
+                (btnStart.transform as RectTransform, "battle_hud", "btn_start_elastic", btnStart.GetComponentInChildren<Text>()),
+                (btnCycleMode.transform as RectTransform, "battle_hud", "btn_cycle_mode", btnCycleMode.GetComponentInChildren<Text>()),
+                (btnBoard.transform as RectTransform, "battle_hud", "btn_switch_board", btnBoard.GetComponentInChildren<Text>()),
+                (btnRedPacket.transform as RectTransform, "battle_hud", "btn_red_packet", btnRedPacket.GetComponentInChildren<Text>()),
+                (relicTxt.rectTransform, "battle_hud", "lbl_relic_stat", relicTxt),
+                (heroHpTxt.rectTransform, "battle_hud", "lbl_hero_hp", heroHpTxt),
+                (btnHeroPower.transform as RectTransform, "battle_hud", "btn_hero_power", null),
+                (oppHandTxt.rectTransform, "battle_hud", "lbl_opp_hand", oppHandTxt),
+                (oppDeckTxt.rectTransform, "battle_hud", "lbl_opp_deck", oppDeckTxt),
+                (oppManaTxt.rectTransform, "battle_hud", "lbl_opp_mana", oppManaTxt),
+                (btnGuard.transform as RectTransform, "battle_hud", "btn_defend_guard", btnGuard.GetComponentInChildren<Text>()),
+                (btnEndTurn.transform as RectTransform, "battle_hud", "btn_end_turn", btnEndTurn.GetComponentInChildren<Text>()),
+                (btnMute.transform as RectTransform, "battle_hud", "btn_toggle_mute", btnMute.GetComponentInChildren<Text>()),
+                (logTxt.rectTransform, "battle_hud", "lbl_turn_prompt", logTxt),
+                (handTrayRt, "battle_hud", "hand_tray", null),
+                (handTxt.rectTransform, "battle_hud", "lbl_bottom_status", handTxt),
+                (modesBannerTxt.rectTransform, "modes", "lbl_modes_banner", modesBannerTxt),
+                (btnCloseModes.transform as RectTransform, "modes", "btn_close", null),
+                (modesCodeInput.transform as RectTransform, "modes", "input_code", null),
+                (btnModesImport.transform as RectTransform, "modes", "btn_import", btnModesImport.GetComponentInChildren<Text>()),
+                (btnModesPlay.transform as RectTransform, "modes", "btn_play", btnModesPlay.GetComponentInChildren<Text>())
             );
             app.hallPlayerNameText = hallNameTxt;
             app.hallPlayerSubText = hallSubTxt;
@@ -822,6 +893,7 @@ namespace Lingfu.Editor
             app.btnPlayCard = btnStart;
             app.btnDefendGuard = btnGuard;
             app.btnVowDouble = btnVowDouble;
+            app.btnWuxingCombo = btnWuxingCombo;
             app.btnHeroPower = btnHeroPower;
             app.btnEndTurn = btnEndTurn;
             app.btnCycleMode = btnCycleMode;
@@ -869,6 +941,8 @@ namespace Lingfu.Editor
             app.btnClaimReservoir = btnReservoir;
             app.btnPlayFxPreview = btnFxPrev;
             app.btnFairShopCyclePass = btnCyclePass;
+            app.btnFairShopTrial1Match = btnFairShopTrial;
+            app.btnFairShopGapBundle = btnFairShopGapBundle;
 
             app.socialSummaryText = socialTxt;
             app.socialMailSummaryText = socialMailTxt;
@@ -883,6 +957,7 @@ namespace Lingfu.Editor
             app.resultDetailText = resultDetailTxt;
             app.btnResultReturnHall = btnResultReturn;
             app.btnResultPlayAgain = btnResultAgain;
+            app.btnResultCopyChallengeCode = btnResultCopyCode;
 
             app.modesModalPanel = panelModesOverlay;
             app.modesBannerText = modesBannerTxt;
@@ -912,6 +987,7 @@ namespace Lingfu.Editor
                 buildTheme, themeProbe.AvailableThemes.Length,
                 tabBtns.Length, mastersVerified, LingfuUi1to1Kit.HasBundledCjkFont(), canvas1to1Locked,
                 fxAnim != null, bossAnim != null, audioMgr != null,
+                interactiveTutorial != null, btnWuxingCombo != null, btnResultCopyCode != null,
                 expectedNineSlices.Count, nineSliceVerified, boardsVerified, handBtns.Length, esGo != null);
             string reportPath = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "IntegrationReports/unity_batch_verification.json");
             File.WriteAllText(reportPath, JsonUtility.ToJson(report, true));
@@ -1397,12 +1473,139 @@ namespace Lingfu.Editor
             return list.ToArray();
         }
 
+        private static LingfuGameApp.ThemeNodeBinding[] BuildThemeNodeBindings(params (RectTransform rt, string screenId, string nodeId, Text lbl)[] items)
+        {
+            var list = new List<LingfuGameApp.ThemeNodeBinding>(items.Length);
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (items[i].rt != null)
+                {
+                    list.Add(new LingfuGameApp.ThemeNodeBinding
+                    {
+                        target = items[i].rt,
+                        screenId = items[i].screenId,
+                        nodeId = items[i].nodeId,
+                        labelText = items[i].lbl
+                    });
+                }
+            }
+            return list.ToArray();
+        }
+
+        private static void SyncThemeLayoutsToResources()
+        {
+            string resDir = Path.Combine(Application.dataPath, "Resources/ThemeLayouts");
+            Directory.CreateDirectory(resDir);
+            string baseRoot = Path.Combine(Application.dataPath, "Art/ui/master1to1");
+            if (Directory.Exists(baseRoot))
+            {
+                foreach (string lp in Directory.GetFiles(baseRoot, "layout.json", SearchOption.AllDirectories))
+                {
+                    string sid = Path.GetFileName(Path.GetDirectoryName(lp));
+                    File.Copy(lp, Path.Combine(resDir, $"dao_q_{sid}.json"), true);
+                }
+            }
+            string themesRoot = Path.Combine(Application.dataPath, "Art/themes");
+            if (Directory.Exists(themesRoot))
+            {
+                foreach (string themeDir in Directory.GetDirectories(themesRoot))
+                {
+                    string tid = Path.GetFileName(themeDir);
+                    string uiDir = Path.Combine(themeDir, "ui");
+                    if (!Directory.Exists(uiDir)) continue;
+                    foreach (string lp in Directory.GetFiles(uiDir, "layout.json", SearchOption.AllDirectories))
+                    {
+                        string sid = Path.GetFileName(Path.GetDirectoryName(lp));
+                        File.Copy(lp, Path.Combine(resDir, $"{tid}_{sid}.json"), true);
+                    }
+                }
+            }
+            AssetDatabase.Refresh();
+        }
+
+        private static LingfuInteractiveTutorial CreateInteractiveTutorialOverlay(
+            RectTransform battleRoot, LingfuArtRegistry registry,
+            RectTransform targetCard, RectTransform targetGuard, RectTransform targetCombo, RectTransform targetEndTurn)
+        {
+            var host = new GameObject("InteractiveTutorialOverlay");
+            host.transform.SetParent(battleRoot, false);
+            var hostRt = host.AddComponent<RectTransform>();
+            hostRt.anchorMin = Vector2.zero;
+            hostRt.anchorMax = Vector2.one;
+            hostRt.offsetMin = Vector2.zero;
+            hostRt.offsetMax = Vector2.zero;
+
+            // Pulsing golden highlight frame (zero raycast blocking so real battle buttons work directly!)
+            var hlGo = new GameObject("TutorialHighlightFrame");
+            hlGo.transform.SetParent(host.transform, false);
+            var hlRt = hlGo.AddComponent<RectTransform>();
+            var hlImg = hlGo.AddComponent<Image>();
+            hlImg.sprite = registry.GetSprite("ui/controls/panel_tooltip");
+            if (hlImg.sprite != null && hlImg.sprite.border != Vector4.zero) hlImg.type = Image.Type.Sliced;
+            hlImg.color = new Color(1f, 0.86f, 0.30f, 0.42f);
+            hlImg.raycastTarget = false;
+            var arrowGo = new GameObject("ArrowHint");
+            arrowGo.transform.SetParent(hlGo.transform, false);
+            var arrowRt = arrowGo.AddComponent<RectTransform>();
+            arrowRt.anchorMin = new Vector2(0.5f, 1f);
+            arrowRt.anchorMax = new Vector2(0.5f, 1f);
+            arrowRt.pivot = new Vector2(0.5f, 0f);
+            arrowRt.anchoredPosition = new Vector2(0f, 6f);
+            arrowRt.sizeDelta = new Vector2(160f, 34f);
+            var arrowTxt = arrowGo.AddComponent<Text>();
+            arrowTxt.text = "▼ 点这里";
+            LingfuUi1to1Kit.ApplyTypography(arrowTxt, 22, TextAnchor.MiddleCenter, "#FFE484", true);
+
+            // Compact non-blocking floating hint card in quiet upper-center battle zone
+            var bubbleGo = new GameObject("TutorialBubble");
+            bubbleGo.transform.SetParent(host.transform, false);
+            var bubbleRt = LingfuUi1to1Kit.PlaceTopLeft(bubbleGo.AddComponent<RectTransform>(), 650, 332, 620, 168);
+            var bubbleImg = bubbleGo.AddComponent<Image>();
+            bubbleImg.sprite = registry.GetSprite("ui/controls/panel_tooltip") ?? registry.GetSprite("ui/controls/panel_modal");
+            if (bubbleImg.sprite != null && bubbleImg.sprite.border != Vector4.zero) bubbleImg.type = Image.Type.Sliced;
+            bubbleImg.color = new Color(0.99f, 0.97f, 0.92f, 0.96f);
+
+            var titleGo = new GameObject("StepTitle");
+            titleGo.transform.SetParent(bubbleGo.transform, false);
+            LingfuUi1to1Kit.PlaceTopLeft(titleGo.AddComponent<RectTransform>(), 24, 16, 404, 34);
+            var titleTxt = titleGo.AddComponent<Text>();
+            LingfuUi1to1Kit.ApplyTypography(titleTxt, 22, TextAnchor.MiddleLeft, "#1E5B43", true);
+
+            var bodyGo = new GameObject("StepBody");
+            bodyGo.transform.SetParent(bubbleGo.transform, false);
+            LingfuUi1to1Kit.PlaceTopLeft(bodyGo.AddComponent<RectTransform>(), 24, 54, 572, 54);
+            var bodyTxt = bodyGo.AddComponent<Text>();
+            LingfuUi1to1Kit.ApplyTypography(bodyTxt, 19, TextAnchor.UpperLeft, "#2D221C");
+
+            Button btnSkip = CreateSameSourceOverlayButton("BtnSkipTutorial", bubbleRt,
+                registry.GetSprite("ui/controls/button_secondary--normal"), 436, 12, 168, 38, "老玩家跳过引导", 16, "#5C4A3D");
+            Button btnNext = CreateSameSourceOverlayButton("BtnNextTutorialStep", bubbleRt,
+                registry.GetSprite("ui/controls/button_primary--normal"), 436, 114, 168, 42, "下一步 (1/4)", 18, "#FFF5D2");
+
+            var tut = host.AddComponent<LingfuInteractiveTutorial>();
+            tut.bubbleRoot = bubbleGo;
+            tut.stepTitleText = titleTxt;
+            tut.stepBodyText = bodyTxt;
+            tut.btnNextStep = btnNext;
+            tut.btnSkipAll = btnSkip;
+            tut.highlightFrame = hlRt;
+            tut.highlightArrowText = arrowTxt;
+            tut.targetPlayCard = targetCard;
+            tut.targetDefendGuard = targetGuard;
+            tut.targetWuxingCombo = targetCombo;
+            tut.targetEndTurn = targetEndTurn;
+            bubbleGo.SetActive(false);
+            hlGo.SetActive(false);
+            return tut;
+        }
+
         private static VerificationReport RunSelfChecks(LingfuArtRegistry registry, int spritesBound, int fxClipsBound,
             int heroAnimClipsBound, int bossAnimClipsBound, int characterAnimClipsBound, int audioClipsBound,
             bool atlasReady, string atlasPackerMode, int atlasCount, int atlasPackedSprites,
             string activeBuildTheme, int themesAvailableCount,
             int uiTabsWired, int master1to1Verified, bool cjkFontReady, bool canvas1to1Locked,
             bool fxAnimatorWired, bool bossAnimatorWired, bool audioManagerWired,
+            bool interactiveTutorialWired, bool wuxingComboWired, bool challengeCodeWired,
             int nineExpected, int nineVerified, int boardsVerified, int handSlots, bool hasEs)
         {
             IPlatformService[] adapters =
@@ -1531,6 +1734,9 @@ namespace Lingfu.Editor
                          fxAnimatorWired &&
                          bossAnimatorWired &&
                          audioManagerWired &&
+                         interactiveTutorialWired &&
+                         wuxingComboWired &&
+                         challengeCodeWired &&
                          nineExpected > 0 && nineVerified == nineExpected &&
                          boardsVerified == 6 &&
                          catalogCount == 121 &&
@@ -1565,6 +1771,9 @@ namespace Lingfu.Editor
                 fx_animator_wired = fxAnimatorWired,
                 boss_animator_wired = bossAnimatorWired,
                 audio_manager_wired = audioManagerWired,
+                interactive_tutorial_wired = interactiveTutorialWired,
+                wuxing_combo_wired = wuxingComboWired,
+                challenge_code_wired = challengeCodeWired,
                 nine_slice_expected = nineExpected,
                 nine_slice_verified = nineVerified,
                 boards_verified = boardsVerified,

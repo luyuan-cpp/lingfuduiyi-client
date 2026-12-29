@@ -1,0 +1,305 @@
+{
+  "screenId": "tower",
+  "masterWidth": 1680,
+  "masterHeight": 944,
+  "isFullscreen": false,
+  "masterFile": "master_approved.png",
+  "masterSha256": "09e341a26da9c8cd3bd053ba167f98906775da6280891efa54ef0a2652ca27c7",
+  "shellFile": "shell_empty.png",
+  "shellSha256": "5cfa43a56ec65e1db350319d232d0f3b5709f093ae2eebdef856f46cb8432003",
+  "fontFile": "Fonts/LXGWWenKaiLite-Medium.ttf",
+  "slices": [
+    {
+      "id": "btn_close",
+      "file": "slices/btn_close.png",
+      "rect": [
+        1458,
+        114,
+        80,
+        80
+      ],
+      "width": 80,
+      "height": 80,
+      "sha256": "2dbcc5e938a013cf14c97a5e24b8396d0f4d6cbf61fcf9212d5166f56f665ad6",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_tower_start",
+      "file": "slices/btn_tower_start.png",
+      "rect": [
+        174,
+        770,
+        312,
+        76
+      ],
+      "width": 312,
+      "height": 76,
+      "sha256": "3901f94b300cdf3ed7c5c49c22524c95985396c1106c134e78afc83b92f5be44",
+      "sliceBorder": [
+        30,
+        14,
+        30,
+        14
+      ]
+    },
+    {
+      "id": "btn_tower_launch",
+      "file": "slices/btn_tower_launch.png",
+      "rect": [
+        500,
+        770,
+        330,
+        76
+      ],
+      "width": 330,
+      "height": 76,
+      "sha256": "a6d60e976d7651e0dac60bd9462fc05c013d0d305c4b9bb01a700a36158d6b03",
+      "sliceBorder": [
+        32,
+        14,
+        32,
+        14
+      ]
+    },
+    {
+      "id": "btn_tower_sigil",
+      "file": "slices/btn_tower_sigil.png",
+      "rect": [
+        846,
+        770,
+        326,
+        76
+      ],
+      "width": 326,
+      "height": 76,
+      "sha256": "738eeecf3ac1fd2d94e1038b57d7c3f4a5fc4f0a49918ec62efda7726a5a741f",
+      "sliceBorder": [
+        32,
+        14,
+        32,
+        14
+      ]
+    },
+    {
+      "id": "btn_tutorial_next",
+      "file": "slices/btn_tutorial_next.png",
+      "rect": [
+        1186,
+        770,
+        322,
+        76
+      ],
+      "width": 322,
+      "height": 76,
+      "sha256": "63c642fd4fd08e55b2b258ee6ad12f7c0768a3690f79d0bf55feb8383bbcc989",
+      "sliceBorder": [
+        30,
+        14,
+        30,
+        14
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "btn_close",
+      "kind": "button",
+      "x": 1458,
+      "y": 114,
+      "w": 80,
+      "h": 80,
+      "sprite": "btn_close",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": true,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_tower_status",
+      "kind": "label",
+      "x": 224,
+      "y": 168,
+      "w": 976,
+      "h": 56,
+      "sprite": "",
+      "label": "十层《五行幻境》轻肉鸽爬塔 · 当前第 1 层 · 已携符印：金剑 / 木生 / 火铸",
+      "fontSize": 25,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "stage_hit_1",
+      "kind": "hit_area",
+      "x": 236,
+      "y": 430,
+      "w": 370,
+      "h": 84,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "stage_hit_2",
+      "kind": "hit_area",
+      "x": 654,
+      "y": 430,
+      "w": 370,
+      "h": 84,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "stage_hit_3",
+      "kind": "hit_area",
+      "x": 1078,
+      "y": 430,
+      "w": 370,
+      "h": 84,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "stage_hit_4",
+      "kind": "hit_area",
+      "x": 236,
+      "y": 666,
+      "w": 370,
+      "h": 84,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "stage_hit_5",
+      "kind": "hit_area",
+      "x": 654,
+      "y": 666,
+      "w": 370,
+      "h": 84,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_stage5_title",
+      "kind": "label",
+      "x": 680,
+      "y": 678,
+      "w": 160,
+      "h": 30,
+      "sprite": "",
+      "label": "5 · 擂台试炼",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "stage_hit_6",
+      "kind": "hit_area",
+      "x": 1078,
+      "y": 666,
+      "w": 370,
+      "h": 84,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_tower_start",
+      "kind": "button",
+      "x": 174,
+      "y": 770,
+      "w": 312,
+      "h": 76,
+      "sprite": "btn_tower_start",
+      "label": "重开幻境",
+      "fontSize": 30,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_tower_launch",
+      "kind": "button",
+      "x": 500,
+      "y": 770,
+      "w": 330,
+      "h": 76,
+      "sprite": "btn_tower_launch",
+      "label": "挑战当前层",
+      "fontSize": 30,
+      "colorHex": "#FFF5D2",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_tower_sigil",
+      "kind": "button",
+      "x": 846,
+      "y": 770,
+      "w": 326,
+      "h": 76,
+      "sprite": "btn_tower_sigil",
+      "label": "三选一符印",
+      "fontSize": 30,
+      "colorHex": "#FFF5D2",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_tutorial_next",
+      "kind": "button",
+      "x": 1186,
+      "y": 770,
+      "w": 322,
+      "h": 76,
+      "sprite": "btn_tutorial_next",
+      "label": "通关下一教学",
+      "fontSize": 30,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    }
+  ]
+}

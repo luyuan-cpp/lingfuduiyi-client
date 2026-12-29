@@ -1,0 +1,419 @@
+{
+  "screenId": "hall",
+  "masterWidth": 1920,
+  "masterHeight": 1080,
+  "isFullscreen": true,
+  "masterFile": "master_1920x1080.png",
+  "masterSha256": "6af131e15b1bc5921e4dbd8d2ebfd97be5edc6b7c339fb17e47d7cefd23f8140",
+  "shellFile": "shell_empty.png",
+  "shellSha256": "dd42fb74ed6ac7455667604bc37f99ad730a9b6fa60affb5c33957f1cce88466",
+  "fontFile": "Fonts/LXGWWenKaiLite-Medium.ttf",
+  "slices": [
+    {
+      "id": "btn_back",
+      "file": "slices/btn_back.png",
+      "rect": [
+        46,
+        30,
+        188,
+        84
+      ],
+      "width": 188,
+      "height": 84,
+      "sha256": "009132d2694114b6f19b1ad99cdb5663faae9c87fdce01b6230aa6bb7b89e9d5",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_enter_battle",
+      "file": "slices/btn_enter_battle.png",
+      "rect": [
+        758,
+        170,
+        526,
+        208
+      ],
+      "width": 526,
+      "height": 208,
+      "sha256": "892629ba7d2c1ce2dd6b8c0ba97a5642f5c212f50d3fd30e09d22fed50828062",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_collection",
+      "file": "slices/btn_collection.png",
+      "rect": [
+        1320,
+        170,
+        534,
+        208
+      ],
+      "width": 534,
+      "height": 208,
+      "sha256": "a6cd230ac621411f63e9ba2f1a04c096261d4d60f91636234071fb81cbd2d587",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_tower",
+      "file": "slices/btn_tower.png",
+      "rect": [
+        758,
+        404,
+        526,
+        202
+      ],
+      "width": 526,
+      "height": 202,
+      "sha256": "d731f7a554e706c12945fcea8cc80a2845d59fa697b9de3167e2c09f5c5fbc65",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_fairshop",
+      "file": "slices/btn_fairshop.png",
+      "rect": [
+        1320,
+        404,
+        534,
+        202
+      ],
+      "width": 534,
+      "height": 202,
+      "sha256": "1240d3feba4ec7173bb1a7a23000093f62672ca634bf3516db3f4aac5cfa382f",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_modes",
+      "file": "slices/btn_modes.png",
+      "rect": [
+        758,
+        632,
+        526,
+        202
+      ],
+      "width": 526,
+      "height": 202,
+      "sha256": "49eec56ae6a5ca14837f510edb415ed1fbf154a1074b8e47cf834bde852f50fe",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_tutorial",
+      "file": "slices/btn_tutorial.png",
+      "rect": [
+        1320,
+        632,
+        534,
+        202
+      ],
+      "width": 534,
+      "height": 202,
+      "sha256": "d704995381c3eb65720f8ab3c87d8dacd64d1800beca2a7cb29e450ba4fd8c61",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "dock_friends",
+      "file": "slices/dock_friends.png",
+      "rect": [
+        770,
+        868,
+        250,
+        88
+      ],
+      "width": 250,
+      "height": 88,
+      "sha256": "46787a0b4609b5ebb42fb814053f90f261eeee8b419f50f1d2290f44f22b1005",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "dock_mail",
+      "file": "slices/dock_mail.png",
+      "rect": [
+        1042,
+        868,
+        250,
+        88
+      ],
+      "width": 250,
+      "height": 88,
+      "sha256": "9e900879bb5343f0bd04507efdaaa402d89198dccdb1a3cb2ef7a411bbcbc026",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "dock_rank",
+      "file": "slices/dock_rank.png",
+      "rect": [
+        1312,
+        868,
+        254,
+        88
+      ],
+      "width": 254,
+      "height": 88,
+      "sha256": "0e3de2a9718a17e731b8ae69c6f5b9b7bcc0caa7400048a8b906bf5f376593d4",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "dock_settings",
+      "file": "slices/dock_settings.png",
+      "rect": [
+        1590,
+        868,
+        254,
+        88
+      ],
+      "width": 254,
+      "height": 88,
+      "sha256": "0595e024ad143d93f116aa96a3d5da4862c04a8a350c7cc33add9859f0679f66",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "btn_back",
+      "kind": "button",
+      "x": 46,
+      "y": 30,
+      "w": 188,
+      "h": 84,
+      "sprite": "btn_back",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_player_name",
+      "kind": "label",
+      "x": 268,
+      "y": 200,
+      "w": 224,
+      "h": 50,
+      "sprite": "",
+      "label": "云台道友",
+      "fontSize": 34,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_player_sub",
+      "kind": "label",
+      "x": 268,
+      "y": 252,
+      "w": 224,
+      "h": 38,
+      "sprite": "",
+      "label": "剑修 · 零数值公平",
+      "fontSize": 22,
+      "colorHex": "#5C4A3D",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_enter_battle",
+      "kind": "button",
+      "x": 758,
+      "y": 170,
+      "w": 526,
+      "h": 208,
+      "sprite": "btn_enter_battle",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_collection",
+      "kind": "button",
+      "x": 1320,
+      "y": 170,
+      "w": 534,
+      "h": 208,
+      "sprite": "btn_collection",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_tower",
+      "kind": "button",
+      "x": 758,
+      "y": 404,
+      "w": 526,
+      "h": 202,
+      "sprite": "btn_tower",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_fairshop",
+      "kind": "button",
+      "x": 1320,
+      "y": 404,
+      "w": 534,
+      "h": 202,
+      "sprite": "btn_fairshop",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_modes",
+      "kind": "button",
+      "x": 758,
+      "y": 632,
+      "w": 526,
+      "h": 202,
+      "sprite": "btn_modes",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_tutorial",
+      "kind": "button",
+      "x": 1320,
+      "y": 632,
+      "w": 534,
+      "h": 202,
+      "sprite": "btn_tutorial",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "dock_friends",
+      "kind": "button",
+      "x": 770,
+      "y": 868,
+      "w": 250,
+      "h": 88,
+      "sprite": "dock_friends",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "dock_mail",
+      "kind": "button",
+      "x": 1042,
+      "y": 868,
+      "w": 250,
+      "h": 88,
+      "sprite": "dock_mail",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "dock_rank",
+      "kind": "button",
+      "x": 1312,
+      "y": 868,
+      "w": 254,
+      "h": 88,
+      "sprite": "dock_rank",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "dock_settings",
+      "kind": "button",
+      "x": 1590,
+      "y": 868,
+      "w": 254,
+      "h": 88,
+      "sprite": "dock_settings",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    }
+  ]
+}

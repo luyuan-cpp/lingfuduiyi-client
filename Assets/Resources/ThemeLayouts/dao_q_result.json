@@ -1,0 +1,147 @@
+{
+  "screenId": "result",
+  "masterWidth": 1680,
+  "masterHeight": 944,
+  "isFullscreen": false,
+  "masterFile": "master_approved.png",
+  "masterSha256": "abde15d4088c11fe15ab45fd5e8544786caa717980dc0f991432276ee0e53175",
+  "shellFile": "shell_empty.png",
+  "shellSha256": "569f1bd219af7f1a9581ab5aa5bcd54dffbbb13e2e2625cacf21e0f2cf3b2c85",
+  "fontFile": "Fonts/LXGWWenKaiLite-Medium.ttf",
+  "slices": [
+    {
+      "id": "btn_close",
+      "file": "slices/btn_close.png",
+      "rect": [
+        1438,
+        144,
+        80,
+        80
+      ],
+      "width": 80,
+      "height": 80,
+      "sha256": "44fcc5ef15dc694f36d79d21778f8a62da01d4d872254e291315743896f13912",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_return_hall",
+      "file": "slices/btn_return_hall.png",
+      "rect": [
+        270,
+        746,
+        515,
+        90
+      ],
+      "width": 515,
+      "height": 90,
+      "sha256": "b1bb850271f801b204b559b346f5845883a021dba662b8d10b3aa4f6c28fca12",
+      "sliceBorder": [
+        42,
+        16,
+        42,
+        16
+      ]
+    },
+    {
+      "id": "btn_play_again",
+      "file": "slices/btn_play_again.png",
+      "rect": [
+        888,
+        746,
+        521,
+        90
+      ],
+      "width": 521,
+      "height": 90,
+      "sha256": "7b35a1c36e3816c7e00b339aaae3d304ecc639769a73ba9b21d4e9b919b01b1c",
+      "sliceBorder": [
+        42,
+        16,
+        42,
+        16
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "btn_close",
+      "kind": "button",
+      "x": 1438,
+      "y": 144,
+      "w": 80,
+      "h": 80,
+      "sprite": "btn_close",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": true,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_result_title",
+      "kind": "label",
+      "x": 894,
+      "y": 222,
+      "w": 408,
+      "h": 92,
+      "sprite": "",
+      "label": "对弈获胜",
+      "fontSize": 56,
+      "colorHex": "#1F4F3B",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_result_detail",
+      "kind": "label",
+      "x": 748,
+      "y": 318,
+      "w": 704,
+      "h": 170,
+      "sprite": "",
+      "label": "云台道友 · 剑修 · 1-5人弹性共斗\n对手：守门小道  ·  回合数：8 回合\n对弈时长：06:32  ·  0数值公平竞技校验通过",
+      "fontSize": 26,
+      "colorHex": "#3D2E24",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_return_hall",
+      "kind": "button",
+      "x": 270,
+      "y": 746,
+      "w": 515,
+      "h": 90,
+      "sprite": "btn_return_hall",
+      "label": "返回云台",
+      "fontSize": 34,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_play_again",
+      "kind": "button",
+      "x": 888,
+      "y": 746,
+      "w": 521,
+      "h": 90,
+      "sprite": "btn_play_again",
+      "label": "再来一局",
+      "fontSize": 34,
+      "colorHex": "#FFF5D2",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    }
+  ]
+}

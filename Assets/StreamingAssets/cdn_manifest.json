@@ -1,15 +1,15 @@
 {
   "schema": "lingfuduiyi.cdn-manifest.v2",
   "build_theme": "all",
-  "boot_bytes": 2692244,
+  "boot_bytes": 2692416,
   "boot_limit_bytes": 4194304,
   "bundles": [
     {
       "name": "core-boot",
       "zip_file": "core-boot.zip",
-      "bytes": 2692244,
+      "bytes": 2692416,
       "file_count": 23,
-      "sha256": "eee9075ff6e47f7a9295ce385db201345b02fd86a9da460921096b32af52a916",
+      "sha256": "03a483dc92f2a31bb0d51e300bf68af9e05d6ffbc86a0e6604a6e20b4032fb65",
       "is_boot_package": true
     },
     {
@@ -87,9 +87,9 @@
     {
       "name": "remote-theme-coc_cartoon",
       "zip_file": "remote-theme-coc_cartoon.zip",
-      "bytes": 818068,
-      "file_count": 2,
-      "sha256": "94c7e30a9394e0366b31fabf063213fc8ef7ee251e6695987148b3683b937ce3",
+      "bytes": 17079511,
+      "file_count": 30,
+      "sha256": "aeafe1f56d1524c3c362d3e9029089e643594e8e503d054f1468e1585991e9d6",
       "is_boot_package": false
     },
     {
@@ -103,9 +103,9 @@
     {
       "name": "remote-theme-native",
       "zip_file": "remote-theme-native.zip",
-      "bytes": 384,
-      "file_count": 1,
-      "sha256": "90d05f1113df1def73ae2ace8962bf7c5e0db2fdc81b093c7a70c038e5f6fa4a",
+      "bytes": 15648192,
+      "file_count": 30,
+      "sha256": "be92213d29f3646ef03dccd8038eb082af40eb6ea07a5e0c0abbc4a00f1a4c70",
       "is_boot_package": false
     },
     {

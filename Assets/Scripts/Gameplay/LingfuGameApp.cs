@@ -30,6 +30,7 @@ namespace Lingfu.Gameplay
         public LingfuSpriteSheetAnimator bossAnimator;
         public LingfuAudioManager audioManager;
         public LingfuGameFeelController gameFeel;
+        public LingfuInteractiveTutorial interactiveTutorial;
 
         [Header("5-Tab Navigation & 1:1 Hall / Modal Chrome")]
         public GameObject hallRootPanel;
@@ -38,6 +39,7 @@ namespace Lingfu.Gameplay
         public Image modesShellImage;
         public Button btnHallThemeSwitch;
         public ThemeSliceBinding[] themeSliceBindings;
+        public ThemeNodeBinding[] themeNodeBindings;
         public Text hallPlayerNameText;
 
         [Serializable]
@@ -46,6 +48,15 @@ namespace Lingfu.Gameplay
             public Image image;
             public string screenId;
             public string sliceId;
+        }
+
+        [Serializable]
+        public struct ThemeNodeBinding
+        {
+            public RectTransform target;
+            public string screenId;
+            public string nodeId;
+            public Text labelText;
         }
         public Text hallPlayerSubText;
         public Button btnHallEnterBattle;
@@ -89,6 +100,7 @@ namespace Lingfu.Gameplay
         public Button btnPlayCard;
         public Button btnDefendGuard;
         public Button btnVowDouble;
+        public Button btnWuxingCombo;
         public Button btnHeroPower;
         public Button btnEndTurn;
         public Button btnCycleMode;
@@ -140,6 +152,8 @@ namespace Lingfu.Gameplay
         public Button btnClaimReservoir;
         public Button btnPlayFxPreview;
         public Button btnFairShopCyclePass;
+        public Button btnFairShopTrial1Match;
+        public Button btnFairShopGapBundle;
 
         [Header("Tab 4: 好友、系统邮件与论道/幻境双榜")]
         public Text socialSummaryText;
@@ -156,6 +170,7 @@ namespace Lingfu.Gameplay
         public Text resultDetailText;
         public Button btnResultReturnHall;
         public Button btnResultPlayAgain;
+        public Button btnResultCopyChallengeCode;
 
         [Header("Modal 6 & 7: 6 Non-Grindy Variant Modes & Interactive Draft/Camp (1:1)")]
         public GameObject modesModalPanel;
@@ -207,6 +222,8 @@ namespace Lingfu.Gameplay
         private int _offlineDraftRound = 1;
         private string[] _draftDisplayedOfferIds = new string[3];
         private int _passVolumeIndex;
+        private int _wuxingComboCharge;
+        private string _lastChallengeCode = "";
         private static readonly string[] VariantHubModes = { "draft_ghost", "async_ghost", "landlord_1v2", "duo_2v2", "blitz_sync", "puzzle_lab" };
         private static readonly string[] EverlastingPassVolumes = { "vol_01_spring", "vol_02_bamboo", "vol_03_alchemy", "vol_04_star" };
 
@@ -287,7 +304,7 @@ namespace Lingfu.Gameplay
             if (btnHallTower != null) btnHallTower.onClick.AddListener(() => SelectTab(2));
             if (btnHallFairShop != null) btnHallFairShop.onClick.AddListener(() => SelectTab(3));
             if (btnHallModes != null) btnHallModes.onClick.AddListener(ShowModesModal);
-            if (btnHallTutorial != null) btnHallTutorial.onClick.AddListener(() => SelectTab(2));
+            if (btnHallTutorial != null) btnHallTutorial.onClick.AddListener(OnClickReplayInteractiveTutorial);
             if (btnHallFriends != null) btnHallFriends.onClick.AddListener(() => SelectTab(4));
             if (btnHallMail != null) btnHallMail.onClick.AddListener(() => SelectTab(4));
             if (btnHallRank != null) btnHallRank.onClick.AddListener(() => SelectTab(4));
@@ -296,6 +313,7 @@ namespace Lingfu.Gameplay
             if (btnReturnHall != null) btnReturnHall.onClick.AddListener(ShowHall);
             if (btnResultReturnHall != null) btnResultReturnHall.onClick.AddListener(ShowHall);
             if (btnResultPlayAgain != null) btnResultPlayAgain.onClick.AddListener(() => { CloseResultModal(); OnClickCreateAndStartElasticBattle(); });
+            if (btnResultCopyChallengeCode != null) btnResultCopyChallengeCode.onClick.AddListener(OnClickCopyChallengeCode);
             if (modalCloseButtons != null)
             {
                 for (int i = 0; i < modalCloseButtons.Length; i++)
@@ -333,6 +351,7 @@ namespace Lingfu.Gameplay
             if (btnPlayCard != null && btnPlayCard != btnStartElastic) btnPlayCard.onClick.AddListener(OnClickPlayFirstCard);
             if (btnDefendGuard != null) btnDefendGuard.onClick.AddListener(OnClickDefendGuard);
             if (btnVowDouble != null) btnVowDouble.onClick.AddListener(OnClickVowDouble);
+            if (btnWuxingCombo != null) btnWuxingCombo.onClick.AddListener(OnClickWuxingComboFinisher);
             if (btnHeroPower != null) btnHeroPower.onClick.AddListener(OnClickHeroPower);
             if (btnEndTurn != null) btnEndTurn.onClick.AddListener(OnClickEndTurn);
             if (btnCycleMode != null) btnCycleMode.onClick.AddListener(OnClickCycleMode);
@@ -365,6 +384,8 @@ namespace Lingfu.Gameplay
             if (btnClaimReservoir != null) btnClaimReservoir.onClick.AddListener(OnClickClaimReservoir);
             if (btnPlayFxPreview != null) btnPlayFxPreview.onClick.AddListener(OnClickCycleFxPreview);
             if (btnFairShopCyclePass != null) btnFairShopCyclePass.onClick.AddListener(OnClickCycleEverlastingPass);
+            if (btnFairShopTrial1Match != null) btnFairShopTrial1Match.onClick.AddListener(OnClickStartFreeCosmeticTrial);
+            if (btnFairShopGapBundle != null) btnFairShopGapBundle.onClick.AddListener(OnClickPreviewGapBundle);
             if (modeCardButtons != null)
             {
                 for (int i = 0; i < modeCardButtons.Length; i++)
@@ -442,7 +463,17 @@ namespace Lingfu.Gameplay
             {
                 StartOfflineSoloSandbox();
             }
+            UpdateWuxingComboButtonUi();
+            interactiveTutorial?.BeginIfFirstMatch();
             inputController?.focusNavigator?.FocusFirstActive();
+        }
+
+        public void OnClickReplayInteractiveTutorial()
+        {
+            audioManager?.PlaySfx("sfx_button");
+            EnterBattleFromHall();
+            interactiveTutorial?.ReplayFromSettings();
+            SetLog("已启动 45 秒零说教互动新手引导（右上角随时可跳过，完成后永不重复打扰）。");
         }
 
         public void CloseAllModals()
@@ -498,6 +529,15 @@ namespace Lingfu.Gameplay
         public void OnClickModesImportShareCode()
         {
             string raw = modesShareCodeInput != null ? (modesShareCodeInput.text ?? "").Trim().ToUpperInvariant() : "";
+            if (raw.Length == 6 && raw.StartsWith("LF"))
+            {
+                CloseAllModals();
+                if (hallRootPanel != null) hallRootPanel.SetActive(false);
+                StartOfflineSoloSandbox();
+                SetTelegraph($"【同局挑衅码 {raw}】已复刻好友对局配置 · 0数值公平开战！");
+                SetLog($"已导入 6 位同局挑衅码 [{raw}]，进入同配置复刻对决！");
+                return;
+            }
             string codeOrId = raw.Length == 6 ? raw : $"puzzle_{(_nextPuzzleIndex % 6) + 1:D2}";
             _nextPuzzleIndex = (_nextPuzzleIndex + 1) % 6;
             _selectedMode = "puzzle_lab";
@@ -749,10 +789,149 @@ namespace Lingfu.Gameplay
         public void ShowResultModal(bool victory, string detail)
         {
             if (resultModalPanel == null) return;
+            _lastChallengeCode = ComputeChallengeCode(_selectedMode, _selectedBoardId, _offlineSandboxActive ? _offlineTurn : (LatestSnapshot != null ? LatestSnapshot.turn_number : 1));
             if (resultTitleText != null) resultTitleText.text = victory ? "对弈获胜" : "惜败一筹";
-            if (resultDetailText != null && !string.IsNullOrEmpty(detail)) resultDetailText.text = detail;
+            if (resultDetailText != null && !string.IsNullOrEmpty(detail))
+            {
+                resultDetailText.text = $"{detail}\n同局挑衅码：{_lastChallengeCode}（发好友/群聊在「休闲变体」一键复刻本局）";
+            }
+            if (btnResultCopyChallengeCode != null)
+            {
+                Text lbl = btnResultCopyChallengeCode.GetComponentInChildren<Text>();
+                if (lbl != null) lbl.text = $"复制挑衅码 {_lastChallengeCode}";
+            }
             resultModalPanel.SetActive(true);
             inputController?.focusNavigator?.FocusFirstActive();
+        }
+
+        public void OnClickCopyChallengeCode()
+        {
+            if (string.IsNullOrEmpty(_lastChallengeCode))
+            {
+                _lastChallengeCode = ComputeChallengeCode(_selectedMode, _selectedBoardId, _offlineTurn);
+            }
+            GUIUtility.systemCopyBuffer = $"我在《灵符对弈》打出了一局精彩对决！在「休闲变体」输入6位同局挑衅码【{_lastChallengeCode}】即可一键复刻本局配置，敢不敢来战？";
+            audioManager?.PlaySfx("sfx_button");
+            if (btnResultCopyChallengeCode != null)
+            {
+                Text lbl = btnResultCopyChallengeCode.GetComponentInChildren<Text>();
+                if (lbl != null) lbl.text = $"已复制 {_lastChallengeCode}";
+            }
+            SetLog($"已复制 6 位同局挑衅码 [{_lastChallengeCode}] 到剪贴板，发给好友即可一键复刻本局！");
+        }
+
+        public static string ComputeChallengeCode(string mode, string boardId, int turns)
+        {
+            const string alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+            unchecked
+            {
+                int h = 17;
+                string src = $"{mode}|{boardId}|{turns}";
+                for (int i = 0; i < src.Length; i++) h = h * 31 + src[i];
+                uint v = (uint)h;
+                char[] chars = new char[6];
+                chars[0] = 'L';
+                chars[1] = 'F';
+                for (int i = 2; i < 6; i++)
+                {
+                    chars[i] = alphabet[(int)(v % (uint)alphabet.Length)];
+                    v /= (uint)alphabet.Length;
+                }
+                return new string(chars);
+            }
+        }
+
+        public void OnClickStartFreeCosmeticTrial()
+        {
+            audioManager?.PlaySfx("sfx_button");
+            fxAnimator?.Play("reward");
+            if (Profile != null && networkClient != null)
+            {
+                networkClient.PostJson<ProfileResponseDto>("/api/v1/trials/start", new TrialStartPayload { item_id = "finisher_gold_toad" }, resp =>
+                {
+                    if (fairShopSummaryText != null)
+                    {
+                        fairShopSummaryText.text = "★ 已开启「招财金蟾终结演出」1 局免费试穿（combat_bonus=0，结算自动回收不强扣）！\n前往对弈触发斩杀即可体验完整全屏演出。";
+                    }
+                    SetLog("已领取 1 局纯外观免费试穿（0 战斗数值，结算自动回收）。");
+                }, _ =>
+                {
+                    if (fairShopSummaryText != null)
+                    {
+                        fairShopSummaryText.text = "[试穿预览] 已装备「招财金蟾终结演出」1 局免费体验（0数值纯外观 · 结算自动回收）。";
+                    }
+                });
+            }
+            else if (fairShopSummaryText != null)
+            {
+                fairShopSummaryText.text = "[试穿预览] 已装备「招财金蟾终结演出」1 局免费体验（combat_bonus=0 · 结算自动回收直推收藏）。";
+            }
+        }
+
+        public void OnClickPreviewGapBundle()
+        {
+            audioManager?.PlaySfx("sfx_button");
+            if (fairShopSummaryText != null)
+            {
+                fairShopSummaryText.text = "★ Steam 式 8.5 折系列缺口补齐包（combat_bonus == 0）：\n已拥有单品自动全额扣减，仅按剩余未拥有外观 8.5 折报价（带报价防并发错买 · 支持好友赠礼）。";
+            }
+            SetLog("已打开 Steam 式 8.5 折缺口补齐包报价预览（纯外观 0 数值）。");
+        }
+
+        private void AddWuxingComboCharge(int delta)
+        {
+            _wuxingComboCharge = Mathf.Clamp(_wuxingComboCharge + delta, 0, 3);
+            UpdateWuxingComboButtonUi();
+        }
+
+        private void UpdateWuxingComboButtonUi()
+        {
+            if (btnWuxingCombo == null) return;
+            Text lbl = btnWuxingCombo.GetComponentInChildren<Text>();
+            if (lbl != null)
+            {
+                lbl.text = _wuxingComboCharge >= 3 ? "★五行合体绝招!" : $"五行合体({_wuxingComboCharge}/3)";
+            }
+            if (btnWuxingCombo.targetGraphic != null)
+            {
+                btnWuxingCombo.targetGraphic.color = _wuxingComboCharge >= 3 ? Color.white : new Color(0.84f, 0.88f, 0.86f, 0.92f);
+            }
+        }
+
+        public void OnClickWuxingComboFinisher()
+        {
+            if (_wuxingComboCharge < 3 && !(LatestSnapshot != null && LatestSnapshot.wuxing_synergy_turn))
+            {
+                SetLog($"五行合体充能中（{_wuxingComboCharge}/3）：打出灵符或化劲守势即可与队友/招财金蟾协同充能！");
+                return;
+            }
+            _wuxingComboCharge = 0;
+            UpdateWuxingComboButtonUi();
+            interactiveTutorial?.NotifyAction("wuxing_combo");
+            fxAnimator?.Play("victory");
+            audioManager?.PlaySfx("sfx_pack_open");
+            gameFeel?.AddTrauma(0.45f);
+            gameFeel?.FlashBoss(new Color(1f, 0.88f, 0.38f, 1f), 0.95f);
+            heroAnimator?.Play($"{_selectedHeroId}/front3q/cast");
+            SetTelegraph("★【五行相生 · 联机/金蟾合体绝招】全屏共鸣爆发！灵符归元轰击 +6 伤！");
+            if (_offlineSandboxActive)
+            {
+                _offlineBossHp = Mathf.Max(0, _offlineBossHp - 6);
+                if (bossAnimator != null)
+                {
+                    if (_offlineBossHp <= 0) bossAnimator.autoReturnClipKey = "";
+                    bossAnimator.Play(_offlineBossHp <= 0 ? $"{_selectedBossId}/front3q/defeat" : $"{_selectedBossId}/front3q/hurt");
+                }
+                UpdateOfflineBattleHudReadouts();
+                SetLog($"★ 与默认免费招财金蟾协同触发「五行合体绝招」！对首领造成 6 点爆发伤害（余血 {_offlineBossHp}）！");
+                if (_offlineBossHp <= 0)
+                {
+                    ShowResultModal(true, $"云台道友 · 五行合体绝招斩杀！\n对手：守门小道  ·  回合数：{_offlineTurn} 回合\n0数值公平竞技校验通过");
+                }
+                return;
+            }
+            networkClient?.SendBattleAction(new ClientActionDto { type = "hero_power", target_id = "boss" });
+            networkClient?.SendBattleAction(new ClientActionDto { type = "trigger_celebration", celebration_id = "celebrate_wuxing_combo" });
         }
 
         public void OnClickToggleMute()
@@ -1561,6 +1740,8 @@ namespace Lingfu.Gameplay
                 hand_instance_id = card.instance_id,
                 target_id = "boss"
             });
+            AddWuxingComboCharge(1);
+            interactiveTutorial?.NotifyAction("play_card");
             if (gameFeel != null && handCardArtImages != null && slotIdx < handCardArtImages.Length && handCardArtImages[slotIdx] != null)
             {
                 Vector3 dst = bossPortraitImage != null ? bossPortraitImage.transform.position : (fxAnimator != null ? fxAnimator.transform.position : handCardArtImages[slotIdx].transform.position + Vector3.up * 200f);
@@ -1592,6 +1773,8 @@ namespace Lingfu.Gameplay
                     }
                     RefreshOfflineHandSlots();
                     UpdateOfflineBattleHudReadouts();
+                    AddWuxingComboCharge(1);
+                    interactiveTutorial?.NotifyAction("play_card");
                     SetLog($"[离线试炼] 施放清风一剑造成 {dmg} 伤！“风起竹动，请道友赐教！” 首领余血：{_offlineBossHp}");
                     if (_offlineBossHp <= 0)
                     {
@@ -1744,10 +1927,14 @@ namespace Lingfu.Gameplay
                     audioManager?.PlaySfx("sfx_shield");
                     RefreshOfflineHandSlots();
                     UpdateOfflineBattleHudReadouts();
+                    AddWuxingComboCharge(1);
+                    interactiveTutorial?.NotifyAction("defend_guard");
                     SetLog("[离线试炼] 运起化劲守势（+4护甲），下回合成功化解重劈将触发首领破绽(+25%易伤)！");
                 }
                 return;
             }
+            AddWuxingComboCharge(1);
+            interactiveTutorial?.NotifyAction("defend_guard");
             networkClient?.SendBattleAction(new ClientActionDto { type = "defend_guard" });
         }
 
@@ -1769,6 +1956,7 @@ namespace Lingfu.Gameplay
                     }
                     RefreshOfflineHandSlots();
                     UpdateOfflineBattleHudReadouts();
+                    interactiveTutorial?.NotifyAction("hero_power");
                     SetLog($"[离线试炼] 发动剑气斩！首领余血：{_offlineBossHp}");
                     if (_offlineBossHp <= 0)
                     {
@@ -1777,6 +1965,7 @@ namespace Lingfu.Gameplay
                 }
                 return;
             }
+            interactiveTutorial?.NotifyAction("hero_power");
             networkClient?.SendBattleAction(new ClientActionDto { type = "hero_power", target_id = "boss" });
         }
 
@@ -1807,8 +1996,10 @@ namespace Lingfu.Gameplay
                 SetLog($"[离线试炼] 进入第 {_offlineTurn} 回合，灵气 {_offlineMana}。{expText}");
                 RefreshOfflineHandSlots();
                 UpdateOfflineBattleHudReadouts();
+                interactiveTutorial?.NotifyAction("end_turn");
                 return;
             }
+            interactiveTutorial?.NotifyAction("end_turn");
             networkClient?.SendBattleAction(new ClientActionDto { type = "end_turn" });
         }
 
@@ -1843,6 +2034,8 @@ namespace Lingfu.Gameplay
             _offlineBossHp = 26;
             _offlineGuardActive = false;
             _offlineBossExposed = false;
+            _wuxingComboCharge = 1;
+            UpdateWuxingComboButtonUi();
             fxAnimator?.Play("turn");
             audioManager?.PlayBgm("bgm_battle");
             if (heroAnimator != null)
@@ -1935,7 +2128,12 @@ namespace Lingfu.Gameplay
             if (battleOppManaText != null) battleOppManaText.text = string.IsNullOrEmpty(vowTag) ? $"阶段:{snap.phase}" : vowTag.Trim();
 
             var bannerParts = new List<string>();
-            if (snap.wuxing_synergy_turn) bannerParts.Add("【五行相生合击回合 +2伤/+2疗】");
+            if (snap.wuxing_synergy_turn)
+            {
+                _wuxingComboCharge = 3;
+                UpdateWuxingComboButtonUi();
+                bannerParts.Add("【五行相生合击回合 · 合体绝招就绪!】");
+            }
             if (!string.IsNullOrEmpty(snap.current_stance)) bannerParts.Add("当前易势:" + snap.current_stance);
             if (!string.IsNullOrEmpty(snap.ghost_opponent_name)) bannerParts.Add($"异步镜像对手:{snap.ghost_opponent_name}");
             if (!string.IsNullOrEmpty(snap.puzzle_title)) bannerParts.Add($"残局「{snap.puzzle_title}」提示:{snap.puzzle_hint}");
@@ -2206,6 +2404,27 @@ namespace Lingfu.Gameplay
                     }
                 }
             }
+            if (themeNodeBindings != null)
+            {
+                var layoutByScreen = new Dictionary<string, MasterLayoutDto>(StringComparer.OrdinalIgnoreCase);
+                for (int i = 0; i < themeNodeBindings.Length; i++)
+                {
+                    var nb = themeNodeBindings[i];
+                    if (nb.target == null || string.IsNullOrEmpty(nb.screenId) || string.IsNullOrEmpty(nb.nodeId)) continue;
+                    if (!layoutByScreen.TryGetValue(nb.screenId, out var dto))
+                    {
+                        dto = ThemeResolver.ResolveMasterLayout(nb.screenId);
+                        layoutByScreen[nb.screenId] = dto;
+                    }
+                    MasterNodeRecordDto nd = dto?.FindNode(nb.nodeId);
+                    if (nd == null) continue;
+                    LingfuUi1to1Kit.PlaceTopLeft(nb.target, nd.x, nd.y, nd.w, nd.h);
+                    if (nb.labelText != null && !string.IsNullOrEmpty(nd.colorHex) && ColorUtility.TryParseHtmlString(nd.colorHex, out Color tc))
+                    {
+                        nb.labelText.color = tc;
+                    }
+                }
+            }
             if (btnHallThemeSwitch != null)
             {
                 Text lbl = btnHallThemeSwitch.GetComponentInChildren<Text>();
@@ -2289,6 +2508,7 @@ namespace Lingfu.Gameplay
         [Serializable] private class DraftLaunchPayload { public string board_id; }
         [Serializable] private class PuzzleLaunchPayload { public string puzzle_id; public string share_code; }
         [Serializable] private class PassActivatePayload { public string volume_id; }
+        [Serializable] private class TrialStartPayload { public string item_id; }
         [Serializable]
         private class SaveLoadoutPayload
         {

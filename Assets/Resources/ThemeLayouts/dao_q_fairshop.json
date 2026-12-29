@@ -1,0 +1,226 @@
+{
+  "screenId": "fairshop",
+  "masterWidth": 1680,
+  "masterHeight": 944,
+  "isFullscreen": false,
+  "masterFile": "master_approved.png",
+  "masterSha256": "3ccc93bd5a691be0ad1f31433995097f82854505e50e3e93b58ab7b8365ffd68",
+  "shellFile": "shell_empty.png",
+  "shellSha256": "ed9a549df330556521c5cd6a4fd8fa56244b5c86620276387dc6ebd455d60939",
+  "fontFile": "Fonts/LXGWWenKaiLite-Medium.ttf",
+  "slices": [
+    {
+      "id": "btn_close",
+      "file": "slices/btn_close.png",
+      "rect": [
+        1454,
+        96,
+        80,
+        80
+      ],
+      "width": 80,
+      "height": 80,
+      "sha256": "19b02bc0bbdd237fc17c99a44c5e3506179b05f8f8e6eb41884b9fdb32efb582",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_open_pack",
+      "file": "slices/btn_open_pack.png",
+      "rect": [
+        194,
+        766,
+        412,
+        78
+      ],
+      "width": 412,
+      "height": 78,
+      "sha256": "824d578951a821f3b22790422d0edce3bbd6027f8b007721efe2f9015756968e",
+      "sliceBorder": [
+        34,
+        16,
+        34,
+        16
+      ]
+    },
+    {
+      "id": "btn_reservoir",
+      "file": "slices/btn_reservoir.png",
+      "rect": [
+        634,
+        766,
+        412,
+        78
+      ],
+      "width": 412,
+      "height": 78,
+      "sha256": "3d54606735ed4b3464a5dadf346de794dd41b5c67d453a79ceca5a7ca54362a4",
+      "sliceBorder": [
+        34,
+        16,
+        34,
+        16
+      ]
+    },
+    {
+      "id": "btn_fx_preview",
+      "file": "slices/btn_fx_preview.png",
+      "rect": [
+        1074,
+        766,
+        412,
+        78
+      ],
+      "width": 412,
+      "height": 78,
+      "sha256": "ae050d5568b473dc87dea4ae4d342ccad76d7936fed77c9c89b65b58500dfb0b",
+      "sliceBorder": [
+        34,
+        16,
+        34,
+        16
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "btn_close",
+      "kind": "button",
+      "x": 1454,
+      "y": 96,
+      "w": 80,
+      "h": 80,
+      "sprite": "btn_close",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": true,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_fairshop_desc",
+      "kind": "label",
+      "x": 866,
+      "y": 328,
+      "w": 556,
+      "h": 70,
+      "sprite": "",
+      "label": "每包内含 5 张卡牌，全靠游玩/邮件/教学免费获取。\n多余卡牌自动分解为灵尘，可用于合成任意卡牌。",
+      "fontSize": 20,
+      "colorHex": "#3E3026",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_reservoir_sub",
+      "kind": "label",
+      "x": 1174,
+      "y": 548,
+      "w": 250,
+      "h": 34,
+      "sprite": "",
+      "label": "无需打卡，回归一键领",
+      "fontSize": 19,
+      "colorHex": "#4A3A2E",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_res_jade",
+      "kind": "label",
+      "x": 886,
+      "y": 628,
+      "w": 122,
+      "h": 46,
+      "sprite": "",
+      "label": "灵玉 680",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_res_packs",
+      "kind": "label",
+      "x": 1106,
+      "y": 628,
+      "w": 142,
+      "h": 46,
+      "sprite": "",
+      "label": "免费卡包 3",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_res_dust",
+      "kind": "label",
+      "x": 1346,
+      "y": 628,
+      "w": 134,
+      "h": 46,
+      "sprite": "",
+      "label": "灵尘 1200",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_open_pack",
+      "kind": "button",
+      "x": 194,
+      "y": 766,
+      "w": 412,
+      "h": 78,
+      "sprite": "btn_open_pack",
+      "label": "开启免费卡包",
+      "fontSize": 32,
+      "colorHex": "#FFF5D2",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_reservoir",
+      "kind": "button",
+      "x": 634,
+      "y": 766,
+      "w": 412,
+      "h": 78,
+      "sprite": "btn_reservoir",
+      "label": "领4周蓄水池",
+      "fontSize": 32,
+      "colorHex": "#FFF5D2",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_fx_preview",
+      "kind": "button",
+      "x": 1074,
+      "y": 766,
+      "w": 412,
+      "h": 78,
+      "sprite": "btn_fx_preview",
+      "label": "试播FX特效",
+      "fontSize": 32,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    }
+  ]
+}

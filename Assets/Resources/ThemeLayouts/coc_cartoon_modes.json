@@ -1,0 +1,256 @@
+{
+  "screenId": "modes",
+  "masterWidth": 1680,
+  "masterHeight": 944,
+  "isFullscreen": false,
+  "masterFile": "master_approved.png",
+  "masterSha256": "5b4b510269fbaaa513baddb8ca90caa54c0b4a027f4918bb5507564133d30b3e",
+  "shellFile": "shell_empty.png",
+  "shellSha256": "4b07d7f97bde47b09f7ab192974f8cc9b939bedd052dd4f5742af401c2f95e0e",
+  "fontFile": "Fonts/LXGWWenKaiLite-Medium.ttf",
+  "slices": [
+    {
+      "id": "btn_close",
+      "file": "slices/btn_close.png",
+      "rect": [
+        1420,
+        168,
+        108,
+        108
+      ],
+      "width": 108,
+      "height": 108,
+      "sha256": "ee7ab4838c1be3abea516dd7e5eea349125ce19291be3dd9cdcce2b1975bbbb4",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "input_code",
+      "file": "slices/input_code.png",
+      "rect": [
+        178,
+        774,
+        608,
+        102
+      ],
+      "width": 608,
+      "height": 102,
+      "sha256": "fa55095793f585c2983fa3e0fba41d561cba09b6b5a0dab403440356a6b5e4fb",
+      "sliceBorder": [
+        112,
+        18,
+        28,
+        18
+      ]
+    },
+    {
+      "id": "btn_import",
+      "file": "slices/btn_import.png",
+      "rect": [
+        814,
+        774,
+        306,
+        102
+      ],
+      "width": 306,
+      "height": 102,
+      "sha256": "ddd174ed3285a5b9d65b9c386c90a01c62ee20a6d4c5591699cf4eaf9096dfa0",
+      "sliceBorder": [
+        34,
+        18,
+        34,
+        18
+      ]
+    },
+    {
+      "id": "btn_play",
+      "file": "slices/btn_play.png",
+      "rect": [
+        1148,
+        774,
+        356,
+        102
+      ],
+      "width": 356,
+      "height": 102,
+      "sha256": "ccf14fc7a190d0f0664de8dae63fa3d8719706a5dd989d137fce4b8e05108516",
+      "sliceBorder": [
+        42,
+        18,
+        42,
+        18
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "btn_close",
+      "kind": "button",
+      "x": 1420,
+      "y": 168,
+      "w": 108,
+      "h": 108,
+      "sprite": "btn_close",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": true,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_modes_banner",
+      "kind": "label",
+      "x": 410,
+      "y": 262,
+      "w": 860,
+      "h": 48,
+      "sprite": "",
+      "label": "零体力 · 零门票 · 随时开局随时停 · 缺位自动补拟人AI",
+      "fontSize": 25,
+      "colorHex": "#3A2210",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "mode_card_0",
+      "kind": "hit_area",
+      "x": 174,
+      "y": 344,
+      "w": 424,
+      "h": 178,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "mode_card_1",
+      "kind": "hit_area",
+      "x": 630,
+      "y": 348,
+      "w": 420,
+      "h": 172,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "mode_card_2",
+      "kind": "hit_area",
+      "x": 1086,
+      "y": 348,
+      "w": 424,
+      "h": 172,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "mode_card_3",
+      "kind": "hit_area",
+      "x": 174,
+      "y": 556,
+      "w": 424,
+      "h": 172,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "mode_card_4",
+      "kind": "hit_area",
+      "x": 630,
+      "y": 556,
+      "w": 420,
+      "h": 172,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "mode_card_5",
+      "kind": "hit_area",
+      "x": 1086,
+      "y": 556,
+      "w": 424,
+      "h": 172,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "input_code",
+      "kind": "input",
+      "x": 178,
+      "y": 774,
+      "w": 608,
+      "h": 102,
+      "sprite": "input_code",
+      "label": "输入6位残局/自定义PVE分享码",
+      "fontSize": 23,
+      "colorHex": "#6E5D4F",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 116
+    },
+    {
+      "id": "btn_import",
+      "kind": "button",
+      "x": 814,
+      "y": 774,
+      "w": 306,
+      "h": 102,
+      "sprite": "btn_import",
+      "label": "导入残局",
+      "fontSize": 32,
+      "colorHex": "#3A2210",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_play",
+      "kind": "button",
+      "x": 1148,
+      "y": 774,
+      "w": 356,
+      "h": 102,
+      "sprite": "btn_play",
+      "label": "开始对弈",
+      "fontSize": 36,
+      "colorHex": "#FFF8DC",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    }
+  ]
+}

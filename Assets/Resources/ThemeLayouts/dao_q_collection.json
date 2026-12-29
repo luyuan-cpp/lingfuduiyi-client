@@ -1,0 +1,595 @@
+{
+  "screenId": "collection",
+  "masterWidth": 1680,
+  "masterHeight": 944,
+  "isFullscreen": false,
+  "masterFile": "master_approved.png",
+  "masterSha256": "5014a1246ee8501cc616084e6b6b29df68782c7fe89e1dcf9f49bb0f85b41031",
+  "shellFile": "shell_empty.png",
+  "shellSha256": "004fb87579a48e7e9f769fcc085f303dc137427955edb87dd8eb02d7eb849f22",
+  "fontFile": "Fonts/LXGWWenKaiLite-Medium.ttf",
+  "slices": [
+    {
+      "id": "btn_close",
+      "file": "slices/btn_close.png",
+      "rect": [
+        1451,
+        134,
+        80,
+        80
+      ],
+      "width": 80,
+      "height": 80,
+      "sha256": "57edce620a0da4a74694d758ee43926db7d941a04de505b5975f13cb0f068321",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tab_selected",
+      "file": "slices/tab_selected.png",
+      "rect": [
+        165,
+        236,
+        200,
+        62
+      ],
+      "width": 200,
+      "height": 62,
+      "sha256": "e6a9af2851b434bd5eebc53e84c02f4029ef96a71226335bacf73afb003f3089",
+      "sliceBorder": [
+        28,
+        14,
+        28,
+        14
+      ]
+    },
+    {
+      "id": "tab_normal",
+      "file": "slices/tab_normal.png",
+      "rect": [
+        165,
+        302,
+        200,
+        58
+      ],
+      "width": 200,
+      "height": 58,
+      "sha256": "d3cf2873edd1304091fe5eba148f83947cf7f6d74364e7395b654c2deab49e9e",
+      "sliceBorder": [
+        28,
+        14,
+        28,
+        14
+      ]
+    },
+    {
+      "id": "btn_jade_small",
+      "file": "slices/btn_jade_small.png",
+      "rect": [
+        164,
+        756,
+        204,
+        60
+      ],
+      "width": 204,
+      "height": 60,
+      "sha256": "4e1221fb6c468b0bbb2bf22281185e8712626c42d7b3129620473baf1dae537e",
+      "sliceBorder": [
+        28,
+        14,
+        28,
+        14
+      ]
+    },
+    {
+      "id": "input_search",
+      "file": "slices/input_search.png",
+      "rect": [
+        396,
+        222,
+        470,
+        50
+      ],
+      "width": 470,
+      "height": 50,
+      "sha256": "5e5cc2c64e9f081538c81f7cac132a3c98cecddfb9fdfa810577ec3acefe9cbd",
+      "sliceBorder": [
+        48,
+        10,
+        24,
+        10
+      ]
+    },
+    {
+      "id": "btn_ivory_small",
+      "file": "slices/btn_ivory_small.png",
+      "rect": [
+        890,
+        220,
+        172,
+        54
+      ],
+      "width": 172,
+      "height": 54,
+      "sha256": "4e5571a0dc09d9ee51d659e2dd234f3be1b5a4aa2d8648e4fbf27907bec3fefc",
+      "sliceBorder": [
+        26,
+        12,
+        26,
+        12
+      ]
+    },
+    {
+      "id": "btn_ivory_pag",
+      "file": "slices/btn_ivory_pag.png",
+      "rect": [
+        506,
+        780,
+        154,
+        48
+      ],
+      "width": 154,
+      "height": 48,
+      "sha256": "80b05d8ba12dc7dccb81741d9fc710c8cd3a234af5f92efd5466db97a5b00d81",
+      "sliceBorder": [
+        24,
+        10,
+        24,
+        10
+      ]
+    },
+    {
+      "id": "btn_ivory_mid",
+      "file": "slices/btn_ivory_mid.png",
+      "rect": [
+        1120,
+        690,
+        178,
+        54
+      ],
+      "width": 178,
+      "height": 54,
+      "sha256": "3c85c1bc7bc41afa69d042e47ae5488a7867845b50cf08766c60c592f34dfd1c",
+      "sliceBorder": [
+        26,
+        12,
+        26,
+        12
+      ]
+    },
+    {
+      "id": "btn_jade_wide",
+      "file": "slices/btn_jade_wide.png",
+      "rect": [
+        1106,
+        754,
+        394,
+        68
+      ],
+      "width": 394,
+      "height": 68,
+      "sha256": "ce6247057706164e857b30a744165c6b153416e524a6072e114fd59099a944a1",
+      "sliceBorder": [
+        32,
+        16,
+        32,
+        16
+      ]
+    },
+    {
+      "id": "res_capsule",
+      "file": "slices/res_capsule.png",
+      "rect": [
+        1122,
+        156,
+        316,
+        52
+      ],
+      "width": 316,
+      "height": 52,
+      "sha256": "64f19cf98e8c3efd0124cef14c6776faf5c37bf7dcbbd8ce17306d4e364bfe78",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "btn_close",
+      "kind": "button",
+      "x": 1451,
+      "y": 134,
+      "w": 80,
+      "h": 80,
+      "sprite": "btn_close",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": true,
+      "padLeft": 12
+    },
+    {
+      "id": "res_capsule",
+      "kind": "panel",
+      "x": 1122,
+      "y": 156,
+      "w": 316,
+      "h": 52,
+      "sprite": "res_capsule",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "tab_all",
+      "kind": "tab",
+      "x": 165,
+      "y": 236,
+      "w": 200,
+      "h": 62,
+      "sprite": "tab_selected",
+      "label": "全部卡牌",
+      "fontSize": 26,
+      "colorHex": "#FFF4D0",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "tab_sword",
+      "kind": "tab",
+      "x": 165,
+      "y": 302,
+      "w": 200,
+      "h": 58,
+      "sprite": "tab_normal",
+      "label": "剑修",
+      "fontSize": 25,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "tab_talisman",
+      "kind": "tab",
+      "x": 165,
+      "y": 364,
+      "w": 200,
+      "h": 58,
+      "sprite": "tab_normal",
+      "label": "符师",
+      "fontSize": 25,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "tab_alchemy",
+      "kind": "tab",
+      "x": 165,
+      "y": 426,
+      "w": 200,
+      "h": 58,
+      "sprite": "tab_normal",
+      "label": "丹修",
+      "fontSize": 25,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "tab_neutral",
+      "kind": "tab",
+      "x": 165,
+      "y": 488,
+      "w": 200,
+      "h": 58,
+      "sprite": "tab_normal",
+      "label": "中立",
+      "fontSize": 25,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_manage_decks",
+      "kind": "button",
+      "x": 164,
+      "y": 756,
+      "w": 204,
+      "h": 60,
+      "sprite": "btn_jade_small",
+      "label": "7套免费配装",
+      "fontSize": 22,
+      "colorHex": "#FFF4D0",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "input_search",
+      "kind": "input",
+      "x": 396,
+      "y": 222,
+      "w": 470,
+      "h": 50,
+      "sprite": "input_search",
+      "label": "搜索卡牌 / 门派 / 关键词",
+      "fontSize": 20,
+      "colorHex": "#6E5D4F",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 56
+    },
+    {
+      "id": "btn_clear_filter",
+      "kind": "button",
+      "x": 890,
+      "y": 220,
+      "w": 172,
+      "h": 54,
+      "sprite": "btn_ivory_small",
+      "label": "清除筛选",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "card_slot_0",
+      "kind": "card_slot",
+      "x": 412,
+      "y": 286,
+      "w": 196,
+      "h": 224,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "card_slot_1",
+      "kind": "card_slot",
+      "x": 642,
+      "y": 286,
+      "w": 196,
+      "h": 224,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "card_slot_2",
+      "kind": "card_slot",
+      "x": 870,
+      "y": 286,
+      "w": 196,
+      "h": 224,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "card_slot_3",
+      "kind": "card_slot",
+      "x": 412,
+      "y": 534,
+      "w": 196,
+      "h": 224,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "card_slot_4",
+      "kind": "card_slot",
+      "x": 642,
+      "y": 534,
+      "w": 196,
+      "h": 224,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "card_slot_5",
+      "kind": "card_slot",
+      "x": 870,
+      "y": 534,
+      "w": 196,
+      "h": 224,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_prev_page",
+      "kind": "button",
+      "x": 506,
+      "y": 780,
+      "w": 154,
+      "h": 48,
+      "sprite": "btn_ivory_pag",
+      "label": "上一页",
+      "fontSize": 21,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_page",
+      "kind": "label",
+      "x": 666,
+      "y": 784,
+      "w": 144,
+      "h": 40,
+      "sprite": "",
+      "label": "1 / 21",
+      "fontSize": 23,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_next_page",
+      "kind": "button",
+      "x": 814,
+      "y": 780,
+      "w": 154,
+      "h": 48,
+      "sprite": "btn_ivory_pag",
+      "label": "下一页",
+      "fontSize": 21,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_detail_title",
+      "kind": "label",
+      "x": 1124,
+      "y": 232,
+      "w": 356,
+      "h": 48,
+      "sprite": "",
+      "label": "听风剑童",
+      "fontSize": 32,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "featured_card_slot",
+      "kind": "card_slot",
+      "x": 1186,
+      "y": 288,
+      "w": 232,
+      "h": 266,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_detail_owned",
+      "kind": "label",
+      "x": 1116,
+      "y": 558,
+      "w": 372,
+      "h": 34,
+      "sprite": "",
+      "label": "已拥有 2 张 · 剑修 · 灵侍",
+      "fontSize": 21,
+      "colorHex": "#3E3026",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "lbl_detail_lore",
+      "kind": "label",
+      "x": 1118,
+      "y": 600,
+      "w": 368,
+      "h": 84,
+      "sprite": "",
+      "label": "入场时，抽一张牌。\n听风辨叶，以剑守心。",
+      "fontSize": 19,
+      "colorHex": "#4A3A2E",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_card_prev",
+      "kind": "button",
+      "x": 1120,
+      "y": 690,
+      "w": 178,
+      "h": 54,
+      "sprite": "btn_ivory_mid",
+      "label": "上一张",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_card_next",
+      "kind": "button",
+      "x": 1316,
+      "y": 690,
+      "w": 178,
+      "h": 54,
+      "sprite": "btn_ivory_mid",
+      "label": "下一张",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    },
+    {
+      "id": "btn_loadout_cycle",
+      "kind": "button",
+      "x": 1106,
+      "y": 754,
+      "w": 394,
+      "h": 68,
+      "sprite": "btn_jade_wide",
+      "label": "切换7套免费配装 (槽位 1/7)",
+      "fontSize": 24,
+      "colorHex": "#FFF4D0",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12
+    }
+  ]
+}
