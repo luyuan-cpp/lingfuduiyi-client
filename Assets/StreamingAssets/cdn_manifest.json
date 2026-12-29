@@ -1,102 +1,127 @@
 {
-  "schema": "lingfuduiyi.cdn-manifest.v1",
-  "boot_bytes": 2692036,
+  "schema": "lingfuduiyi.cdn-manifest.v2",
+  "build_theme": "all",
+  "boot_bytes": 2692244,
   "boot_limit_bytes": 4194304,
   "bundles": [
     {
       "name": "core-boot",
       "zip_file": "core-boot.zip",
-      "bytes": 2692036,
+      "bytes": 2692244,
       "file_count": 23,
-      "sha256": "2e39b111bf525da419ac3c51323307118b13ff62a5bb66adbefea20dd967ba82",
+      "sha256": "eee9075ff6e47f7a9295ce385db201345b02fd86a9da460921096b32af52a916",
       "is_boot_package": true
     },
     {
       "name": "remote-anim-minions-f01",
       "zip_file": "remote-anim-minions-f01.zip",
-      "bytes": 59000485,
+      "bytes": 58996073,
       "file_count": 210,
-      "sha256": "b3f02eed919230d410a9321217d756b3edb307067cdc449532841240b68b234f",
+      "sha256": "190c5074cd35569c364c2fc599b70b3d78bd244e2eb0fc9a1821210775794899",
       "is_boot_package": false
     },
     {
       "name": "remote-anim-minions-f02",
       "zip_file": "remote-anim-minions-f02.zip",
-      "bytes": 63402519,
+      "bytes": 63397530,
       "file_count": 210,
-      "sha256": "f845232731524ad114babe935394bc7d0f4e1dca7d2b3b8e023a86304765a7c0",
+      "sha256": "5562723a30ecadd7c94d2dbd4ddce3846c5d8bc4dedb47551a7222fbc561044e",
       "is_boot_package": false
     },
     {
       "name": "remote-anim-minions-f03",
       "zip_file": "remote-anim-minions-f03.zip",
-      "bytes": 66235011,
+      "bytes": 66231849,
       "file_count": 210,
-      "sha256": "264fab738af4ce9c9401e3999feb8a42e453b11c8e64b550de3399a1f9e618e8",
+      "sha256": "942923c7cfbc9195652309502163307632d76f674511397f6cc1697762049346",
       "is_boot_package": false
     },
     {
       "name": "remote-anim-minions-neutral",
       "zip_file": "remote-anim-minions-neutral.zip",
-      "bytes": 70831564,
+      "bytes": 70830323,
       "file_count": 270,
-      "sha256": "61b8d0c0b1753e6266b51b074cd7ab5159dd302158d05efa3071ca6658a7e5a7",
+      "sha256": "0fa24f641883fba0ef17415b90ea2ac59f9bd9ef1186927b795bb6eb7b4e58e5",
       "is_boot_package": false
     },
     {
       "name": "remote-anim-tokens-classic",
       "zip_file": "remote-anim-tokens-classic.zip",
-      "bytes": 81376324,
+      "bytes": 81369702,
       "file_count": 315,
-      "sha256": "04b2efb125104ac2280cdf942bda71599715f2557fd85d687131ef5d6e023a7f",
+      "sha256": "27b23f9927123c9c23567b846e271f7287281cd727cb5a7627f3f5b9b51a6fdf",
       "is_boot_package": false
     },
     {
       "name": "remote-audio-pack",
       "zip_file": "remote-audio-pack.zip",
-      "bytes": 821309,
+      "bytes": 817899,
       "file_count": 13,
-      "sha256": "907bdc743a07be313abb4bf4f73fd97a0763f452f0d5e4740b561e2ce6d79912",
+      "sha256": "b676227e943355156b64eab2c063d7a4cf3a44cbc0ee15240342438ba689b75e",
       "is_boot_package": false
     },
     {
       "name": "remote-boards-scenes",
       "zip_file": "remote-boards-scenes.zip",
-      "bytes": 38927002,
+      "bytes": 38927719,
       "file_count": 45,
-      "sha256": "d91171b9d550e566c29c3cc1f3ba0e2b3a5137c7ac66ce8cb578424f8029b4ef",
+      "sha256": "d18cd1d2c46e10218b879a98d9067ede42604d1226faf145e4672affdaa0a1d1",
       "is_boot_package": false
     },
     {
       "name": "remote-cards-art",
       "zip_file": "remote-cards-art.zip",
-      "bytes": 34062537,
+      "bytes": 34056158,
       "file_count": 161,
-      "sha256": "a01d6f4b765f8e84ae904a2f567b956f61564b74d278e17cdd8755ec3780a314",
+      "sha256": "c15266b8cd240526a85404da2b83e75e76253d82f68d4674317a370e82fd8c7e",
       "is_boot_package": false
     },
     {
       "name": "remote-characters-fx",
       "zip_file": "remote-characters-fx.zip",
-      "bytes": 114634262,
+      "bytes": 114592222,
       "file_count": 227,
-      "sha256": "29691f95f7fd7a45f8349abd7741d4e8c78fb0a2c5f4b898858589768717824a",
+      "sha256": "e47461fe3d203357635efa742d825437b185120c44991c107225d67a84cbdf93",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-theme-coc_cartoon",
+      "zip_file": "remote-theme-coc_cartoon.zip",
+      "bytes": 818068,
+      "file_count": 2,
+      "sha256": "94c7e30a9394e0366b31fabf063213fc8ef7ee251e6695987148b3683b937ce3",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-theme-dao_q",
+      "zip_file": "remote-theme-dao_q.zip",
+      "bytes": 390,
+      "file_count": 1,
+      "sha256": "dad4aa1cf33b29efbb2dd3a108179c7cdfa0bc501eb9675611ea23aaf8b91f9a",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-theme-native",
+      "zip_file": "remote-theme-native.zip",
+      "bytes": 384,
+      "file_count": 1,
+      "sha256": "90d05f1113df1def73ae2ace8962bf7c5e0db2fdc81b093c7a70c038e5f6fa4a",
       "is_boot_package": false
     },
     {
       "name": "remote-ui-extended",
       "zip_file": "remote-ui-extended.zip",
-      "bytes": 29244813,
+      "bytes": 29246590,
       "file_count": 153,
-      "sha256": "6c032161b8325ddea1482870032aea823faac3b9ade8e91280b466519620c139",
+      "sha256": "c2d7ece5fb45b9a61fa444f10c824f31b7df8b403923a40c00df3fc98c866e66",
       "is_boot_package": false
     },
     {
       "name": "remote-ui-master1to1",
       "zip_file": "remote-ui-master1to1.zip",
-      "bytes": 21059192,
+      "bytes": 21059400,
       "file_count": 72,
-      "sha256": "c198938f87995c2bcbf45b3630250ccfefd40ad2d09fa80f23b853704afb016b",
+      "sha256": "8d035f88a340293d29d9aa902309b91aa31e9d2c8ecdc1fbe4b2d5bc0cbc1da0",
       "is_boot_package": false
     }
   ]

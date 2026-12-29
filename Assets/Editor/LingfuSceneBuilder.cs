@@ -86,6 +86,11 @@ namespace Lingfu.Editor
             public int clip_frames_invalid;
             public int audio_clips_bound;
             public bool sprite_atlas_v2_ready;
+            public string sprite_atlas_v2_packer_mode;
+            public int sprite_atlas_v2_count;
+            public int sprite_atlas_v2_packed_sprites;
+            public string active_build_theme;
+            public int themes_available_count;
             public int ui_tabs_wired;
             public int master1to1_screens_verified;
             public bool bundled_cjk_font_ready;
@@ -147,9 +152,11 @@ namespace Lingfu.Editor
                     foreach (var b in table.borders)
                     {
                         expectedNineSlices.Add(b.file);
-                        string rel = b.file.StartsWith("master1to1/", StringComparison.OrdinalIgnoreCase)
-                            ? "Assets/Art/ui/" + b.file
-                            : "Assets/Art/ui/controls/" + b.file;
+                        string rel = b.file.StartsWith("themes/", StringComparison.OrdinalIgnoreCase)
+                            ? "Assets/Art/" + b.file
+                            : (b.file.StartsWith("master1to1/", StringComparison.OrdinalIgnoreCase)
+                                ? "Assets/Art/ui/" + b.file
+                                : "Assets/Art/ui/controls/" + b.file);
                         if (AssetImporter.GetAtPath(rel) is TextureImporter ti && ti.spriteBorder == Vector4.zero)
                         {
                             AssetDatabase.ImportAsset(rel, ImportAssetOptions.ForceUpdate);
@@ -168,7 +175,9 @@ namespace Lingfu.Editor
             registry.fxClips.Clear();
             registry.audioClips.Clear();
 
-            string[] hiResGuids = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Art/animations", "Assets/Art/ui/master1to1" });
+            var hiResDirs = new List<string> { "Assets/Art/animations", "Assets/Art/ui/master1to1" };
+            if (AssetDatabase.IsValidFolder("Assets/Art/themes")) hiResDirs.Add("Assets/Art/themes");
+            string[] hiResGuids = AssetDatabase.FindAssets("t:Texture2D", hiResDirs.ToArray());
             foreach (string g in hiResGuids)
             {
                 string ap = AssetDatabase.GUIDToAssetPath(g);
@@ -177,7 +186,9 @@ namespace Lingfu.Editor
                     AssetDatabase.ImportAsset(ap, ImportAssetOptions.ForceUpdate);
                 }
             }
-            bool atlasReady = LingfuUiSpriteAtlasPrebuild.EnsureUiControlsAtlas();
+            string buildTheme = LingfuUiSpriteAtlasPrebuild.GetCliThemeOrAll();
+            var atlasSummary = LingfuUiSpriteAtlasPrebuild.EnsureThemeAtlases(buildTheme, EditorUserBuildSettings.activeBuildTarget);
+            bool atlasReady = atlasSummary.ok;
 
             string[] guids = AssetDatabase.FindAssets("t:Sprite", new[] { "Assets/Art" });
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -208,9 +219,11 @@ namespace Lingfu.Editor
             int nineSliceVerified = 0;
             foreach (string fn in expectedNineSlices)
             {
-                string k = fn.StartsWith("master1to1/", StringComparison.OrdinalIgnoreCase)
-                    ? "ui/" + fn.Substring(0, fn.Length - 4)
-                    : "ui/controls/" + Path.GetFileNameWithoutExtension(fn);
+                string k = fn.StartsWith("themes/", StringComparison.OrdinalIgnoreCase)
+                    ? fn.Substring(0, fn.Length - 4)
+                    : (fn.StartsWith("master1to1/", StringComparison.OrdinalIgnoreCase)
+                        ? "ui/" + fn.Substring(0, fn.Length - 4)
+                        : "ui/controls/" + Path.GetFileNameWithoutExtension(fn));
                 Sprite sp = registry.GetSprite(k);
                 if (sp != null && sp.border != Vector4.zero) nineSliceVerified++;
             }
@@ -470,6 +483,9 @@ namespace Lingfu.Editor
             Button btnHallMail = CreateMasterButton("BtnHall_Mail", hallRoot, registry, "hall", hallLayout, "dock_mail", "", 22, "#2D221C");
             Button btnHallRank = CreateMasterButton("BtnHall_Rank", hallRoot, registry, "hall", hallLayout, "dock_rank", "", 22, "#2D221C");
             Button btnHallSettings = CreateMasterButton("BtnHall_Settings", hallRoot, registry, "hall", hallLayout, "dock_settings", "", 22, "#2D221C");
+            Button btnHallThemeSwitch = CreateSameSourceOverlayButton("BtnHall_ThemeSwitch", hallRoot,
+                registry.GetSprite("ui/master1to1/hall/slices/btn_back") ?? registry.GetSprite("ui/controls/button_secondary--normal"),
+                204, 32, 206, 58, "画风:道家Q版", 22, "#2D221C");
 
             // Keep 5-tab mapping intact for keyboard/gamepad navigation and automated tests
             var tabBtns = new Button[5]
@@ -695,7 +711,7 @@ namespace Lingfu.Editor
             foreach (var b in new[]
             {
                 btnHallEnterBattle, btnHallCollection, btnHallTower, btnHallFairShop, btnHallModes, btnHallTutorial,
-                btnHallFriends, btnHallMail, btnHallRank, btnHallSettings,
+                btnHallFriends, btnHallMail, btnHallRank, btnHallSettings, btnHallThemeSwitch,
                 btnReturnHall, btnStart, btnCycleMode, btnBoard, btnRedPacket, btnHeroPower, btnGuard, btnVowDouble, btnEndTurn, btnMute, btnPet,
                 btnManageDecks, btnCollPrevPage, btnCollNextPage, btnCardPrev, btnCardNext, btnLoadout,
                 btnTwStart, btnTwLaunch, btnTwPick, btnTutNext, btnTwCamp,
@@ -737,6 +753,34 @@ namespace Lingfu.Editor
             app.gameFeel = gameFeel;
 
             app.hallRootPanel = hallRoot.gameObject;
+            app.hallShellImage = hallRoot.GetComponent<Image>();
+            app.battleHudShellImage = battleRoot.GetComponent<Image>();
+            app.modesShellImage = modesShell.GetComponent<Image>();
+            app.btnHallThemeSwitch = btnHallThemeSwitch;
+            app.themeSliceBindings = BuildThemeSliceBindings(
+                (btnHallEnterBattle, "hall", "btn_enter_battle"),
+                (btnHallCollection, "hall", "btn_collection"),
+                (btnHallTower, "hall", "btn_tower"),
+                (btnHallFairShop, "hall", "btn_fairshop"),
+                (btnHallModes, "hall", "btn_modes"),
+                (btnHallTutorial, "hall", "btn_tutorial"),
+                (btnHallFriends, "hall", "dock_friends"),
+                (btnHallMail, "hall", "dock_mail"),
+                (btnHallRank, "hall", "dock_rank"),
+                (btnHallSettings, "hall", "dock_settings"),
+                (btnReturnHall, "battle_hud", "btn_return_hall"),
+                (btnStart, "battle_hud", "btn_left_pill"),
+                (btnCycleMode, "battle_hud", "btn_left_pill"),
+                (btnBoard, "battle_hud", "btn_left_pill"),
+                (btnRedPacket, "battle_hud", "btn_left_pill"),
+                (btnHeroPower, "battle_hud", "hero_power_orb"),
+                (btnGuard, "battle_hud", "btn_vermilion_guard"),
+                (btnVowDouble, "battle_hud", "btn_vermilion_guard"),
+                (btnEndTurn, "battle_hud", "btn_jade_endturn"),
+                (btnMute, "battle_hud", "btn_right_utility"),
+                (btnModesImport, "modes", "btn_import"),
+                (btnModesPlay, "modes", "btn_play")
+            );
             app.hallPlayerNameText = hallNameTxt;
             app.hallPlayerSubText = hallSubTxt;
             app.btnHallEnterBattle = btnHallEnterBattle;
@@ -861,9 +905,12 @@ namespace Lingfu.Editor
             EditorSceneManager.SaveScene(scene, MainScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MainScenePath, true) };
 
+            var themeProbe = new LingfuThemeResolver(registry);
             var report = RunSelfChecks(registry, registry.entries.Count, registry.FxClipCount, registry.HeroAnimClipCount,
                 registry.BossAnimClipCount, registry.CharacterAnimClipCount, registry.AudioClipCount,
-                atlasReady, tabBtns.Length, mastersVerified, LingfuUi1to1Kit.HasBundledCjkFont(), canvas1to1Locked,
+                atlasReady, atlasSummary.packerModeReadback, atlasSummary.atlasCount, atlasSummary.totalPackedSprites,
+                buildTheme, themeProbe.AvailableThemes.Length,
+                tabBtns.Length, mastersVerified, LingfuUi1to1Kit.HasBundledCjkFont(), canvas1to1Locked,
                 fxAnim != null, bossAnim != null, audioMgr != null,
                 expectedNineSlices.Count, nineSliceVerified, boardsVerified, handBtns.Length, esGo != null);
             string reportPath = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "IntegrationReports/unity_batch_verification.json");
@@ -1336,9 +1383,25 @@ namespace Lingfu.Editor
             }
         }
 
+        private static LingfuGameApp.ThemeSliceBinding[] BuildThemeSliceBindings(params (Button btn, string screenId, string sliceId)[] items)
+        {
+            var list = new List<LingfuGameApp.ThemeSliceBinding>(items.Length);
+            for (int i = 0; i < items.Length; i++)
+            {
+                var img = items[i].btn != null ? items[i].btn.GetComponent<Image>() : null;
+                if (img != null)
+                {
+                    list.Add(new LingfuGameApp.ThemeSliceBinding { image = img, screenId = items[i].screenId, sliceId = items[i].sliceId });
+                }
+            }
+            return list.ToArray();
+        }
+
         private static VerificationReport RunSelfChecks(LingfuArtRegistry registry, int spritesBound, int fxClipsBound,
             int heroAnimClipsBound, int bossAnimClipsBound, int characterAnimClipsBound, int audioClipsBound,
-            bool atlasReady, int uiTabsWired, int master1to1Verified, bool cjkFontReady, bool canvas1to1Locked,
+            bool atlasReady, string atlasPackerMode, int atlasCount, int atlasPackedSprites,
+            string activeBuildTheme, int themesAvailableCount,
+            int uiTabsWired, int master1to1Verified, bool cjkFontReady, bool canvas1to1Locked,
             bool fxAnimatorWired, bool bossAnimatorWired, bool audioManagerWired,
             int nineExpected, int nineVerified, int boardsVerified, int handSlots, bool hasEs)
         {
@@ -1458,6 +1521,9 @@ namespace Lingfu.Editor
                          clipFramesInvalid == 0 &&
                          audioClipsBound >= 12 &&
                          atlasReady &&
+                         atlasCount >= 2 &&
+                         atlasPackedSprites > 0 &&
+                         themesAvailableCount >= 1 &&
                          uiTabsWired == 5 &&
                          master1to1Verified == RequiredMasterScreens.Length &&
                          cjkFontReady &&
@@ -1487,6 +1553,11 @@ namespace Lingfu.Editor
                 clip_frames_invalid = clipFramesInvalid,
                 audio_clips_bound = audioClipsBound,
                 sprite_atlas_v2_ready = atlasReady,
+                sprite_atlas_v2_packer_mode = atlasPackerMode,
+                sprite_atlas_v2_count = atlasCount,
+                sprite_atlas_v2_packed_sprites = atlasPackedSprites,
+                active_build_theme = activeBuildTheme,
+                themes_available_count = themesAvailableCount,
                 ui_tabs_wired = uiTabsWired,
                 master1to1_screens_verified = master1to1Verified,
                 bundled_cjk_font_ready = cjkFontReady,

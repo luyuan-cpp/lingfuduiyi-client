@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.Build;
@@ -60,10 +61,48 @@ namespace Lingfu.Editor
         public static void BuildIOSFromCli() =>
             RunBuild(BuildTarget.iOS, BuildTargetGroup.iOS, "iOS", "Builds/iOS");
 
+        private static readonly string[] ThemeDefineSymbols =
+        {
+            "GAME_THEME_ALL", "GAME_THEME_DAO_Q", "GAME_THEME_COC_CARTOON", "GAME_THEME_NATIVE"
+        };
+
+        public static string ApplyThemeScriptingDefine(NamedBuildTarget namedTarget, string theme)
+        {
+            string norm = string.IsNullOrEmpty(theme) ? "all" : theme.Trim().ToLowerInvariant();
+            string activeDefine = norm switch
+            {
+                "dao_q" => "GAME_THEME_DAO_Q",
+                "coc_cartoon" => "GAME_THEME_COC_CARTOON",
+                "native" => "GAME_THEME_NATIVE",
+                _ => "GAME_THEME_ALL"
+            };
+            string current = PlayerSettings.GetScriptingDefineSymbols(namedTarget);
+            var parts = new List<string>();
+            if (!string.IsNullOrEmpty(current))
+            {
+                foreach (string sym in current.Split(';'))
+                {
+                    string s = sym.Trim();
+                    if (string.IsNullOrEmpty(s)) continue;
+                    bool isTheme = false;
+                    foreach (string td in ThemeDefineSymbols)
+                    {
+                        if (string.Equals(s, td, StringComparison.OrdinalIgnoreCase)) { isTheme = true; break; }
+                    }
+                    if (!isTheme) parts.Add(s);
+                }
+            }
+            parts.Add(activeDefine);
+            PlayerSettings.SetScriptingDefineSymbols(namedTarget, string.Join(";", parts));
+            return activeDefine;
+        }
+
         private static void RunBuild(BuildTarget target, BuildTargetGroup group, string label, string relOutput)
         {
             try
             {
+                string buildTheme = LingfuUiSpriteAtlasPrebuild.GetCliThemeOrAll();
+                ApplyThemeScriptingDefine(NamedBuildTarget.FromBuildTargetGroup(group), buildTheme);
                 LingfuSceneBuilder.BuildAllFromCli();
 
                 PlayerSettings.companyName = "LingfuDuiyi";

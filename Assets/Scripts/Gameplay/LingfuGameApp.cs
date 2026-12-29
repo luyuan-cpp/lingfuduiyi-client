@@ -33,7 +33,20 @@ namespace Lingfu.Gameplay
 
         [Header("5-Tab Navigation & 1:1 Hall / Modal Chrome")]
         public GameObject hallRootPanel;
+        public Image hallShellImage;
+        public Image battleHudShellImage;
+        public Image modesShellImage;
+        public Button btnHallThemeSwitch;
+        public ThemeSliceBinding[] themeSliceBindings;
         public Text hallPlayerNameText;
+
+        [Serializable]
+        public struct ThemeSliceBinding
+        {
+            public Image image;
+            public string screenId;
+            public string sliceId;
+        }
         public Text hallPlayerSubText;
         public Button btnHallEnterBattle;
         public Button btnHallCollection;
@@ -163,6 +176,7 @@ namespace Lingfu.Gameplay
         public Button btnDraftLaunchBattle;
 
         public IPlatformService Platform { get; private set; }
+        public IThemeAssetResolver ThemeResolver { get; private set; }
         public ProfileResponseDto Profile { get; private set; }
         public LobbyRoomDto CurrentRoom { get; private set; }
         public BattleSnapshotDto LatestSnapshot { get; private set; }
@@ -228,6 +242,8 @@ namespace Lingfu.Gameplay
                 artRegistry = Resources.Load<LingfuArtRegistry>("LingfuArtRegistry");
             }
             if (artRegistry != null) artRegistry.RebuildIndex();
+            ThemeResolver = new LingfuThemeResolver(artRegistry);
+            ThemeResolver.OnThemeChanged += ApplyActiveThemeVisuals;
             if (fxAnimator != null && fxAnimator.artRegistry == null) fxAnimator.artRegistry = artRegistry;
             if (heroAnimator != null)
             {
@@ -276,6 +292,7 @@ namespace Lingfu.Gameplay
             if (btnHallMail != null) btnHallMail.onClick.AddListener(() => SelectTab(4));
             if (btnHallRank != null) btnHallRank.onClick.AddListener(() => SelectTab(4));
             if (btnHallSettings != null) btnHallSettings.onClick.AddListener(OnClickToggleMute);
+            if (btnHallThemeSwitch != null) btnHallThemeSwitch.onClick.AddListener(OnClickCycleTheme);
             if (btnReturnHall != null) btnReturnHall.onClick.AddListener(ShowHall);
             if (btnResultReturnHall != null) btnResultReturnHall.onClick.AddListener(ShowHall);
             if (btnResultPlayAgain != null) btnResultPlayAgain.onClick.AddListener(() => { CloseResultModal(); OnClickCreateAndStartElasticBattle(); });
@@ -396,6 +413,7 @@ namespace Lingfu.Gameplay
             LoadLocalCardCatalog();
             ApplyBoardVisuals(_selectedBoardId);
             ApplyHeroAndBossPortraits(_selectedHeroId, _selectedBossId);
+            if (ThemeResolver != null) ApplyActiveThemeVisuals(ThemeResolver.ActiveThemeId);
             heroAnimator?.Play($"{_selectedHeroId}/front3q/idle");
             bossAnimator?.Play($"{_selectedBossId}/front3q/idle");
             audioManager?.PlayBgm("bgm_lobby");
@@ -2148,9 +2166,74 @@ namespace Lingfu.Gameplay
             return null;
         }
 
+        public void OnClickCycleTheme()
+        {
+            if (ThemeResolver == null) return;
+            audioManager?.PlaySfx("sfx_button");
+            string next = ThemeResolver.CycleTheme();
+            SetLog($"已实时切换客户端视觉风格：{LingfuThemeResolver.GetDisplayName(next)}（玩法/数值/联机协议 100% 互通）。");
+        }
+
+        public void ApplyActiveThemeVisuals(string themeId)
+        {
+            if (ThemeResolver == null) return;
+            if (hallShellImage != null)
+            {
+                Sprite sp = ThemeResolver.ResolveMasterShell("hall");
+                if (sp != null) hallShellImage.sprite = sp;
+            }
+            if (battleHudShellImage != null)
+            {
+                Sprite sp = ThemeResolver.ResolveMasterShell("battle_hud");
+                if (sp != null) battleHudShellImage.sprite = sp;
+            }
+            if (modesShellImage != null)
+            {
+                Sprite sp = ThemeResolver.ResolveMasterShell("modes");
+                if (sp != null) modesShellImage.sprite = sp;
+            }
+            if (themeSliceBindings != null)
+            {
+                for (int i = 0; i < themeSliceBindings.Length; i++)
+                {
+                    var b = themeSliceBindings[i];
+                    if (b.image == null || string.IsNullOrEmpty(b.screenId) || string.IsNullOrEmpty(b.sliceId)) continue;
+                    Sprite sp = ThemeResolver.ResolveMasterSlice(b.screenId, b.sliceId);
+                    if (sp != null)
+                    {
+                        b.image.sprite = sp;
+                        b.image.type = sp.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+                    }
+                }
+            }
+            if (btnHallThemeSwitch != null)
+            {
+                Text lbl = btnHallThemeSwitch.GetComponentInChildren<Text>();
+                if (lbl != null)
+                {
+                    string shortName = themeId == LingfuThemeResolver.ThemeCocCartoon ? "欧美卡通" : (themeId == LingfuThemeResolver.ThemeNative ? "青瓷星澜" : "道家Q版");
+                    lbl.text = $"画风:{shortName}";
+                }
+            }
+            ApplyBoardVisuals(_selectedBoardId);
+        }
+
         public void ApplyBoardVisuals(string boardId)
         {
             if (artRegistry == null || string.IsNullOrEmpty(boardId)) return;
+            bool nonDefaultTheme = ThemeResolver != null && !string.Equals(ThemeResolver.ActiveThemeId, LingfuThemeResolver.ThemeDaoQ, StringComparison.OrdinalIgnoreCase);
+            if (nonDefaultTheme)
+            {
+                Sprite themedBoard = ThemeResolver.ResolveBoardPreview(boardId);
+                if (themedBoard != null)
+                {
+                    SetImageSprite(boardBackground, themedBoard);
+                    if (boardTable != null) boardTable.enabled = false;
+                    if (boardForeground != null) boardForeground.enabled = false;
+                    if (boardProps != null) boardProps.enabled = false;
+                    return;
+                }
+            }
             SetImageSprite(boardBackground, artRegistry.GetSprite($"boards/{boardId}/background"));
             SetImageSprite(boardTable, artRegistry.GetSprite($"boards/{boardId}/table"));
             SetImageSprite(boardForeground, artRegistry.GetSprite($"boards/{boardId}/foreground"));

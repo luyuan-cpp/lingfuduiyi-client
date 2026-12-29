@@ -1,6 +1,6 @@
 {
     "ok": true,
-    "total_sprites_bound": 933,
+    "total_sprites_bound": 934,
     "fx_clips_bound": 31,
     "hero_anim_clips_bound": 22,
     "boss_anim_clips_bound": 30,
@@ -8,6 +8,11 @@
     "clip_frames_invalid": 0,
     "audio_clips_bound": 12,
     "sprite_atlas_v2_ready": true,
+    "sprite_atlas_v2_packer_mode": "SpriteAtlasV2",
+    "sprite_atlas_v2_count": 6,
+    "sprite_atlas_v2_packed_sprites": 624,
+    "active_build_theme": "all",
+    "themes_available_count": 1,
     "ui_tabs_wired": 5,
     "master1to1_screens_verified": 9,
     "bundled_cjk_font_ready": true,
@@ -25,6 +30,6 @@
     "fairplay_p2w_guard_blocked": true,
     "json_roundtrip_ok": true,
     "event_system_present": true,
-    "cdn_boot_bytes": 2692036,
+    "cdn_boot_bytes": 2692244,
     "cdn_boot_under_4mib": true
 }

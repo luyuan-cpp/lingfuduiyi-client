@@ -1451,6 +1451,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 92a069291db13b2438a24002ad4953cf, type: 3}
   - key: scenes/result/background
     sprite: {fileID: 21300000, guid: 9d62e748760057c4e916669f604d48f0, type: 3}
+  - key: themes/coc_cartoon/characters/hero_preview
+    sprite: {fileID: 21300000, guid: d3010c373fb7fbe419593e4fd1809e0f, type: 3}
   - key: ui/controls/avatar_frame--locked
     sprite: {fileID: 21300000, guid: aca806707a3aea5479c236ef595189a5, type: 3}
   - key: ui/controls/avatar_frame--normal

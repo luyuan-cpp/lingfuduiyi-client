@@ -89,9 +89,19 @@ namespace Lingfu.Editor
                     importer.spriteBorder = border;
                 }
             }
+            else if (assetPath.StartsWith("Assets/Art/themes/", StringComparison.OrdinalIgnoreCase))
+            {
+                var borders = LoadNineSliceBorders();
+                string relKey = assetPath.Substring("Assets/Art/".Length).Replace("\\", "/");
+                if (borders.TryGetValue(relKey, out Vector4 border))
+                {
+                    importer.spriteBorder = border;
+                }
+            }
 
             bool isHiRes = assetPath.Contains("/boards/") || assetPath.Contains("/scenes/") ||
-                           assetPath.Contains("/animations/") || assetPath.Contains("/ui/master1to1/");
+                           assetPath.Contains("/animations/") || assetPath.Contains("/ui/master1to1/") ||
+                           assetPath.Contains("/themes/");
             int maxSize = isHiRes ? 2048 : 1024;
             importer.maxTextureSize = maxSize;
 
