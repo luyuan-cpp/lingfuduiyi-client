@@ -1,94 +1,102 @@
 {
   "schema": "lingfuduiyi.cdn-manifest.v1",
-  "boot_bytes": 2691777,
+  "boot_bytes": 2692036,
   "boot_limit_bytes": 4194304,
   "bundles": [
     {
       "name": "core-boot",
       "zip_file": "core-boot.zip",
-      "bytes": 2691777,
+      "bytes": 2692036,
       "file_count": 23,
-      "sha256": "8e1bb631ae804a6422803d5b625771804bdd5f337ce2651d93a3fea40fc4b172",
+      "sha256": "2e39b111bf525da419ac3c51323307118b13ff62a5bb66adbefea20dd967ba82",
       "is_boot_package": true
     },
     {
       "name": "remote-anim-minions-f01",
       "zip_file": "remote-anim-minions-f01.zip",
-      "bytes": 58996073,
+      "bytes": 59000485,
       "file_count": 210,
-      "sha256": "eb90b318b426b52d32bcf6c5181c4f7c792d2a348ebc1eb5ba4cd07d1c7f1070",
+      "sha256": "b3f02eed919230d410a9321217d756b3edb307067cdc449532841240b68b234f",
       "is_boot_package": false
     },
     {
       "name": "remote-anim-minions-f02",
       "zip_file": "remote-anim-minions-f02.zip",
-      "bytes": 63397530,
+      "bytes": 63402519,
       "file_count": 210,
-      "sha256": "19b1822702730860500f3b7b45362eae353f8b73ed76da71f559b1806fc04edd",
+      "sha256": "f845232731524ad114babe935394bc7d0f4e1dca7d2b3b8e023a86304765a7c0",
       "is_boot_package": false
     },
     {
       "name": "remote-anim-minions-f03",
       "zip_file": "remote-anim-minions-f03.zip",
-      "bytes": 66231849,
+      "bytes": 66235011,
       "file_count": 210,
-      "sha256": "2e3a895cc7e872b12967f39455e072157b3822f5603bee2cbde604afe844138c",
+      "sha256": "264fab738af4ce9c9401e3999feb8a42e453b11c8e64b550de3399a1f9e618e8",
       "is_boot_package": false
     },
     {
       "name": "remote-anim-minions-neutral",
       "zip_file": "remote-anim-minions-neutral.zip",
-      "bytes": 70830323,
+      "bytes": 70831564,
       "file_count": 270,
-      "sha256": "f6804dcd42875a531212022bfb0192dc003d12e5bd6db8efc43ff6fcf9b382ed",
+      "sha256": "61b8d0c0b1753e6266b51b074cd7ab5159dd302158d05efa3071ca6658a7e5a7",
       "is_boot_package": false
     },
     {
       "name": "remote-anim-tokens-classic",
       "zip_file": "remote-anim-tokens-classic.zip",
-      "bytes": 81369702,
+      "bytes": 81376324,
       "file_count": 315,
-      "sha256": "14c8ecb863f2deae5ed382faa52fc7cd240802a44d1300683ad8ba1ec7fd5f9b",
+      "sha256": "04b2efb125104ac2280cdf942bda71599715f2557fd85d687131ef5d6e023a7f",
       "is_boot_package": false
     },
     {
       "name": "remote-audio-pack",
       "zip_file": "remote-audio-pack.zip",
-      "bytes": 817899,
+      "bytes": 821309,
       "file_count": 13,
-      "sha256": "eabb2817baf9b320c6a0b052c2ec8d5deddaff158cd686ba4cd99f07d3e5b678",
+      "sha256": "907bdc743a07be313abb4bf4f73fd97a0763f452f0d5e4740b561e2ce6d79912",
       "is_boot_package": false
     },
     {
       "name": "remote-boards-scenes",
       "zip_file": "remote-boards-scenes.zip",
-      "bytes": 38927719,
+      "bytes": 38927002,
       "file_count": 45,
-      "sha256": "e382bb47457c5ec8af8d55046a130535430378d61cbeebebb3665e703f058bf1",
+      "sha256": "d91171b9d550e566c29c3cc1f3ba0e2b3a5137c7ac66ce8cb578424f8029b4ef",
       "is_boot_package": false
     },
     {
       "name": "remote-cards-art",
       "zip_file": "remote-cards-art.zip",
-      "bytes": 34056158,
+      "bytes": 34062537,
       "file_count": 161,
-      "sha256": "c2fa3fd0b1c070cd4b20d8a4f059d9ba5717bca8ba0a6b87cf2a9e57dc0f1253",
+      "sha256": "a01d6f4b765f8e84ae904a2f567b956f61564b74d278e17cdd8755ec3780a314",
       "is_boot_package": false
     },
     {
       "name": "remote-characters-fx",
       "zip_file": "remote-characters-fx.zip",
-      "bytes": 114592222,
+      "bytes": 114634262,
       "file_count": 227,
-      "sha256": "3dcfc0114ec06267885dc7c3cb730c4f0109e3cdecfd7beeb06988243bc73d92",
+      "sha256": "29691f95f7fd7a45f8349abd7741d4e8c78fb0a2c5f4b898858589768717824a",
       "is_boot_package": false
     },
     {
       "name": "remote-ui-extended",
       "zip_file": "remote-ui-extended.zip",
-      "bytes": 29246590,
+      "bytes": 29244813,
       "file_count": 153,
-      "sha256": "9e8230935b93b6835161e303e8e77ba13261bb94ea6416ef2d3767999b777c95",
+      "sha256": "6c032161b8325ddea1482870032aea823faac3b9ade8e91280b466519620c139",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-ui-master1to1",
+      "zip_file": "remote-ui-master1to1.zip",
+      "bytes": 21059192,
+      "file_count": 72,
+      "sha256": "c198938f87995c2bcbf45b3630250ccfefd40ad2d09fa80f23b853704afb016b",
       "is_boot_package": false
     }
   ]

@@ -53,6 +53,7 @@ namespace Lingfu.Art
 
             targetImage.sprite = _currentFrames[0];
             targetImage.preserveAspect = true;
+            if (targetImage.color.a < 0.05f) targetImage.color = Color.white;
             targetImage.enabled = true;
             return true;
         }

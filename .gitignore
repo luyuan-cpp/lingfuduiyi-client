@@ -11,6 +11,8 @@
 *.csproj
 *.unityproj
 *.sln
+*.slnx
+global.json
 *.suo
 *.tmp
 *.user

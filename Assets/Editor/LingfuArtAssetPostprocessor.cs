@@ -80,8 +80,19 @@ namespace Lingfu.Editor
                     importer.spriteBorder = border;
                 }
             }
+            else if (assetPath.StartsWith("Assets/Art/ui/master1to1/", StringComparison.OrdinalIgnoreCase))
+            {
+                var borders = LoadNineSliceBorders();
+                string relKey = assetPath.Substring("Assets/Art/ui/".Length).Replace("\\", "/");
+                if (borders.TryGetValue(relKey, out Vector4 border))
+                {
+                    importer.spriteBorder = border;
+                }
+            }
 
-            int maxSize = (assetPath.Contains("/boards/") || assetPath.Contains("/scenes/") || assetPath.Contains("/animations/")) ? 2048 : 1024;
+            bool isHiRes = assetPath.Contains("/boards/") || assetPath.Contains("/scenes/") ||
+                           assetPath.Contains("/animations/") || assetPath.Contains("/ui/master1to1/");
+            int maxSize = isHiRes ? 2048 : 1024;
             importer.maxTextureSize = maxSize;
 
             var android = importer.GetPlatformTextureSettings("Android");
@@ -98,8 +109,8 @@ namespace Lingfu.Editor
 
             var webgl = importer.GetPlatformTextureSettings("WebGL");
             webgl.overridden = true;
-            webgl.maxTextureSize = 1024;
-            webgl.compressionQuality = 50;
+            webgl.maxTextureSize = assetPath.Contains("/ui/master1to1/") ? 2048 : 1024;
+            webgl.compressionQuality = assetPath.Contains("/ui/master1to1/") ? 80 : 50;
             importer.SetPlatformTextureSettings(webgl);
         }
 
