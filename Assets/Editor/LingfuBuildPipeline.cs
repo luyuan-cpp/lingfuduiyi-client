@@ -66,6 +66,41 @@ namespace Lingfu.Editor
             "GAME_THEME_ALL", "GAME_THEME_DAO_Q", "GAME_THEME_COC_CARTOON", "GAME_THEME_NATIVE"
         };
 
+        private static readonly string[] OrientationDefineSymbols =
+        {
+            "GAME_ORIENTATION_BOTH", "GAME_ORIENTATION_LANDSCAPE", "GAME_ORIENTATION_PORTRAIT"
+        };
+
+        public static string ApplyOrientationScriptingDefine(NamedBuildTarget namedTarget, string orientation)
+        {
+            string norm = string.IsNullOrEmpty(orientation) ? "both" : orientation.Trim().ToLowerInvariant();
+            string activeDefine = norm switch
+            {
+                "landscape" => "GAME_ORIENTATION_LANDSCAPE",
+                "portrait" => "GAME_ORIENTATION_PORTRAIT",
+                _ => "GAME_ORIENTATION_BOTH"
+            };
+            string current = PlayerSettings.GetScriptingDefineSymbols(namedTarget);
+            var parts = new List<string>();
+            if (!string.IsNullOrEmpty(current))
+            {
+                foreach (string sym in current.Split(';'))
+                {
+                    string s = sym.Trim();
+                    if (string.IsNullOrEmpty(s)) continue;
+                    bool isOrient = false;
+                    foreach (string od in OrientationDefineSymbols)
+                    {
+                        if (string.Equals(s, od, StringComparison.OrdinalIgnoreCase)) { isOrient = true; break; }
+                    }
+                    if (!isOrient) parts.Add(s);
+                }
+            }
+            parts.Add(activeDefine);
+            PlayerSettings.SetScriptingDefineSymbols(namedTarget, string.Join(";", parts));
+            return activeDefine;
+        }
+
         public static string ApplyThemeScriptingDefine(NamedBuildTarget namedTarget, string theme)
         {
             string norm = string.IsNullOrEmpty(theme) ? "all" : theme.Trim().ToLowerInvariant();
@@ -102,7 +137,10 @@ namespace Lingfu.Editor
             try
             {
                 string buildTheme = LingfuUiSpriteAtlasPrebuild.GetCliThemeOrAll();
-                ApplyThemeScriptingDefine(NamedBuildTarget.FromBuildTargetGroup(group), buildTheme);
+                string buildOrient = LingfuUiSpriteAtlasPrebuild.GetCliOrientationOrBoth();
+                var namedTarget = NamedBuildTarget.FromBuildTargetGroup(group);
+                ApplyThemeScriptingDefine(namedTarget, buildTheme);
+                ApplyOrientationScriptingDefine(namedTarget, buildOrient);
                 LingfuSceneBuilder.BuildAllFromCli();
 
                 PlayerSettings.companyName = "LingfuDuiyi";

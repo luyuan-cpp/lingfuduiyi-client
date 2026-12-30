@@ -1,0 +1,627 @@
+{
+  "screenId": "battle_hud",
+  "orientation": "portrait",
+  "masterWidth": 1080,
+  "masterHeight": 1920,
+  "isFullscreen": true,
+  "rootAnchorPreset": "StretchFull",
+  "rootAnchorMin": [
+    0.0,
+    0.0
+  ],
+  "rootAnchorMax": [
+    1.0,
+    1.0
+  ],
+  "rootPivot": [
+    0.5,
+    0.5
+  ],
+  "safeAreaZone": "safe_inset",
+  "masterFile": "master_1080x1920.png",
+  "masterSha256": "4c5f5de4b59bab6cb9734f3926f6be0cd89ac9a19d7d46f7054a10bc93683e9c",
+  "shellFile": "shell_empty.png",
+  "shellSha256": "02cb7a0baa779dba0477a6dc6f550913320487c3947e3aff07ceaa1f1135c502",
+  "fontFile": "Fonts/LXGWWenKaiLite-Medium.ttf",
+  "slices": [
+    {
+      "id": "btn_return_hall",
+      "file": "slices/btn_return_hall.png",
+      "rect": [
+        16,
+        120,
+        198,
+        52
+      ],
+      "width": 198,
+      "height": 52,
+      "sha256": "f660a2232119999b20f861e398902848afa6986d161c7b7f262657581c67d972",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_hero_power",
+      "file": "slices/btn_hero_power.png",
+      "rect": [
+        292,
+        1314,
+        162,
+        130
+      ],
+      "width": 162,
+      "height": 130,
+      "sha256": "0e61d29c22a37d89d76fc39e0584652d4e81a352a480aa692bd25f9c88d743d4",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "btn_defend_guard",
+      "file": "slices/btn_defend_guard.png",
+      "rect": [
+        480,
+        1236,
+        280,
+        96
+      ],
+      "width": 280,
+      "height": 96,
+      "sha256": "0703b0025fe324d725036ea47ff0df377d462c84e607d8d758d2eaa152671185",
+      "sliceBorder": [
+        34,
+        16,
+        34,
+        16
+      ]
+    },
+    {
+      "id": "btn_end_turn",
+      "file": "slices/btn_end_turn.png",
+      "rect": [
+        774,
+        1236,
+        278,
+        96
+      ],
+      "width": 278,
+      "height": 96,
+      "sha256": "8ca9fef96a6fbef7310834bd045c443690ae3933789a61281bf0f4e89feaf321",
+      "sliceBorder": [
+        34,
+        16,
+        34,
+        16
+      ]
+    },
+    {
+      "id": "btn_wuxing_combo",
+      "file": "slices/btn_wuxing_combo.png",
+      "rect": [
+        480,
+        1352,
+        234,
+        80
+      ],
+      "width": 234,
+      "height": 80,
+      "sha256": "b2b9461b9b3eed7971f3bcffd6cdcee21e62a22e78e680f4149fa5ea681189bd",
+      "sliceBorder": [
+        28,
+        14,
+        28,
+        14
+      ]
+    },
+    {
+      "id": "btn_vow_double",
+      "file": "slices/btn_vow_double.png",
+      "rect": [
+        728,
+        1356,
+        164,
+        72
+      ],
+      "width": 164,
+      "height": 72,
+      "sha256": "94025cdaf20439e7c5f376d3cc0991cd631d663a7da0855a42bd2c5cb977bcda",
+      "sliceBorder": [
+        18,
+        12,
+        18,
+        12
+      ]
+    },
+    {
+      "id": "btn_toggle_mute",
+      "file": "slices/btn_toggle_mute.png",
+      "rect": [
+        902,
+        1356,
+        152,
+        72
+      ],
+      "width": 152,
+      "height": 72,
+      "sha256": "6d3f723b947dd915a60eed0821daa7be813d09c3e002ad6bbe9b5d37d4aab960",
+      "sliceBorder": [
+        20,
+        12,
+        20,
+        12
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "btn_return_hall",
+      "kind": "button",
+      "x": 16,
+      "y": 120,
+      "w": 198,
+      "h": 52,
+      "sprite": "btn_return_hall",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "lbl_telegraph",
+      "kind": "label",
+      "x": 176,
+      "y": 192,
+      "w": 728,
+      "h": 42,
+      "sprite": "",
+      "label": "首领预告：重劈蓄力 · 可用化劲守势识破破绽",
+      "fontSize": 22,
+      "colorHex": "#8C231D",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopCenter",
+      "anchorMin": [
+        0.5,
+        1.0
+      ],
+      "anchorMax": [
+        0.5,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "lbl_boss_name",
+      "kind": "label",
+      "x": 330,
+      "y": 290,
+      "w": 230,
+      "h": 48,
+      "sprite": "",
+      "label": "守门小道",
+      "fontSize": 32,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopCenter",
+      "anchorMin": [
+        0.5,
+        1.0
+      ],
+      "anchorMax": [
+        0.5,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "lbl_boss_hp",
+      "kind": "label",
+      "x": 362,
+      "y": 344,
+      "w": 240,
+      "h": 40,
+      "sprite": "",
+      "label": "生命 26 · 护盾 0",
+      "fontSize": 23,
+      "colorHex": "#8C231D",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopCenter",
+      "anchorMin": [
+        0.5,
+        1.0
+      ],
+      "anchorMax": [
+        0.5,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "lbl_opp_stat",
+      "kind": "label",
+      "x": 646,
+      "y": 314,
+      "w": 380,
+      "h": 44,
+      "sprite": "",
+      "label": "手牌 3 · 牌库 18 · 灵气 5/5",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopRight",
+      "anchorMin": [
+        1.0,
+        1.0
+      ],
+      "anchorMax": [
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        1.0,
+        1.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "lbl_turn_prompt",
+      "kind": "label",
+      "x": 176,
+      "y": 1146,
+      "w": 728,
+      "h": 44,
+      "sprite": "",
+      "label": "你的回合：点击下方灵符出牌或施展化劲守势",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomCenter",
+      "anchorMin": [
+        0.5,
+        0.0
+      ],
+      "anchorMax": [
+        0.5,
+        0.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "lbl_hero_hp",
+      "kind": "label",
+      "x": 338,
+      "y": 1230,
+      "w": 108,
+      "h": 34,
+      "sprite": "",
+      "label": "生命 30",
+      "fontSize": 22,
+      "colorHex": "#8C231D",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomLeft",
+      "anchorMin": [
+        0.0,
+        0.0
+      ],
+      "anchorMax": [
+        0.0,
+        0.0
+      ],
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "lbl_turn_num",
+      "kind": "label",
+      "x": 300,
+      "y": 1274,
+      "w": 146,
+      "h": 36,
+      "sprite": "",
+      "label": "第 1 回合",
+      "fontSize": 23,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomLeft",
+      "anchorMin": [
+        0.0,
+        0.0
+      ],
+      "anchorMax": [
+        0.0,
+        0.0
+      ],
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "btn_hero_power",
+      "kind": "button",
+      "x": 292,
+      "y": 1314,
+      "w": 162,
+      "h": 130,
+      "sprite": "btn_hero_power",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomLeft",
+      "anchorMin": [
+        0.0,
+        0.0
+      ],
+      "anchorMax": [
+        0.0,
+        0.0
+      ],
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "btn_defend_guard",
+      "kind": "button",
+      "x": 480,
+      "y": 1236,
+      "w": 280,
+      "h": 96,
+      "sprite": "btn_defend_guard",
+      "label": "化劲守势",
+      "fontSize": 32,
+      "colorHex": "#FFF4D0",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomRight",
+      "anchorMin": [
+        1.0,
+        0.0
+      ],
+      "anchorMax": [
+        1.0,
+        0.0
+      ],
+      "pivot": [
+        1.0,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "btn_end_turn",
+      "kind": "button",
+      "x": 774,
+      "y": 1236,
+      "w": 278,
+      "h": 96,
+      "sprite": "btn_end_turn",
+      "label": "结束回合",
+      "fontSize": 32,
+      "colorHex": "#FFF6D6",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomRight",
+      "anchorMin": [
+        1.0,
+        0.0
+      ],
+      "anchorMax": [
+        1.0,
+        0.0
+      ],
+      "pivot": [
+        1.0,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "btn_wuxing_combo",
+      "kind": "button",
+      "x": 480,
+      "y": 1352,
+      "w": 234,
+      "h": 80,
+      "sprite": "btn_wuxing_combo",
+      "label": "五行合体",
+      "fontSize": 26,
+      "colorHex": "#FFF5D2",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomRight",
+      "anchorMin": [
+        1.0,
+        0.0
+      ],
+      "anchorMax": [
+        1.0,
+        0.0
+      ],
+      "pivot": [
+        1.0,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "btn_vow_double",
+      "kind": "button",
+      "x": 728,
+      "y": 1356,
+      "w": 164,
+      "h": 72,
+      "sprite": "btn_vow_double",
+      "label": "立誓倍筹",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomRight",
+      "anchorMin": [
+        1.0,
+        0.0
+      ],
+      "anchorMax": [
+        1.0,
+        0.0
+      ],
+      "pivot": [
+        1.0,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "btn_toggle_mute",
+      "kind": "button",
+      "x": 902,
+      "y": 1356,
+      "w": 152,
+      "h": 72,
+      "sprite": "btn_toggle_mute",
+      "label": "音效开",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomRight",
+      "anchorMin": [
+        1.0,
+        0.0
+      ],
+      "anchorMax": [
+        1.0,
+        0.0
+      ],
+      "pivot": [
+        1.0,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "hand_tray",
+      "kind": "container",
+      "x": 56,
+      "y": 1488,
+      "w": 968,
+      "h": 256,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomCenter",
+      "anchorMin": [
+        0.5,
+        0.0
+      ],
+      "anchorMax": [
+        0.5,
+        0.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "safeAreaBound": true
+    },
+    {
+      "id": "lbl_bottom_status",
+      "kind": "label",
+      "x": 144,
+      "y": 1784,
+      "w": 792,
+      "h": 42,
+      "sprite": "",
+      "label": "灵气 6/6  ·  手牌 5/10  ·  牌库 19  ·  0数值公平",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "BottomCenter",
+      "anchorMin": [
+        0.5,
+        0.0
+      ],
+      "anchorMax": [
+        0.5,
+        0.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "safeAreaBound": true
+    }
+  ]
+}

@@ -233,7 +233,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_player_name",
@@ -248,7 +262,21 @@
       "colorHex": "#18294A",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_player_sub",
@@ -263,7 +291,21 @@
       "colorHex": "#324A68",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_enter_battle",
@@ -278,7 +320,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopCenter",
+      "anchorMin": [
+        0.5,
+        1.0
+      ],
+      "anchorMax": [
+        0.5,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_collection",
@@ -293,7 +349,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopRight",
+      "anchorMin": [
+        1.0,
+        1.0
+      ],
+      "anchorMax": [
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        1.0,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_tower",
@@ -308,7 +378,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleCenter",
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_fairshop",
@@ -323,7 +407,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleRight",
+      "anchorMin": [
+        1.0,
+        0.5
+      ],
+      "anchorMax": [
+        1.0,
+        0.5
+      ],
+      "pivot": [
+        1.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_modes",
@@ -338,7 +436,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleCenter",
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_tutorial",
@@ -353,7 +465,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleRight",
+      "anchorMin": [
+        1.0,
+        0.5
+      ],
+      "anchorMax": [
+        1.0,
+        0.5
+      ],
+      "pivot": [
+        1.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "dock_friends",
@@ -368,7 +494,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "BottomCenter",
+      "anchorMin": [
+        0.5,
+        0.0
+      ],
+      "anchorMax": [
+        0.5,
+        0.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "dock_mail",
@@ -383,7 +523,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "BottomCenter",
+      "anchorMin": [
+        0.5,
+        0.0
+      ],
+      "anchorMax": [
+        0.5,
+        0.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "dock_rank",
@@ -398,7 +552,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "BottomRight",
+      "anchorMin": [
+        1.0,
+        0.0
+      ],
+      "anchorMax": [
+        1.0,
+        0.0
+      ],
+      "pivot": [
+        1.0,
+        0.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "dock_settings",
@@ -413,7 +581,36 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "BottomRight",
+      "anchorMin": [
+        1.0,
+        0.0
+      ],
+      "anchorMax": [
+        1.0,
+        0.0
+      ],
+      "pivot": [
+        1.0,
+        0.0
+      ],
+      "safeAreaBound": true
     }
-  ]
+  ],
+  "orientation": "landscape",
+  "rootAnchorPreset": "StretchFull",
+  "rootAnchorMin": [
+    0.0,
+    0.0
+  ],
+  "rootAnchorMax": [
+    1.0,
+    1.0
+  ],
+  "rootPivot": [
+    0.5,
+    0.5
+  ],
+  "safeAreaZone": "safe_inset"
 }

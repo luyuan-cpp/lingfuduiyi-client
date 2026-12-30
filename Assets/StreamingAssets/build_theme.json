@@ -1,3 +1,4 @@
 {
-  "build_theme": "all"
+  "build_theme": "all",
+  "build_orientation": "both"
 }

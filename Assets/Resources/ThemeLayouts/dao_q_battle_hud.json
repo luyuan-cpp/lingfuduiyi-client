@@ -138,7 +138,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_telegraph",
@@ -153,7 +167,21 @@
       "colorHex": "#8C231D",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopCenter",
+      "anchorMin": [
+        0.5,
+        1.0
+      ],
+      "anchorMax": [
+        0.5,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_boss_name",
@@ -168,7 +196,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopCenter",
+      "anchorMin": [
+        0.5,
+        1.0
+      ],
+      "anchorMax": [
+        0.5,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_boss_hp",
@@ -183,7 +225,21 @@
       "colorHex": "#8C231D",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopCenter",
+      "anchorMin": [
+        0.5,
+        1.0
+      ],
+      "anchorMax": [
+        0.5,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_turn_num",
@@ -198,7 +254,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_start_elastic",
@@ -213,7 +283,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleLeft",
+      "anchorMin": [
+        0.0,
+        0.5
+      ],
+      "anchorMax": [
+        0.0,
+        0.5
+      ],
+      "pivot": [
+        0.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_cycle_mode",
@@ -228,7 +312,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleLeft",
+      "anchorMin": [
+        0.0,
+        0.5
+      ],
+      "anchorMax": [
+        0.0,
+        0.5
+      ],
+      "pivot": [
+        0.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_switch_board",
@@ -243,7 +341,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleLeft",
+      "anchorMin": [
+        0.0,
+        0.5
+      ],
+      "anchorMax": [
+        0.0,
+        0.5
+      ],
+      "pivot": [
+        0.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_red_packet",
@@ -258,7 +370,21 @@
       "colorHex": "#8C231D",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleLeft",
+      "anchorMin": [
+        0.0,
+        0.5
+      ],
+      "anchorMax": [
+        0.0,
+        0.5
+      ],
+      "pivot": [
+        0.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_relic_stat",
@@ -273,7 +399,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleLeft",
+      "anchorMin": [
+        0.0,
+        0.5
+      ],
+      "anchorMax": [
+        0.0,
+        0.5
+      ],
+      "pivot": [
+        0.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_hero_hp",
@@ -288,7 +428,21 @@
       "colorHex": "#8C231D",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "BottomLeft",
+      "anchorMin": [
+        0.0,
+        0.0
+      ],
+      "anchorMax": [
+        0.0,
+        0.0
+      ],
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_hero_power",
@@ -303,7 +457,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "BottomLeft",
+      "anchorMin": [
+        0.0,
+        0.0
+      ],
+      "anchorMax": [
+        0.0,
+        0.0
+      ],
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_opp_hand",
@@ -318,7 +486,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopRight",
+      "anchorMin": [
+        1.0,
+        1.0
+      ],
+      "anchorMax": [
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        1.0,
+        1.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_opp_deck",
@@ -333,7 +515,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleRight",
+      "anchorMin": [
+        1.0,
+        0.5
+      ],
+      "anchorMax": [
+        1.0,
+        0.5
+      ],
+      "pivot": [
+        1.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_opp_mana",
@@ -348,7 +544,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleRight",
+      "anchorMin": [
+        1.0,
+        0.5
+      ],
+      "anchorMax": [
+        1.0,
+        0.5
+      ],
+      "pivot": [
+        1.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_defend_guard",
@@ -363,7 +573,21 @@
       "colorHex": "#FFF4D0",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleRight",
+      "anchorMin": [
+        1.0,
+        0.5
+      ],
+      "anchorMax": [
+        1.0,
+        0.5
+      ],
+      "pivot": [
+        1.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_end_turn",
@@ -378,7 +602,21 @@
       "colorHex": "#FFF6D6",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleRight",
+      "anchorMin": [
+        1.0,
+        0.5
+      ],
+      "anchorMax": [
+        1.0,
+        0.5
+      ],
+      "pivot": [
+        1.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "btn_toggle_mute",
@@ -393,7 +631,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleRight",
+      "anchorMin": [
+        1.0,
+        0.5
+      ],
+      "anchorMax": [
+        1.0,
+        0.5
+      ],
+      "pivot": [
+        1.0,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_turn_prompt",
@@ -408,7 +660,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "MiddleCenter",
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "hand_tray",
@@ -423,7 +689,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "BottomCenter",
+      "anchorMin": [
+        0.5,
+        0.0
+      ],
+      "anchorMax": [
+        0.5,
+        0.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "safeAreaBound": true
     },
     {
       "id": "lbl_bottom_status",
@@ -438,7 +718,36 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "BottomCenter",
+      "anchorMin": [
+        0.5,
+        0.0
+      ],
+      "anchorMax": [
+        0.5,
+        0.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "safeAreaBound": true
     }
-  ]
+  ],
+  "orientation": "landscape",
+  "rootAnchorPreset": "StretchFull",
+  "rootAnchorMin": [
+    0.0,
+    0.0
+  ],
+  "rootAnchorMax": [
+    1.0,
+    1.0
+  ],
+  "rootPivot": [
+    0.5,
+    0.5
+  ],
+  "safeAreaZone": "safe_inset"
 }

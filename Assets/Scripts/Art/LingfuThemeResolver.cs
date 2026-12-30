@@ -34,8 +34,11 @@ namespace Lingfu.Art
         string CycleTheme();
         Sprite ResolveIcon(string logicalKey);
         Sprite ResolveMasterShell(string screenId);
+        Sprite ResolveMasterShell(string screenId, bool portrait);
         Sprite ResolveMasterSlice(string screenId, string sliceId);
+        Sprite ResolveMasterSlice(string screenId, string sliceId, bool portrait);
         MasterLayoutDto ResolveMasterLayout(string screenId);
+        MasterLayoutDto ResolveMasterLayout(string screenId, bool portrait);
         Sprite ResolveBoardPreview(string boardId);
         Sprite ResolveHeroPreview(string heroId);
     }
@@ -107,6 +110,8 @@ namespace Lingfu.Art
                 if (_registry != null && (
                         _registry.ContainsKey($"themes/{tid}/ui/hall/shell_empty") ||
                         _registry.ContainsKey($"themes/{tid}/ui/battle_hud/shell_empty") ||
+                        _registry.ContainsKey($"themes/{tid}/ui/portrait/hall/shell_empty") ||
+                        _registry.ContainsKey($"themes/{tid}/ui/portrait/battle_hud/shell_empty") ||
                         _registry.ContainsKey($"themes/{tid}/boards/board-01/preview") ||
                         _registry.ContainsKey($"themes/{tid}/characters/hero_preview")))
                 {
@@ -228,9 +233,18 @@ namespace Lingfu.Art
             return _registry.GetSprite(logicalKey);
         }
 
-        public Sprite ResolveMasterShell(string screenId)
+        public Sprite ResolveMasterShell(string screenId) => ResolveMasterShell(screenId, portrait: false);
+
+        public Sprite ResolveMasterShell(string screenId, bool portrait)
         {
             if (_registry == null || string.IsNullOrEmpty(screenId)) return null;
+            if (portrait)
+            {
+                string themedPortrait = $"themes/{ActiveThemeId}/ui/portrait/{screenId}/shell_empty";
+                if (_registry.ContainsKey(themedPortrait)) return _registry.GetSprite(themedPortrait);
+                string basePortrait = $"themes/{ThemeDaoQ}/ui/portrait/{screenId}/shell_empty";
+                if (_registry.ContainsKey(basePortrait)) return _registry.GetSprite(basePortrait);
+            }
             if (!string.Equals(ActiveThemeId, ThemeDaoQ, StringComparison.OrdinalIgnoreCase))
             {
                 string themedKey = $"themes/{ActiveThemeId}/ui/{screenId}/shell_empty";
@@ -239,9 +253,18 @@ namespace Lingfu.Art
             return _registry.GetSprite($"ui/master1to1/{screenId}/shell_empty");
         }
 
-        public Sprite ResolveMasterSlice(string screenId, string sliceId)
+        public Sprite ResolveMasterSlice(string screenId, string sliceId) => ResolveMasterSlice(screenId, sliceId, portrait: false);
+
+        public Sprite ResolveMasterSlice(string screenId, string sliceId, bool portrait)
         {
             if (string.IsNullOrEmpty(screenId) || string.IsNullOrEmpty(sliceId)) return null;
+            if (portrait && _registry != null)
+            {
+                string themedPortrait = $"themes/{ActiveThemeId}/ui/portrait/{screenId}/slices/{sliceId}";
+                if (_registry.ContainsKey(themedPortrait)) return _registry.GetSprite(themedPortrait);
+                string basePortrait = $"themes/{ThemeDaoQ}/ui/portrait/{screenId}/slices/{sliceId}";
+                if (_registry.ContainsKey(basePortrait)) return _registry.GetSprite(basePortrait);
+            }
             if (!string.Equals(ActiveThemeId, ThemeDaoQ, StringComparison.OrdinalIgnoreCase))
             {
                 string themedKey = $"themes/{ActiveThemeId}/ui/{screenId}/slices/{sliceId}";
@@ -258,13 +281,20 @@ namespace Lingfu.Art
             return TryGetFromAtlas(sliceId, preferIconAtlas: false);
         }
 
-        public MasterLayoutDto ResolveMasterLayout(string screenId)
+        public MasterLayoutDto ResolveMasterLayout(string screenId) => ResolveMasterLayout(screenId, portrait: false);
+
+        public MasterLayoutDto ResolveMasterLayout(string screenId, bool portrait)
         {
             if (string.IsNullOrEmpty(screenId)) return null;
-            string activeKey = $"{ActiveThemeId}_{screenId}";
+            string orientTag = portrait ? "portrait_" : "";
+            string activeKey = $"{ActiveThemeId}_{orientTag}{screenId}";
             if (_layoutCache.TryGetValue(activeKey, out var cached)) return cached;
             var ta = Resources.Load<TextAsset>($"ThemeLayouts/{activeKey}");
             if (ta == null && !string.Equals(ActiveThemeId, ThemeDaoQ, StringComparison.OrdinalIgnoreCase))
+            {
+                ta = Resources.Load<TextAsset>($"ThemeLayouts/{ThemeDaoQ}_{orientTag}{screenId}");
+            }
+            if (ta == null && portrait)
             {
                 ta = Resources.Load<TextAsset>($"ThemeLayouts/{ThemeDaoQ}_{screenId}");
             }

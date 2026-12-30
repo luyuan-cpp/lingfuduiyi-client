@@ -119,7 +119,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": true,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "tab_rank",
@@ -134,7 +148,21 @@
       "colorHex": "#FFF4D0",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "tab_mail",
@@ -149,7 +177,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "tab_friends",
@@ -164,7 +206,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_rank_row_0",
@@ -179,7 +235,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 10
+      "padLeft": 10,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_rank_row_1",
@@ -194,7 +264,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 10
+      "padLeft": 10,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_rank_row_2",
@@ -209,7 +293,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 10
+      "padLeft": 10,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_rank_row_3",
@@ -224,7 +322,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 10
+      "padLeft": 10,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_rank_row_4",
@@ -239,7 +351,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 10
+      "padLeft": 10,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_rank_row_5",
@@ -254,7 +380,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 10
+      "padLeft": 10,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_mail_card_0",
@@ -269,7 +409,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 8
+      "padLeft": 8,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_mail_card_1",
@@ -284,7 +438,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 8
+      "padLeft": 8,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_mail_card_2",
@@ -299,7 +467,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 8
+      "padLeft": 8,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_social_list",
@@ -314,7 +496,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_mail_panel",
@@ -329,7 +525,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_my_standing",
@@ -344,7 +554,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "btn_claim_mail",
@@ -359,7 +583,21 @@
       "colorHex": "#FFF5D2",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "btn_refresh_social",
@@ -374,7 +612,36 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     }
-  ]
+  ],
+  "orientation": "landscape",
+  "rootAnchorPreset": "MiddleCenter",
+  "rootAnchorMin": [
+    0.5,
+    0.5
+  ],
+  "rootAnchorMax": [
+    0.5,
+    0.5
+  ],
+  "rootPivot": [
+    0.5,
+    0.5
+  ],
+  "safeAreaZone": "modal_center"
 }

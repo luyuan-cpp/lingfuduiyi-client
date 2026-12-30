@@ -1,15 +1,16 @@
 {
-  "schema": "lingfuduiyi.cdn-manifest.v2",
+  "schema": "lingfuduiyi.cdn-manifest.v3",
   "build_theme": "all",
-  "boot_bytes": 2692416,
+  "build_orientation": "both",
+  "boot_bytes": 2692582,
   "boot_limit_bytes": 4194304,
   "bundles": [
     {
       "name": "core-boot",
       "zip_file": "core-boot.zip",
-      "bytes": 2692416,
+      "bytes": 2692582,
       "file_count": 23,
-      "sha256": "03a483dc92f2a31bb0d51e300bf68af9e05d6ffbc86a0e6604a6e20b4032fb65",
+      "sha256": "dc3b986ca381d258153cde31f05970f3cf9410efd1a8d468798b4e98487bc9ea",
       "is_boot_package": true
     },
     {
@@ -87,9 +88,17 @@
     {
       "name": "remote-theme-coc_cartoon",
       "zip_file": "remote-theme-coc_cartoon.zip",
-      "bytes": 17079511,
-      "file_count": 30,
-      "sha256": "aeafe1f56d1524c3c362d3e9029089e643594e8e503d054f1468e1585991e9d6",
+      "bytes": 17086168,
+      "file_count": 33,
+      "sha256": "24d478148bfe6f12df39f3e737b44c7c056b48dd93c4974528c761260aca6035",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-theme-coc_cartoon-portrait",
+      "zip_file": "remote-theme-coc_cartoon-portrait.zip",
+      "bytes": 8321889,
+      "file_count": 24,
+      "sha256": "3f225c0b2db7cb6ab06316eac825db0320f5d6c3d4e34c22334ae1199fb6f516",
       "is_boot_package": false
     },
     {
@@ -101,11 +110,27 @@
       "is_boot_package": false
     },
     {
+      "name": "remote-theme-dao_q-portrait",
+      "zip_file": "remote-theme-dao_q-portrait.zip",
+      "bytes": 9062051,
+      "file_count": 31,
+      "sha256": "24c47bfe70015bc0e5b0b364dad442200c7fa5529e6f4bf8d852bd3562861704",
+      "is_boot_package": false
+    },
+    {
       "name": "remote-theme-native",
       "zip_file": "remote-theme-native.zip",
-      "bytes": 15648192,
-      "file_count": 30,
-      "sha256": "be92213d29f3646ef03dccd8038eb082af40eb6ea07a5e0c0abbc4a00f1a4c70",
+      "bytes": 15654816,
+      "file_count": 33,
+      "sha256": "8ddaf07f3df3c9c1d831b12df660d45b4f2701dde754cd90e36d81f9b10b0450",
+      "is_boot_package": false
+    },
+    {
+      "name": "remote-theme-native-portrait",
+      "zip_file": "remote-theme-native-portrait.zip",
+      "bytes": 7523785,
+      "file_count": 24,
+      "sha256": "1a7d7577fdca9e7da6806a7a5a33f19f5ec29760a81eff85c75693d9260c8f68",
       "is_boot_package": false
     },
     {
@@ -119,9 +144,9 @@
     {
       "name": "remote-ui-master1to1",
       "zip_file": "remote-ui-master1to1.zip",
-      "bytes": 21059400,
-      "file_count": 72,
-      "sha256": "8d035f88a340293d29d9aa902309b91aa31e9d2c8ecdc1fbe4b2d5bc0cbc1da0",
+      "bytes": 21077845,
+      "file_count": 81,
+      "sha256": "1337a5aa47a2c97fec480e55f939444858d6e8bbcbb736d9351b49cfe02e04b7",
       "is_boot_package": false
     }
   ]

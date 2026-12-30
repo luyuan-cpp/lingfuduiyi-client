@@ -100,7 +100,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": true,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_fairshop_desc",
@@ -115,7 +129,21 @@
       "colorHex": "#3E3026",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_reservoir_sub",
@@ -130,7 +158,21 @@
       "colorHex": "#4A3A2E",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_res_jade",
@@ -145,7 +187,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_res_packs",
@@ -160,7 +216,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "lbl_res_dust",
@@ -175,7 +245,21 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleLeft",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "btn_open_pack",
@@ -190,7 +274,21 @@
       "colorHex": "#FFF5D2",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "btn_reservoir",
@@ -205,7 +303,21 @@
       "colorHex": "#FFF5D2",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     },
     {
       "id": "btn_fx_preview",
@@ -220,7 +332,36 @@
       "colorHex": "#2D221C",
       "alignment": "MiddleCenter",
       "preserveAspect": false,
-      "padLeft": 12
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
     }
-  ]
+  ],
+  "orientation": "landscape",
+  "rootAnchorPreset": "MiddleCenter",
+  "rootAnchorMin": [
+    0.5,
+    0.5
+  ],
+  "rootAnchorMax": [
+    0.5,
+    0.5
+  ],
+  "rootPivot": [
+    0.5,
+    0.5
+  ],
+  "safeAreaZone": "modal_center"
 }

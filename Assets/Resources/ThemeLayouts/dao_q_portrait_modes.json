@@ -1,0 +1,425 @@
+{
+  "screenId": "modes",
+  "orientation": "portrait",
+  "masterWidth": 960,
+  "masterHeight": 1568,
+  "isFullscreen": false,
+  "rootAnchorPreset": "MiddleCenter",
+  "rootAnchorMin": [
+    0.5,
+    0.5
+  ],
+  "rootAnchorMax": [
+    0.5,
+    0.5
+  ],
+  "rootPivot": [
+    0.5,
+    0.5
+  ],
+  "safeAreaZone": "modal_center",
+  "masterFile": "master_approved.png",
+  "masterSha256": "057282c1efdcf319bdd3c8c722fc865a4fed1a93bad9edace2e6273c999314c0",
+  "shellFile": "shell_empty.png",
+  "shellSha256": "7be4c874c00d8bf6720e2cfc51c937226f88e3c6a8f89c2d16353430cff04ab2",
+  "fontFile": "Fonts/LXGWWenKaiLite-Medium.ttf",
+  "slices": [
+    {
+      "id": "btn_close",
+      "file": "slices/btn_close.png",
+      "rect": [
+        768,
+        240,
+        74,
+        74
+      ],
+      "width": 74,
+      "height": 74,
+      "sha256": "1595d831dc9c5f5270e0aed567b32066913a9a03683e43bddfebc802750e1ae3",
+      "sliceBorder": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "input_code",
+      "file": "slices/input_code.png",
+      "rect": [
+        172,
+        1208,
+        622,
+        66
+      ],
+      "width": 622,
+      "height": 66,
+      "sha256": "6cc5eb2f25c741319b25dff9c2da9b5291897aba4a07642adcdde5d6dbb8c396",
+      "sliceBorder": [
+        110,
+        12,
+        24,
+        12
+      ]
+    },
+    {
+      "id": "btn_import",
+      "file": "slices/btn_import.png",
+      "rect": [
+        172,
+        1304,
+        260,
+        84
+      ],
+      "width": 260,
+      "height": 84,
+      "sha256": "7a8b2eb671735252d28a6380beb74dd670bc00f5a04df2a09b8bb901cd086912",
+      "sliceBorder": [
+        28,
+        14,
+        28,
+        14
+      ]
+    },
+    {
+      "id": "btn_play",
+      "file": "slices/btn_play.png",
+      "rect": [
+        466,
+        1304,
+        318,
+        84
+      ],
+      "width": 318,
+      "height": 84,
+      "sha256": "ed2c51e3706c1959d8d5e456cc1c8e75b70e1f3c8dc9d4cc14a17148d82c6a66",
+      "sliceBorder": [
+        34,
+        14,
+        34,
+        14
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "btn_close",
+      "kind": "button",
+      "x": 768,
+      "y": 240,
+      "w": 74,
+      "h": 74,
+      "sprite": "btn_close",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": true,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "lbl_modes_banner",
+      "kind": "label",
+      "x": 176,
+      "y": 344,
+      "w": 608,
+      "h": 42,
+      "sprite": "",
+      "label": "零体力 · 零门票 · 随时开局随时停 · 缺位自动补拟人AI",
+      "fontSize": 22,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "mode_card_0",
+      "kind": "hit_area",
+      "x": 174,
+      "y": 418,
+      "w": 284,
+      "h": 224,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "mode_card_1",
+      "kind": "hit_area",
+      "x": 502,
+      "y": 418,
+      "w": 284,
+      "h": 224,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "mode_card_2",
+      "kind": "hit_area",
+      "x": 174,
+      "y": 686,
+      "w": 284,
+      "h": 216,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "mode_card_3",
+      "kind": "hit_area",
+      "x": 502,
+      "y": 686,
+      "w": 284,
+      "h": 216,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "mode_card_4",
+      "kind": "hit_area",
+      "x": 174,
+      "y": 946,
+      "w": 284,
+      "h": 216,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "mode_card_5",
+      "kind": "hit_area",
+      "x": 502,
+      "y": 946,
+      "w": 284,
+      "h": 216,
+      "sprite": "",
+      "label": "",
+      "fontSize": 24,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "input_code",
+      "kind": "input",
+      "x": 172,
+      "y": 1208,
+      "w": 622,
+      "h": 66,
+      "sprite": "input_code",
+      "label": "输入6位残局/自定义PVE分享码",
+      "fontSize": 22,
+      "colorHex": "#6E5D4F",
+      "alignment": "MiddleLeft",
+      "preserveAspect": false,
+      "padLeft": 116,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "btn_import",
+      "kind": "button",
+      "x": 172,
+      "y": 1304,
+      "w": 260,
+      "h": 84,
+      "sprite": "btn_import",
+      "label": "导入残局",
+      "fontSize": 30,
+      "colorHex": "#2D221C",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    },
+    {
+      "id": "btn_play",
+      "kind": "button",
+      "x": 466,
+      "y": 1304,
+      "w": 318,
+      "h": 84,
+      "sprite": "btn_play",
+      "label": "开始对弈",
+      "fontSize": 34,
+      "colorHex": "#FFF5D2",
+      "alignment": "MiddleCenter",
+      "preserveAspect": false,
+      "padLeft": 12,
+      "anchorPreset": "TopLeft",
+      "anchorMin": [
+        0.0,
+        1.0
+      ],
+      "anchorMax": [
+        0.0,
+        1.0
+      ],
+      "pivot": [
+        0.0,
+        1.0
+      ],
+      "safeAreaBound": false
+    }
+  ]
+}

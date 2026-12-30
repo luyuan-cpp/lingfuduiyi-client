@@ -79,19 +79,29 @@ namespace Lingfu.Editor
                     continue;
                 }
 
-                // Collect UI common controls + 1:1 slices (NEVER include giant shell_empty.png in 2048 icon atlases)
+                // Collect UI common controls + landscape & portrait 1:1 slices (NEVER include giant shell_empty.png in 2048 icon atlases)
+                string orientation = GetCliOrientationOrBoth();
                 var commonSprites = new List<UnityEngine.Object>();
                 CollectSpritesFromFolder("Assets/Art/ui/controls", commonSprites, excludeShellEmpty: true);
                 if (theme == "dao_q")
                 {
-                    CollectSpritesFromFolder("Assets/Art/ui/master1to1", commonSprites, excludeShellEmpty: true);
+                    if (orientation != "portrait")
+                    {
+                        CollectSpritesFromFolder("Assets/Art/ui/master1to1", commonSprites, excludeShellEmpty: true);
+                    }
+                    string daoPortrait = "Assets/Art/themes/dao_q/ui/portrait";
+                    if (orientation != "landscape" && AssetDatabase.IsValidFolder(daoPortrait))
+                    {
+                        CollectSpritesFromFolder(daoPortrait, commonSprites, excludeShellEmpty: true);
+                    }
                 }
                 else
                 {
                     string themeUiDir = $"Assets/Art/themes/{theme}/ui";
                     if (AssetDatabase.IsValidFolder(themeUiDir))
                     {
-                        CollectSpritesFromFolder(themeUiDir, commonSprites, excludeShellEmpty: true);
+                        CollectSpritesFromFolder(themeUiDir, commonSprites, excludeShellEmpty: true,
+                            skipSubpath: orientation == "landscape" ? "/ui/portrait/" : (orientation == "portrait" ? null : null));
                     }
                 }
 
@@ -222,7 +232,7 @@ namespace Lingfu.Editor
             importer.SetPlatformSettings(ps);
         }
 
-        private static void CollectSpritesFromFolder(string folderPath, List<UnityEngine.Object> output, bool excludeShellEmpty)
+        private static void CollectSpritesFromFolder(string folderPath, List<UnityEngine.Object> output, bool excludeShellEmpty, string skipSubpath = null)
         {
             if (!AssetDatabase.IsValidFolder(folderPath)) return;
             string[] guids = AssetDatabase.FindAssets("t:Sprite", new[] { folderPath });
@@ -231,9 +241,23 @@ namespace Lingfu.Editor
                 string path = AssetDatabase.GUIDToAssetPath(g);
                 if (!path.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase) || path.Contains("/Packages/")) continue;
                 if (excludeShellEmpty && path.EndsWith("shell_empty.png", StringComparison.OrdinalIgnoreCase)) continue;
+                if (!string.IsNullOrEmpty(skipSubpath) && path.IndexOf(skipSubpath, StringComparison.OrdinalIgnoreCase) >= 0) continue;
                 var sp = AssetDatabase.LoadAssetAtPath<Sprite>(path);
                 if (sp != null) output.Add(sp);
             }
+        }
+
+        public static string GetCliOrientationOrBoth()
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            for (int i = 0; i < args.Length - 1; i++)
+            {
+                if (string.Equals(args[i], "-orientation", StringComparison.OrdinalIgnoreCase))
+                {
+                    return args[i + 1].Trim().ToLowerInvariant();
+                }
+            }
+            return "both";
         }
 
         private static void DeleteAtlasIfExists(string atlasPath)

@@ -37,15 +37,26 @@ namespace Lingfu.Art
         public string alignment;
         public bool preserveAspect;
         public int padLeft;
+        public string anchorPreset;
+        public float[] anchorMin;
+        public float[] anchorMax;
+        public float[] pivot;
+        public bool safeAreaBound;
     }
 
     [Serializable]
     public sealed class MasterLayoutDto
     {
         public string screenId;
+        public string orientation;
         public int masterWidth;
         public int masterHeight;
         public bool isFullscreen;
+        public string rootAnchorPreset;
+        public float[] rootAnchorMin;
+        public float[] rootAnchorMax;
+        public float[] rootPivot;
+        public string safeAreaZone;
         public string masterFile;
         public string masterSha256;
         public string shellFile;
@@ -148,6 +159,68 @@ namespace Lingfu.Art
             rt.sizeDelta = new Vector2(Mathf.Round(w), Mathf.Round(h));
             rt.localScale = Vector3.one;
             return rt;
+        }
+
+        /// <summary>
+        /// Places a control using its explicit per-UI anchorMin / anchorMax / pivot contract from
+        /// layout.landscape.json / layout.portrait.json. Exact 0px diff at native resolution while
+        /// pinning edges cleanly across 16:9 / 16:10 / 21:9 / 9:16 / 9:19.5 / foldable screens.
+        /// </summary>
+        public static RectTransform PlaceWithExplicitAnchor(RectTransform rt, MasterLayoutDto layout, MasterNodeRecordDto nd)
+        {
+            if (rt == null || nd == null) return rt;
+            if (layout == null || layout.masterWidth <= 0 || layout.masterHeight <= 0 ||
+                nd.anchorMin == null || nd.anchorMin.Length < 2 ||
+                nd.anchorMax == null || nd.anchorMax.Length < 2 ||
+                nd.pivot == null || nd.pivot.Length < 2)
+            {
+                return PlaceTopLeft(rt, nd.x, nd.y, nd.w, nd.h);
+            }
+
+            float ax0 = nd.anchorMin[0], ay0 = nd.anchorMin[1];
+            float ax1 = nd.anchorMax[0], ay1 = nd.anchorMax[1];
+            float px = nd.pivot[0], py = nd.pivot[1];
+
+            rt.anchorMin = new Vector2(ax0, ay0);
+            rt.anchorMax = new Vector2(ax1, ay1);
+            rt.pivot = new Vector2(px, py);
+            rt.localScale = Vector3.one;
+
+            if (Mathf.Approximately(ax0, ax1) && Mathf.Approximately(ay0, ay1))
+            {
+                float mw = layout.masterWidth;
+                float mh = layout.masterHeight;
+                float anchorRefX = ax0 * mw;
+                float anchorRefY = ay0 * mh;
+                float pivotXInMaster = nd.x + px * nd.w;
+                float pivotYBottomUp = mh - nd.y - (1f - py) * nd.h;
+                rt.anchoredPosition = new Vector2(Mathf.Round(pivotXInMaster - anchorRefX), Mathf.Round(pivotYBottomUp - anchorRefY));
+                rt.sizeDelta = new Vector2(Mathf.Round(nd.w), Mathf.Round(nd.h));
+            }
+            else
+            {
+                rt.offsetMin = new Vector2(Mathf.Round(nd.x), Mathf.Round(layout.masterHeight - nd.y - nd.h));
+                rt.offsetMax = new Vector2(-Mathf.Round(layout.masterWidth - nd.x - nd.w), -Mathf.Round(nd.y));
+            }
+            return rt;
+        }
+
+        public static bool HasValidExplicitAnchors(MasterLayoutDto layout)
+        {
+            if (layout == null || string.IsNullOrEmpty(layout.rootAnchorPreset)) return false;
+            if (layout.rootAnchorMin == null || layout.rootAnchorMin.Length < 2) return false;
+            if (layout.rootAnchorMax == null || layout.rootAnchorMax.Length < 2) return false;
+            if (layout.rootPivot == null || layout.rootPivot.Length < 2) return false;
+            if (layout.nodes == null || layout.nodes.Length == 0) return false;
+            for (int i = 0; i < layout.nodes.Length; i++)
+            {
+                var nd = layout.nodes[i];
+                if (nd == null || string.IsNullOrEmpty(nd.anchorPreset)) return false;
+                if (nd.anchorMin == null || nd.anchorMin.Length < 2) return false;
+                if (nd.anchorMax == null || nd.anchorMax.Length < 2) return false;
+                if (nd.pivot == null || nd.pivot.Length < 2) return false;
+            }
+            return true;
         }
 
         /// <summary>

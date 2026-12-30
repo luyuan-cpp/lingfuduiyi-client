@@ -1503,6 +1503,96 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 25befd9aa9c48904fa35499ce62c6030, type: 3}
   - key: themes/coc_cartoon/ui/modes/slices/input_code
     sprite: {fileID: 21300000, guid: 0eb53d9af7086e34fa9d1699f163f299, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/battle_hud/shell_empty
+    sprite: {fileID: 21300000, guid: 7c65841386a2acc4ba179610bb3c4a15, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/battle_hud/slices/btn_defend_guard
+    sprite: {fileID: 21300000, guid: d39aeac742fce084ebcc6903705a3df1, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/battle_hud/slices/btn_end_turn
+    sprite: {fileID: 21300000, guid: c155ad1aa57f1b34eb34b5e522116ac7, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/battle_hud/slices/btn_hero_power
+    sprite: {fileID: 21300000, guid: 74618d4f26ac97c41b39546f20d749d1, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/battle_hud/slices/btn_return_hall
+    sprite: {fileID: 21300000, guid: aa934470a6400cf4cbe3a08bd94b0b85, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/battle_hud/slices/btn_toggle_mute
+    sprite: {fileID: 21300000, guid: 660d7df7d7e365c4882f9a215adf523e, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/battle_hud/slices/btn_vow_double
+    sprite: {fileID: 21300000, guid: 3f9e4b9afbf045848aec16a23961127f, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/battle_hud/slices/btn_wuxing_combo
+    sprite: {fileID: 21300000, guid: fc947c6d49d11b748b84a33d2e619d92, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/shell_empty
+    sprite: {fileID: 21300000, guid: 94dd1a6623a70ca4d9c28d7e59f492db, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/btn_back
+    sprite: {fileID: 21300000, guid: a34c78030abf4ad439c6555f461887ff, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/btn_collection
+    sprite: {fileID: 21300000, guid: 2f5993a06909dd9419c6a22781d33861, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/btn_enter_battle
+    sprite: {fileID: 21300000, guid: e63b52b6be5fe254297e346ed2ae1eea, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/btn_fairshop
+    sprite: {fileID: 21300000, guid: 470bbd1fe5810b4438c28194e65eab5a, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/btn_modes
+    sprite: {fileID: 21300000, guid: 0049d56cf76812649a4416bbc8a2d623, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/btn_tower
+    sprite: {fileID: 21300000, guid: 65b9f32eccf468147924258dda7b78f8, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/btn_tutorial
+    sprite: {fileID: 21300000, guid: 991d64e786d72084cae0f6423ab32ac4, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/dock_friends
+    sprite: {fileID: 21300000, guid: 7afae00da2d54af4faed45c14309f401, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/dock_mail
+    sprite: {fileID: 21300000, guid: f57782dbb91659f449d2a3d1ba7fd97b, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/dock_rank
+    sprite: {fileID: 21300000, guid: 2e813b37021af824fb6fc1c4e9352a50, type: 3}
+  - key: themes/coc_cartoon/ui/portrait/hall/slices/dock_settings
+    sprite: {fileID: 21300000, guid: 1ebf5333fff146a43897e82085583fdc, type: 3}
+  - key: themes/dao_q/ui/portrait/battle_hud/shell_empty
+    sprite: {fileID: 21300000, guid: cbea8c806f9cf054285c43112eee9495, type: 3}
+  - key: themes/dao_q/ui/portrait/battle_hud/slices/btn_defend_guard
+    sprite: {fileID: 21300000, guid: b93879809a01b0b47abf1a869da301d3, type: 3}
+  - key: themes/dao_q/ui/portrait/battle_hud/slices/btn_end_turn
+    sprite: {fileID: 21300000, guid: 74d3da363921aef4da21b2de503faecd, type: 3}
+  - key: themes/dao_q/ui/portrait/battle_hud/slices/btn_hero_power
+    sprite: {fileID: 21300000, guid: 6c399cecade91ec4985d009e158b7a68, type: 3}
+  - key: themes/dao_q/ui/portrait/battle_hud/slices/btn_return_hall
+    sprite: {fileID: 21300000, guid: 44b61844057583c41b14b3a2eceeab01, type: 3}
+  - key: themes/dao_q/ui/portrait/battle_hud/slices/btn_toggle_mute
+    sprite: {fileID: 21300000, guid: ea26ee946cdcee74eb50198bafe27df8, type: 3}
+  - key: themes/dao_q/ui/portrait/battle_hud/slices/btn_vow_double
+    sprite: {fileID: 21300000, guid: d2c540440e1153f449d11c4a581cebad, type: 3}
+  - key: themes/dao_q/ui/portrait/battle_hud/slices/btn_wuxing_combo
+    sprite: {fileID: 21300000, guid: fb5ed414770d1d24c8ccc1d92e041599, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/shell_empty
+    sprite: {fileID: 21300000, guid: 604525d5039eea04583b963d06c670a9, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/btn_back
+    sprite: {fileID: 21300000, guid: 76f707275a0895f4fb38f071c82a1967, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/btn_collection
+    sprite: {fileID: 21300000, guid: 30be92dfca75836419f078878474e688, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/btn_enter_battle
+    sprite: {fileID: 21300000, guid: f7d57a46e120c5f4399af6f08bbfb396, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/btn_fairshop
+    sprite: {fileID: 21300000, guid: 41785885270bc4f42b8803307036ceb9, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/btn_modes
+    sprite: {fileID: 21300000, guid: 99c37882f2ed5f6458b6de4f5ec7b78a, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/btn_tower
+    sprite: {fileID: 21300000, guid: c21734bfc9eec5c4f9767778e5e2090d, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/btn_tutorial
+    sprite: {fileID: 21300000, guid: 966aa24e751edbb4fb155ed562587250, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/dock_friends
+    sprite: {fileID: 21300000, guid: c1e89b8e03848f64696e69319d9e455e, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/dock_mail
+    sprite: {fileID: 21300000, guid: 192afff29c74b534188ccd2f5337e73f, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/dock_rank
+    sprite: {fileID: 21300000, guid: 3f2c457936540a54d88b5e4ea1a3c917, type: 3}
+  - key: themes/dao_q/ui/portrait/hall/slices/dock_settings
+    sprite: {fileID: 21300000, guid: e8e8ec172feb81843a4019cffde72bf7, type: 3}
+  - key: themes/dao_q/ui/portrait/modes/shell_empty
+    sprite: {fileID: 21300000, guid: 69935cff22f87014d850757d44e7088c, type: 3}
+  - key: themes/dao_q/ui/portrait/modes/slices/btn_close
+    sprite: {fileID: 21300000, guid: 63fb3612143c84243ad472051cc26c03, type: 3}
+  - key: themes/dao_q/ui/portrait/modes/slices/btn_import
+    sprite: {fileID: 21300000, guid: f24b7db959919fa4abf546552144c2a8, type: 3}
+  - key: themes/dao_q/ui/portrait/modes/slices/btn_play
+    sprite: {fileID: 21300000, guid: cc276e3c20cbfaf4eae529922c9a7519, type: 3}
+  - key: themes/dao_q/ui/portrait/modes/slices/input_code
+    sprite: {fileID: 21300000, guid: eaa9d39073d5a504f89141d22dd950da, type: 3}
   - key: themes/native/boards/board-01/preview
     sprite: {fileID: 21300000, guid: b6586c25524a9724b939a50edbf5bca1, type: 3}
   - key: themes/native/characters/hero_preview
@@ -1555,6 +1645,46 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 1197341defd034043ae01f05588369ef, type: 3}
   - key: themes/native/ui/modes/slices/input_code
     sprite: {fileID: 21300000, guid: 0fc5b3d954d95a742bd2bf2cf50df9a5, type: 3}
+  - key: themes/native/ui/portrait/battle_hud/shell_empty
+    sprite: {fileID: 21300000, guid: 9cdcfeb4ba44d6442864377c101f4e14, type: 3}
+  - key: themes/native/ui/portrait/battle_hud/slices/btn_defend_guard
+    sprite: {fileID: 21300000, guid: fd70853e0c9658242a5437e3f766cfdc, type: 3}
+  - key: themes/native/ui/portrait/battle_hud/slices/btn_end_turn
+    sprite: {fileID: 21300000, guid: df1179b360bbd0b4783b5c625cd2b9f9, type: 3}
+  - key: themes/native/ui/portrait/battle_hud/slices/btn_hero_power
+    sprite: {fileID: 21300000, guid: b3078335ab6bb5c4a836acf105d5e9aa, type: 3}
+  - key: themes/native/ui/portrait/battle_hud/slices/btn_return_hall
+    sprite: {fileID: 21300000, guid: 67e74d61fec962f42a12ffff11159c18, type: 3}
+  - key: themes/native/ui/portrait/battle_hud/slices/btn_toggle_mute
+    sprite: {fileID: 21300000, guid: c6e7c9995abf99742ac0a5b74c066e5d, type: 3}
+  - key: themes/native/ui/portrait/battle_hud/slices/btn_vow_double
+    sprite: {fileID: 21300000, guid: 186fa753d0ac18a489d74dae11edc70b, type: 3}
+  - key: themes/native/ui/portrait/battle_hud/slices/btn_wuxing_combo
+    sprite: {fileID: 21300000, guid: 24773bd776d70004faefae97df266094, type: 3}
+  - key: themes/native/ui/portrait/hall/shell_empty
+    sprite: {fileID: 21300000, guid: 3756fd96b6253c04e95502f7e9707588, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/btn_back
+    sprite: {fileID: 21300000, guid: a8657628f5dcde947b481a786ee37cb6, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/btn_collection
+    sprite: {fileID: 21300000, guid: a32b8910ed8286e4a947bf6a7c49a55f, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/btn_enter_battle
+    sprite: {fileID: 21300000, guid: 975d92e0984f1d44aa1aed7466c67955, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/btn_fairshop
+    sprite: {fileID: 21300000, guid: 395a6658781d2474b88208c80fbfa507, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/btn_modes
+    sprite: {fileID: 21300000, guid: bdd109c70a87096408af60d692e4117c, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/btn_tower
+    sprite: {fileID: 21300000, guid: 3955cc9d68e68014fbc5343e12dd301c, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/btn_tutorial
+    sprite: {fileID: 21300000, guid: 1f39e62b07b372b468b08214d3af8107, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/dock_friends
+    sprite: {fileID: 21300000, guid: f9c164b6964a88249927897ab8d48a0d, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/dock_mail
+    sprite: {fileID: 21300000, guid: c4cc7e666dcda044695e0ec282a2e435, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/dock_rank
+    sprite: {fileID: 21300000, guid: 2b0bcb4c9cf5fd846a19aa700cf3c5f5, type: 3}
+  - key: themes/native/ui/portrait/hall/slices/dock_settings
+    sprite: {fileID: 21300000, guid: e8160c2a8f4a3914aa599bfd1c2782b3, type: 3}
   - key: ui/controls/avatar_frame--locked
     sprite: {fileID: 21300000, guid: aca806707a3aea5479c236ef595189a5, type: 3}
   - key: ui/controls/avatar_frame--normal

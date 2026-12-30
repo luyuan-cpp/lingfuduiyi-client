@@ -90,11 +90,15 @@ namespace Lingfu.Editor
             public int sprite_atlas_v2_count;
             public int sprite_atlas_v2_packed_sprites;
             public string active_build_theme;
+            public string active_build_orientation;
             public int themes_available_count;
             public int ui_tabs_wired;
             public int master1to1_screens_verified;
+            public int portrait_screens_verified;
             public bool bundled_cjk_font_ready;
             public bool canvas_scale_1to1_locked;
+            public bool portrait_canvas_1to1_locked;
+            public bool per_ui_explicit_anchors_verified;
             public bool fx_animator_wired;
             public bool boss_animator_wired;
             public bool audio_manager_wired;
@@ -247,15 +251,17 @@ namespace Lingfu.Editor
                 }
             }
 
-            // Load & validate all 7 Xuanming 1:1 master layouts
+            // Load & validate all 9 Xuanming 1:1 landscape master layouts + explicit Per-UI Anchor Contracts
             var layouts = new Dictionary<string, MasterLayoutDto>(StringComparer.OrdinalIgnoreCase);
             int mastersVerified = 0;
+            bool allExplicitAnchorsOk = true;
             foreach (string sid in RequiredMasterScreens)
             {
                 MasterLayoutDto dto = LoadMasterLayout(sid);
                 if (dto != null)
                 {
                     layouts[sid] = dto;
+                    if (!LingfuUi1to1Kit.HasValidExplicitAnchors(dto)) allExplicitAnchorsOk = false;
                     bool shellOk = registry.ContainsKey($"ui/master1to1/{sid}/shell_empty");
                     bool slicesOk = true;
                     if (dto.slices != null)
@@ -270,6 +276,39 @@ namespace Lingfu.Editor
                         }
                     }
                     if (shellOk && slicesOk) mastersVerified++;
+                }
+            }
+
+            // Load & validate Portrait (1080x1920 / 960x1568) layouts across dao_q / coc_cartoon / native
+            var portraitLayouts = new Dictionary<string, MasterLayoutDto>(StringComparer.OrdinalIgnoreCase);
+            int portraitScreensVerified = 0;
+            string[] allThemesForPortrait = { "dao_q", "coc_cartoon", "native" };
+            string[] portraitScreenIds = { "hall", "battle_hud", "modes" };
+            foreach (string tid in allThemesForPortrait)
+            {
+                foreach (string psid in portraitScreenIds)
+                {
+                    MasterLayoutDto pdto = LoadPortraitMasterLayout(tid, psid);
+                    if (pdto == null) continue;
+                    if (!LingfuUi1to1Kit.HasValidExplicitAnchors(pdto)) allExplicitAnchorsOk = false;
+                    bool shellOk = registry.ContainsKey($"themes/{tid}/ui/portrait/{psid}/shell_empty");
+                    bool slicesOk = true;
+                    if (pdto.slices != null)
+                    {
+                        foreach (var sl in pdto.slices)
+                        {
+                            if (!registry.ContainsKey($"themes/{tid}/ui/portrait/{psid}/slices/{sl.id}"))
+                            {
+                                slicesOk = false;
+                                break;
+                            }
+                        }
+                    }
+                    if (shellOk && slicesOk)
+                    {
+                        portraitScreensVerified++;
+                        if (tid == "dao_q") portraitLayouts[psid] = pdto;
+                    }
                 }
             }
 
@@ -493,6 +532,9 @@ namespace Lingfu.Editor
             Button btnHallThemeSwitch = CreateSameSourceOverlayButton("BtnHall_ThemeSwitch", hallRoot,
                 registry.GetSprite("ui/controls/button_secondary--normal"),
                 232, 36, 198, 56, "画风:道家Q版", 21, "#2D221C");
+            Button btnToggleOrientationLandscape = CreateSameSourceOverlayButton("BtnHall_ToggleOrientation", hallRoot,
+                registry.GetSprite("ui/controls/button_secondary--normal"),
+                438, 36, 108, 56, "竖屏版", 21, "#2D221C");
 
             // Keep 5-tab mapping intact for keyboard/gamepad navigation and automated tests
             var tabBtns = new Button[5]
@@ -724,7 +766,7 @@ namespace Lingfu.Editor
             foreach (var b in new[]
             {
                 btnHallEnterBattle, btnHallCollection, btnHallTower, btnHallFairShop, btnHallModes, btnHallTutorial,
-                btnHallFriends, btnHallMail, btnHallRank, btnHallSettings, btnHallThemeSwitch,
+                btnHallFriends, btnHallMail, btnHallRank, btnHallSettings, btnHallThemeSwitch, btnToggleOrientationLandscape,
                 btnReturnHall, btnStart, btnCycleMode, btnBoard, btnRedPacket, btnHeroPower, btnGuard, btnVowDouble, btnWuxingCombo, btnEndTurn, btnMute, btnPet,
                 btnManageDecks, btnCollPrevPage, btnCollNextPage, btnCardPrev, btnCardNext, btnLoadout,
                 btnTwStart, btnTwLaunch, btnTwPick, btnTutNext, btnTwCamp,
@@ -748,8 +790,117 @@ namespace Lingfu.Editor
                 btnWuxingCombo.transform as RectTransform,
                 btnEndTurn.transform as RectTransform);
 
+            // =========================================================================
+            // DEDICATED PORTRAIT CANVAS (1080x1920, matchWidthOrHeight = 0f, scale = 1.000)
+            // Separate native vertical UI sharing the exact same SpriteAtlas V2 & gameplay handlers
+            // =========================================================================
+            var portraitCanvasGo = new GameObject("PortraitCanvas");
+            var pCanvas = portraitCanvasGo.AddComponent<Canvas>();
+            pCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var pScaler = portraitCanvasGo.AddComponent<CanvasScaler>();
+            pScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            pScaler.referenceResolution = new Vector2(1080f, 1920f);
+            pScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            pScaler.matchWidthOrHeight = 0f;
+            portraitCanvasGo.AddComponent<GraphicRaycaster>();
+            bool portraitCanvas1to1Locked = Mathf.Approximately(pScaler.referenceResolution.x, 1080f) &&
+                                            Mathf.Approximately(pScaler.referenceResolution.y, 1920f) &&
+                                            Mathf.Approximately(pScaler.matchWidthOrHeight, 0f);
+
+            var pSafeGo = new GameObject("PortraitSafeAreaRoot");
+            pSafeGo.transform.SetParent(portraitCanvasGo.transform, false);
+            var pSafeRt = pSafeGo.AddComponent<RectTransform>();
+            pSafeRt.anchorMin = Vector2.zero;
+            pSafeRt.anchorMax = Vector2.one;
+            pSafeRt.offsetMin = Vector2.zero;
+            pSafeRt.offsetMax = Vector2.zero;
+            pSafeGo.AddComponent<LingfuSafeAreaFitter>();
+
+            var pSliceBindings = new List<LingfuGameApp.ThemeSliceBinding>();
+            var pNodeBindings = new List<LingfuGameApp.ThemeNodeBinding>();
+
+            // Portrait Battle HUD (`themes/dao_q/ui/portrait/battle_hud`)
+            MasterLayoutDto pBattleLayout = portraitLayouts.ContainsKey("battle_hud") ? portraitLayouts["battle_hud"] : null;
+            RectTransform pBattleRoot = CreatePortraitShellContainer("PortraitBattleHudRoot", pSafeGo.transform, registry, "dao_q", "battle_hud", pBattleLayout, 1080, 1920);
+            Button pBtnReturn = CreatePortraitMasterButton("PortraitBtnReturnHall", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_return_hall", "", 22, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterLabel("PortraitTelegraphText", pBattleRoot, pBattleLayout, "lbl_telegraph", "首领预告：重劈蓄力 · 可用化劲守势识破破绽", 20, "#8C231D", "battle_hud", pNodeBindings);
+            CreatePortraitMasterLabel("PortraitBossNameText", pBattleRoot, pBattleLayout, "lbl_boss_name", "守门小道", 28, "#2D221C", "battle_hud", pNodeBindings);
+            Text pBossHpTxt = CreatePortraitMasterLabel("PortraitBossHpText", pBattleRoot, pBattleLayout, "lbl_boss_hp", "生命 26 · 护盾 0", 22, "#8C231D", "battle_hud", pNodeBindings);
+            pBossHpTxt.resizeTextForBestFit = true;
+            pBossHpTxt.resizeTextMinSize = 14;
+            pBossHpTxt.resizeTextMaxSize = 23;
+            CreatePortraitMasterLabel("PortraitOppStatText", pBattleRoot, pBattleLayout, "lbl_opp_stat", "手牌 3 · 牌库 18 · 灵气 5/5", 19, "#2D221C", "battle_hud", pNodeBindings);
+            CreatePortraitMasterLabel("PortraitTurnPromptText", pBattleRoot, pBattleLayout, "lbl_turn_prompt", "你的回合：点击下方灵符出牌或施展化劲守势", 21, "#2D221C", "battle_hud", pNodeBindings);
+            CreatePortraitMasterLabel("PortraitTurnNumText", pBattleRoot, pBattleLayout, "lbl_turn_num", "第 1 回合", 24, "#2D221C", "battle_hud", pNodeBindings);
+            CreatePortraitMasterLabel("PortraitHeroHpText", pBattleRoot, pBattleLayout, "lbl_hero_hp", "生命 30", 22, "#8C231D", "battle_hud", pNodeBindings);
+            Button pBtnHeroPower = CreatePortraitMasterButton("PortraitBtnHeroPower", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_hero_power", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            Button pBtnGuard = CreatePortraitMasterButton("PortraitBtnGuard", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_defend_guard", "化劲守势", 26, "#FFF4D0", pSliceBindings, pNodeBindings);
+            Button pBtnEndTurn = CreatePortraitMasterButton("PortraitBtnEndTurn", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_end_turn", "结束回合", 28, "#FFF6D6", pSliceBindings, pNodeBindings);
+            Button pBtnCombo = CreatePortraitMasterButton("PortraitBtnWuxingCombo", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_wuxing_combo", "五行合体", 24, "#FFF5D2", pSliceBindings, pNodeBindings);
+            Button pBtnVow = CreatePortraitMasterButton("PortraitBtnVowDouble", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_vow_double", "立誓倍筹", 21, "#2D221C", pSliceBindings, pNodeBindings);
+            Button pBtnMute = CreatePortraitMasterButton("PortraitBtnMute", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_toggle_mute", "音效开", 21, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterLabel("PortraitBottomStatusText", pBattleRoot, pBattleLayout, "lbl_bottom_status", "灵气 6/6  ·  手牌 5/10  ·  牌库 19  ·  0数值公平", 20, "#2D221C", "battle_hud", pNodeBindings);
+
+            // Portrait recessed hand tray with 5 real ornate 3:4 cards
+            MasterNodeRecordDto pTrayNd = pBattleLayout?.FindNode("hand_tray");
+            var pTrayGo = new GameObject("PortraitHandCardTray");
+            pTrayGo.transform.SetParent(pBattleRoot, false);
+            var pTrayRt = pTrayGo.AddComponent<RectTransform>();
+            if (pTrayNd != null && pBattleLayout != null) LingfuUi1to1Kit.PlaceWithExplicitAnchor(pTrayRt, pBattleLayout, pTrayNd);
+            else LingfuUi1to1Kit.PlaceTopLeft(pTrayRt, 56, 1484, 968, 256);
+            pNodeBindings.Add(new LingfuGameApp.ThemeNodeBinding { target = pTrayRt, screenId = "battle_hud", nodeId = "hand_tray", portrait = true });
+            var pCardBtns = new Button[5];
+            for (int i = 0; i < 5; i++)
+            {
+                float px = 14f + i * 190f;
+                CreateOrnateCardSlot($"PortraitHandCard_{i + 1}", pTrayRt, registry, px, 12f, 178f, 232f,
+                    initHandFrames[i], registry.GetSprite(initHandArts[i]), initHandNames[i],
+                    initHandCosts[i], initHandAtks[i], initHandHps[i], initHandSubs[i], initHandHasStats[i],
+                    out pCardBtns[i], out _, out _, out _);
+            }
+
+            // Portrait Hall (`themes/dao_q/ui/portrait/hall`)
+            MasterLayoutDto pHallLayout = portraitLayouts.ContainsKey("hall") ? portraitLayouts["hall"] : null;
+            RectTransform pHallRoot = CreatePortraitShellContainer("PortraitHallRoot", pSafeGo.transform, registry, "dao_q", "hall", pHallLayout, 1080, 1920);
+            CreatePortraitMasterLabel("PortraitHallNameText", pHallRoot, pHallLayout, "lbl_player_name", "云台道友", 32, "#2D221C", "hall", pNodeBindings);
+            CreatePortraitMasterLabel("PortraitHallSubText", pHallRoot, pHallLayout, "lbl_player_sub", "剑修 · 0数值公平", 22, "#5C4A3D", "hall", pNodeBindings);
+            Button pBtnHallBattle = CreatePortraitMasterButton("PortraitBtnHall_EnterBattle", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_enter_battle", "", 24, "#FFF5D2", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Collection", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_collection", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Tower", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_tower", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_FairShop", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_fairshop", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            Button pBtnHallModes = CreatePortraitMasterButton("PortraitBtnHall_Modes", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_modes", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Tutorial", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_tutorial", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Friends", pHallRoot, registry, "dao_q", "hall", pHallLayout, "dock_friends", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Mail", pHallRoot, registry, "dao_q", "hall", pHallLayout, "dock_mail", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Rank", pHallRoot, registry, "dao_q", "hall", pHallLayout, "dock_rank", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Settings", pHallRoot, registry, "dao_q", "hall", pHallLayout, "dock_settings", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            Button btnPortraitThemeSwitch = CreateSameSourceOverlayButton("PortraitBtn_ThemeSwitch", pHallRoot,
+                registry.GetSprite("ui/controls/button_secondary--normal"), 766, 166, 172, 48, "画风:道家Q版", 18, "#2D221C");
+            LingfuUi1to1Kit.PlaceWithExplicitAnchor(btnPortraitThemeSwitch.transform as RectTransform,
+                new MasterLayoutDto { masterWidth = 1080, masterHeight = 1920 },
+                new MasterNodeRecordDto { x = 766, y = 166, w = 172, h = 48, anchorPreset = "TopRight", anchorMin = new[] { 1f, 1f }, anchorMax = new[] { 1f, 1f }, pivot = new[] { 1f, 1f } });
+            Button btnToggleOrientationPortrait = CreateSameSourceOverlayButton("PortraitBtn_ToggleOrientation", pHallRoot,
+                registry.GetSprite("ui/controls/button_secondary--normal"), 944, 166, 104, 48, "横屏版", 18, "#2D221C");
+            LingfuUi1to1Kit.PlaceWithExplicitAnchor(btnToggleOrientationPortrait.transform as RectTransform,
+                new MasterLayoutDto { masterWidth = 1080, masterHeight = 1920 },
+                new MasterNodeRecordDto { x = 944, y = 166, w = 104, h = 48, anchorPreset = "TopRight", anchorMin = new[] { 1f, 1f }, anchorMax = new[] { 1f, 1f }, pivot = new[] { 1f, 1f } });
+
+            // Portrait Modes Floating Modal (`themes/dao_q/ui/portrait/modes`, 960x1568 MiddleCenter)
+            MasterLayoutDto pModesLayout = portraitLayouts.ContainsKey("modes") ? portraitLayouts["modes"] : null;
+            GameObject pModesOverlay = CreatePortraitModalOverlay("PortraitPanel_Modes", pSafeGo.transform, registry, "dao_q", "modes", pModesLayout, out RectTransform pModesShell);
+            Button pBtnModesClose = CreatePortraitMasterButton("PortraitBtnCloseModes", pModesShell, registry, "dao_q", "modes", pModesLayout, "btn_close", "", 22, "#FFF5D2", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterLabel("PortraitModesBanner", pModesShell, pModesLayout, "lbl_modes_banner", "零体力 · 零门票 · 随时开局随时停 · 补拟人AI", 22, "#2D221C", "modes", pNodeBindings);
+            CreatePortraitMasterButton("PortraitModesInput", pModesShell, registry, "dao_q", "modes", pModesLayout, "input_code", "输入6位残局/自定义PVE分享码", 21, "#6E5D4F", pSliceBindings, pNodeBindings);
+            Button pBtnModesImport = CreatePortraitMasterButton("PortraitBtnModesImport", pModesShell, registry, "dao_q", "modes", pModesLayout, "btn_import", "导入残局", 26, "#2D221C", pSliceBindings, pNodeBindings);
+            Button pBtnModesPlay = CreatePortraitMasterButton("PortraitBtnModesPlay", pModesShell, registry, "dao_q", "modes", pModesLayout, "btn_play", "开始对弈", 30, "#FFF5D2", pSliceBindings, pNodeBindings);
+            pModesOverlay.SetActive(false);
+            portraitCanvasGo.SetActive(false);
+
             // Wire LingfuGameApp controller
             var appGo = new GameObject("LingfuGameApp");
+            var orientCtrl = appGo.AddComponent<LingfuOrientationController>();
+            orientCtrl.landscapeCanvasRoot = canvasGo;
+            orientCtrl.portraitCanvasRoot = portraitCanvasGo;
             var net = appGo.AddComponent<LingfuNetworkClient>();
             var remote = appGo.AddComponent<LingfuRemoteAssetLoader>();
             var inputCtrl = appGo.AddComponent<LingfuUnifiedInputController>();
@@ -773,12 +924,31 @@ namespace Lingfu.Editor
             app.audioManager = audioMgr;
             app.gameFeel = gameFeel;
             app.interactiveTutorial = interactiveTutorial;
+            app.orientationController = orientCtrl;
 
             app.hallRootPanel = hallRoot.gameObject;
+            app.portraitHallRootPanel = pHallRoot.gameObject;
+            app.portraitModesModalPanel = pModesOverlay;
             app.hallShellImage = hallRoot.GetComponent<Image>();
             app.battleHudShellImage = battleRoot.GetComponent<Image>();
             app.modesShellImage = modesShell.GetComponent<Image>();
+            app.portraitHallShellImage = pHallRoot.GetComponent<Image>();
+            app.portraitBattleHudShellImage = pBattleRoot.GetComponent<Image>();
+            app.portraitModesShellImage = pModesShell.GetComponent<Image>();
             app.btnHallThemeSwitch = btnHallThemeSwitch;
+            app.btnPortraitThemeSwitch = btnPortraitThemeSwitch;
+            app.btnToggleOrientationLandscape = btnToggleOrientationLandscape;
+            app.btnToggleOrientationPortrait = btnToggleOrientationPortrait;
+            app.portraitEnterBattleButtons = new[] { pBtnHallBattle, pBtnModesPlay };
+            app.portraitReturnHallButtons = new[] { pBtnReturn };
+            app.portraitModesButtons = new[] { pBtnHallModes };
+            app.portraitCloseModalButtons = new[] { pBtnModesClose };
+            app.portraitDefendGuardButtons = new[] { pBtnGuard };
+            app.portraitEndTurnButtons = new[] { pBtnEndTurn };
+            app.portraitWuxingComboButtons = new[] { pBtnCombo };
+            app.portraitVowDoubleButtons = new[] { pBtnVow };
+            app.portraitToggleMuteButtons = new[] { pBtnMute };
+            app.portraitPlayFirstCardButtons = pCardBtns;
             app.themeSliceBindings = BuildThemeSliceBindings(
                 (btnHallEnterBattle, "hall", "btn_enter_battle"),
                 (btnHallCollection, "hall", "btn_collection"),
@@ -811,6 +981,7 @@ namespace Lingfu.Editor
             {
                 sliceList.Add(new LingfuGameApp.ThemeSliceBinding { image = modesCodeInput.GetComponent<Image>(), screenId = "modes", sliceId = "input_code" });
             }
+            sliceList.AddRange(pSliceBindings);
             app.themeSliceBindings = sliceList.ToArray();
             app.themeNodeBindings = BuildThemeNodeBindings(
                 (hallNameTxt.rectTransform, "hall", "lbl_player_name", hallNameTxt),
@@ -852,6 +1023,9 @@ namespace Lingfu.Editor
                 (btnModesImport.transform as RectTransform, "modes", "btn_import", btnModesImport.GetComponentInChildren<Text>()),
                 (btnModesPlay.transform as RectTransform, "modes", "btn_play", btnModesPlay.GetComponentInChildren<Text>())
             );
+            var nodeList = new List<LingfuGameApp.ThemeNodeBinding>(app.themeNodeBindings);
+            nodeList.AddRange(pNodeBindings);
+            app.themeNodeBindings = nodeList.ToArray();
             app.hallPlayerNameText = hallNameTxt;
             app.hallPlayerSubText = hallSubTxt;
             app.btnHallEnterBattle = btnHallEnterBattle;
@@ -980,12 +1154,17 @@ namespace Lingfu.Editor
             EditorSceneManager.SaveScene(scene, MainScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MainScenePath, true) };
 
-            var themeProbe = new LingfuThemeResolver(registry);
+            var freshReg = AssetDatabase.LoadAssetAtPath<LingfuArtRegistry>(RegistryAssetPath) ?? registry;
+            freshReg.RebuildIndex();
+            var themeProbe = new LingfuThemeResolver(freshReg);
+            Debug.Log("[LingfuSceneBuilder] Available themes: " + string.Join(",", themeProbe.AvailableThemes));
+            string buildOrientation = LingfuUiSpriteAtlasPrebuild.GetCliOrientationOrBoth();
             var report = RunSelfChecks(registry, registry.entries.Count, registry.FxClipCount, registry.HeroAnimClipCount,
                 registry.BossAnimClipCount, registry.CharacterAnimClipCount, registry.AudioClipCount,
                 atlasReady, atlasSummary.packerModeReadback, atlasSummary.atlasCount, atlasSummary.totalPackedSprites,
-                buildTheme, themeProbe.AvailableThemes.Length,
-                tabBtns.Length, mastersVerified, LingfuUi1to1Kit.HasBundledCjkFont(), canvas1to1Locked,
+                buildTheme, buildOrientation, themeProbe.AvailableThemes.Length,
+                tabBtns.Length, mastersVerified, portraitScreensVerified, LingfuUi1to1Kit.HasBundledCjkFont(),
+                canvas1to1Locked, portraitCanvas1to1Locked, allExplicitAnchorsOk,
                 fxAnim != null, bossAnim != null, audioMgr != null,
                 interactiveTutorial != null, btnWuxingCombo != null, btnResultCopyCode != null,
                 expectedNineSlices.Count, nineSliceVerified, boardsVerified, handBtns.Length, esGo != null);
@@ -1031,6 +1210,106 @@ namespace Lingfu.Editor
             string p = Path.Combine(Application.dataPath, $"Art/ui/master1to1/{screenId}/layout.json");
             if (!File.Exists(p)) return null;
             return JsonUtility.FromJson<MasterLayoutDto>(File.ReadAllText(p));
+        }
+
+        private static MasterLayoutDto LoadPortraitMasterLayout(string themeId, string screenId)
+        {
+            string p = Path.Combine(Application.dataPath, $"Art/themes/{themeId}/ui/portrait/{screenId}/layout.json");
+            if (!File.Exists(p)) return null;
+            return JsonUtility.FromJson<MasterLayoutDto>(File.ReadAllText(p));
+        }
+
+        private static RectTransform CreatePortraitShellContainer(string name, Transform parent, LingfuArtRegistry reg, string themeId, string screenId, MasterLayoutDto layout, int fallbackW, int fallbackH)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            int w = layout != null && layout.masterWidth > 0 ? layout.masterWidth : fallbackW;
+            int h = layout != null && layout.masterHeight > 0 ? layout.masterHeight : fallbackH;
+            var rt = LingfuUi1to1Kit.PlaceCenteredExact(go.AddComponent<RectTransform>(), w, h);
+            var img = go.AddComponent<Image>();
+            img.sprite = reg.GetSprite($"themes/{themeId}/ui/portrait/{screenId}/shell_empty");
+            img.preserveAspect = false;
+            img.raycastTarget = true;
+            return rt;
+        }
+
+        private static GameObject CreatePortraitModalOverlay(string name, Transform parent, LingfuArtRegistry reg, string themeId, string screenId, MasterLayoutDto layout, out RectTransform shellRt)
+        {
+            var dimGo = new GameObject(name);
+            dimGo.transform.SetParent(parent, false);
+            var dimRt = dimGo.AddComponent<RectTransform>();
+            dimRt.anchorMin = Vector2.zero;
+            dimRt.anchorMax = Vector2.one;
+            dimRt.offsetMin = Vector2.zero;
+            dimRt.offsetMax = Vector2.zero;
+            var dimImg = dimGo.AddComponent<Image>();
+            dimImg.color = new Color(0.05f, 0.06f, 0.08f, LingfuUi1to1Kit.ModalDimAlpha);
+            dimImg.raycastTarget = true;
+            shellRt = CreatePortraitShellContainer($"PortraitShell_{screenId}", dimGo.transform, reg, themeId, screenId, layout, 960, 1568);
+            return dimGo;
+        }
+
+        private static Button CreatePortraitMasterButton(string name, RectTransform shell, LingfuArtRegistry reg, string themeId, string screenId, MasterLayoutDto layout, string nodeId, string fallbackLabel, int fallbackFontSize, string fallbackColorHex, List<LingfuGameApp.ThemeSliceBinding> sliceList, List<LingfuGameApp.ThemeNodeBinding> nodeList)
+        {
+            MasterNodeRecordDto nd = layout?.FindNode(nodeId);
+            string spName = nd != null ? nd.sprite : "";
+            Sprite sp = !string.IsNullOrEmpty(spName) ? reg.GetSprite($"themes/{themeId}/ui/portrait/{screenId}/slices/{spName}") : null;
+
+            var go = new GameObject(name);
+            go.transform.SetParent(shell, false);
+            var rt = go.AddComponent<RectTransform>();
+            if (nd != null && layout != null) LingfuUi1to1Kit.PlaceWithExplicitAnchor(rt, layout, nd);
+            else LingfuUi1to1Kit.PlaceTopLeft(rt, 40f, 40f, 200f, 60f);
+            var img = go.AddComponent<Image>();
+            img.sprite = sp;
+            img.preserveAspect = nd != null && nd.preserveAspect;
+            if (sp != null && sp.border != Vector4.zero) img.type = Image.Type.Sliced;
+            var btn = go.AddComponent<Button>();
+            go.AddComponent<LingfuUiButtonBounce>();
+
+            Text lblTxt = null;
+            string label = nd != null && !string.IsNullOrEmpty(nd.label) ? nd.label : fallbackLabel;
+            if (!string.IsNullOrEmpty(label))
+            {
+                var lblGo = new GameObject("Label");
+                lblGo.transform.SetParent(go.transform, false);
+                var lrt = lblGo.AddComponent<RectTransform>();
+                lrt.anchorMin = Vector2.zero;
+                lrt.anchorMax = Vector2.one;
+                int padL = nd != null && nd.padLeft > 0 ? nd.padLeft : 12;
+                lrt.offsetMin = new Vector2(padL, 4f);
+                lrt.offsetMax = new Vector2(-12f, -4f);
+                lblTxt = lblGo.AddComponent<Text>();
+                lblTxt.text = label;
+                int fsz = nd != null && nd.fontSize > 0 ? nd.fontSize : fallbackFontSize;
+                string col = nd != null && !string.IsNullOrEmpty(nd.colorHex) ? nd.colorHex : fallbackColorHex;
+                TextAnchor al = nd != null ? LingfuUi1to1Kit.ParseAlignment(nd.alignment) : TextAnchor.MiddleCenter;
+                LingfuUi1to1Kit.ApplyTypography(lblTxt, fsz, al, col, true);
+            }
+            if (!string.IsNullOrEmpty(spName))
+            {
+                sliceList.Add(new LingfuGameApp.ThemeSliceBinding { image = img, screenId = screenId, sliceId = spName, portrait = true });
+            }
+            nodeList.Add(new LingfuGameApp.ThemeNodeBinding { target = rt, screenId = screenId, nodeId = nodeId, labelText = lblTxt, portrait = true });
+            return btn;
+        }
+
+        private static Text CreatePortraitMasterLabel(string name, RectTransform shell, MasterLayoutDto layout, string nodeId, string fallbackText, int fallbackFontSize, string fallbackColorHex, string screenId, List<LingfuGameApp.ThemeNodeBinding> nodeList)
+        {
+            MasterNodeRecordDto nd = layout?.FindNode(nodeId);
+            var go = new GameObject(name);
+            go.transform.SetParent(shell, false);
+            var rt = go.AddComponent<RectTransform>();
+            if (nd != null && layout != null) LingfuUi1to1Kit.PlaceWithExplicitAnchor(rt, layout, nd);
+            else LingfuUi1to1Kit.PlaceTopLeft(rt, 40f, 40f, 320f, 44f);
+            var txt = go.AddComponent<Text>();
+            txt.text = nd != null && !string.IsNullOrEmpty(nd.label) ? nd.label : fallbackText;
+            int fsz = nd != null && nd.fontSize > 0 ? nd.fontSize : fallbackFontSize;
+            string col = nd != null && !string.IsNullOrEmpty(nd.colorHex) ? nd.colorHex : fallbackColorHex;
+            TextAnchor al = nd != null ? LingfuUi1to1Kit.ParseAlignment(nd.alignment) : TextAnchor.MiddleCenter;
+            LingfuUi1to1Kit.ApplyTypography(txt, fsz, al, col);
+            nodeList.Add(new LingfuGameApp.ThemeNodeBinding { target = rt, screenId = screenId, nodeId = nodeId, labelText = txt, portrait = true });
+            return txt;
         }
 
         private static RectTransform CreateShellContainer(string name, Transform parent, LingfuArtRegistry reg, string screenId, MasterLayoutDto layout, int fallbackW, int fallbackH)
@@ -1084,7 +1363,9 @@ namespace Lingfu.Editor
 
             var go = new GameObject(name);
             go.transform.SetParent(shell, false);
-            LingfuUi1to1Kit.PlaceTopLeft(go.AddComponent<RectTransform>(), x, y, w, h);
+            var rt = go.AddComponent<RectTransform>();
+            if (nd != null && layout != null) LingfuUi1to1Kit.PlaceWithExplicitAnchor(rt, layout, nd);
+            else LingfuUi1to1Kit.PlaceTopLeft(rt, x, y, w, h);
             var img = go.AddComponent<Image>();
             img.sprite = sp;
             img.preserveAspect = nd != null && nd.preserveAspect;
@@ -1123,7 +1404,9 @@ namespace Lingfu.Editor
 
             var go = new GameObject(name);
             go.transform.SetParent(shell, false);
-            LingfuUi1to1Kit.PlaceTopLeft(go.AddComponent<RectTransform>(), x, y, w, h);
+            var rt = go.AddComponent<RectTransform>();
+            if (nd != null && layout != null) LingfuUi1to1Kit.PlaceWithExplicitAnchor(rt, layout, nd);
+            else LingfuUi1to1Kit.PlaceTopLeft(rt, x, y, w, h);
             var txt = go.AddComponent<Text>();
             txt.text = nd != null && !string.IsNullOrEmpty(nd.label) ? nd.label : fallbackText;
             int fsz = nd != null && nd.fontSize > 0 ? nd.fontSize : fallbackFontSize;
@@ -1515,8 +1798,16 @@ namespace Lingfu.Editor
                     if (!Directory.Exists(uiDir)) continue;
                     foreach (string lp in Directory.GetFiles(uiDir, "layout.json", SearchOption.AllDirectories))
                     {
+                        string norm = lp.Replace("\\", "/");
                         string sid = Path.GetFileName(Path.GetDirectoryName(lp));
-                        File.Copy(lp, Path.Combine(resDir, $"{tid}_{sid}.json"), true);
+                        if (norm.Contains("/ui/portrait/"))
+                        {
+                            File.Copy(lp, Path.Combine(resDir, $"{tid}_portrait_{sid}.json"), true);
+                        }
+                        else
+                        {
+                            File.Copy(lp, Path.Combine(resDir, $"{tid}_{sid}.json"), true);
+                        }
                     }
                 }
             }
@@ -1602,8 +1893,9 @@ namespace Lingfu.Editor
         private static VerificationReport RunSelfChecks(LingfuArtRegistry registry, int spritesBound, int fxClipsBound,
             int heroAnimClipsBound, int bossAnimClipsBound, int characterAnimClipsBound, int audioClipsBound,
             bool atlasReady, string atlasPackerMode, int atlasCount, int atlasPackedSprites,
-            string activeBuildTheme, int themesAvailableCount,
-            int uiTabsWired, int master1to1Verified, bool cjkFontReady, bool canvas1to1Locked,
+            string activeBuildTheme, string activeBuildOrientation, int themesAvailableCount,
+            int uiTabsWired, int master1to1Verified, int portraitScreensVerified, bool cjkFontReady,
+            bool canvas1to1Locked, bool portraitCanvas1to1Locked, bool explicitAnchorsOk,
             bool fxAnimatorWired, bool bossAnimatorWired, bool audioManagerWired,
             bool interactiveTutorialWired, bool wuxingComboWired, bool challengeCodeWired,
             int nineExpected, int nineVerified, int boardsVerified, int handSlots, bool hasEs)
@@ -1731,6 +2023,8 @@ namespace Lingfu.Editor
                          master1to1Verified == RequiredMasterScreens.Length &&
                          cjkFontReady &&
                          canvas1to1Locked &&
+                         portraitCanvas1to1Locked &&
+                         explicitAnchorsOk &&
                          fxAnimatorWired &&
                          bossAnimatorWired &&
                          audioManagerWired &&
@@ -1763,11 +2057,15 @@ namespace Lingfu.Editor
                 sprite_atlas_v2_count = atlasCount,
                 sprite_atlas_v2_packed_sprites = atlasPackedSprites,
                 active_build_theme = activeBuildTheme,
+                active_build_orientation = activeBuildOrientation,
                 themes_available_count = themesAvailableCount,
                 ui_tabs_wired = uiTabsWired,
                 master1to1_screens_verified = master1to1Verified,
+                portrait_screens_verified = portraitScreensVerified,
                 bundled_cjk_font_ready = cjkFontReady,
                 canvas_scale_1to1_locked = canvas1to1Locked,
+                portrait_canvas_1to1_locked = portraitCanvas1to1Locked,
+                per_ui_explicit_anchors_verified = explicitAnchorsOk,
                 fx_animator_wired = fxAnimatorWired,
                 boss_animator_wired = bossAnimatorWired,
                 audio_manager_wired = audioManagerWired,

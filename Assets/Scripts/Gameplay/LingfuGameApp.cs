@@ -31,13 +31,22 @@ namespace Lingfu.Gameplay
         public LingfuAudioManager audioManager;
         public LingfuGameFeelController gameFeel;
         public LingfuInteractiveTutorial interactiveTutorial;
+        public LingfuOrientationController orientationController;
 
         [Header("5-Tab Navigation & 1:1 Hall / Modal Chrome")]
         public GameObject hallRootPanel;
+        public GameObject portraitHallRootPanel;
+        public GameObject portraitModesModalPanel;
         public Image hallShellImage;
         public Image battleHudShellImage;
         public Image modesShellImage;
+        public Image portraitHallShellImage;
+        public Image portraitBattleHudShellImage;
+        public Image portraitModesShellImage;
         public Button btnHallThemeSwitch;
+        public Button btnPortraitThemeSwitch;
+        public Button btnToggleOrientationLandscape;
+        public Button btnToggleOrientationPortrait;
         public ThemeSliceBinding[] themeSliceBindings;
         public ThemeNodeBinding[] themeNodeBindings;
         public Text hallPlayerNameText;
@@ -48,6 +57,7 @@ namespace Lingfu.Gameplay
             public Image image;
             public string screenId;
             public string sliceId;
+            public bool portrait;
         }
 
         [Serializable]
@@ -57,6 +67,7 @@ namespace Lingfu.Gameplay
             public string screenId;
             public string nodeId;
             public Text labelText;
+            public bool portrait;
         }
         public Text hallPlayerSubText;
         public Button btnHallEnterBattle;
@@ -190,6 +201,18 @@ namespace Lingfu.Gameplay
         public Button btnDraftCampRefine;
         public Button btnDraftLaunchBattle;
 
+        [Header("Portrait (1080x1920) Action Forwarders")]
+        public Button[] portraitEnterBattleButtons;
+        public Button[] portraitReturnHallButtons;
+        public Button[] portraitModesButtons;
+        public Button[] portraitCloseModalButtons;
+        public Button[] portraitDefendGuardButtons;
+        public Button[] portraitEndTurnButtons;
+        public Button[] portraitWuxingComboButtons;
+        public Button[] portraitVowDoubleButtons;
+        public Button[] portraitToggleMuteButtons;
+        public Button[] portraitPlayFirstCardButtons;
+
         public IPlatformService Platform { get; private set; }
         public IThemeAssetResolver ThemeResolver { get; private set; }
         public ProfileResponseDto Profile { get; private set; }
@@ -310,6 +333,19 @@ namespace Lingfu.Gameplay
             if (btnHallRank != null) btnHallRank.onClick.AddListener(() => SelectTab(4));
             if (btnHallSettings != null) btnHallSettings.onClick.AddListener(OnClickToggleMute);
             if (btnHallThemeSwitch != null) btnHallThemeSwitch.onClick.AddListener(OnClickCycleTheme);
+            if (btnPortraitThemeSwitch != null) btnPortraitThemeSwitch.onClick.AddListener(OnClickCycleTheme);
+            if (btnToggleOrientationLandscape != null) btnToggleOrientationLandscape.onClick.AddListener(OnClickToggleOrientation);
+            if (btnToggleOrientationPortrait != null) btnToggleOrientationPortrait.onClick.AddListener(OnClickToggleOrientation);
+            WireButtons(portraitEnterBattleButtons, EnterBattleFromHall);
+            WireButtons(portraitReturnHallButtons, ShowHall);
+            WireButtons(portraitModesButtons, ShowModesModal);
+            WireButtons(portraitCloseModalButtons, CloseAllModals);
+            WireButtons(portraitDefendGuardButtons, OnClickDefendGuard);
+            WireButtons(portraitEndTurnButtons, OnClickEndTurn);
+            WireButtons(portraitWuxingComboButtons, OnClickWuxingComboFinisher);
+            WireButtons(portraitVowDoubleButtons, OnClickVowDouble);
+            WireButtons(portraitToggleMuteButtons, OnClickToggleMute);
+            WireButtons(portraitPlayFirstCardButtons, OnClickPlayFirstCard);
             if (btnReturnHall != null) btnReturnHall.onClick.AddListener(ShowHall);
             if (btnResultReturnHall != null) btnResultReturnHall.onClick.AddListener(ShowHall);
             if (btnResultPlayAgain != null) btnResultPlayAgain.onClick.AddListener(() => { CloseResultModal(); OnClickCreateAndStartElasticBattle(); });
@@ -449,6 +485,7 @@ namespace Lingfu.Gameplay
             audioManager?.PlaySfx("sfx_button");
             CloseAllModals();
             if (hallRootPanel != null) hallRootPanel.SetActive(true);
+            if (portraitHallRootPanel != null) portraitHallRootPanel.SetActive(true);
             audioManager?.PlayBgm("bgm_lobby");
             inputController?.focusNavigator?.FocusFirstActive();
         }
@@ -458,6 +495,7 @@ namespace Lingfu.Gameplay
             audioManager?.PlaySfx("sfx_button");
             CloseAllModals();
             if (hallRootPanel != null) hallRootPanel.SetActive(false);
+            if (portraitHallRootPanel != null) portraitHallRootPanel.SetActive(false);
             ActiveTabIndex = 0;
             if (LatestSnapshot == null && !_offlineSandboxActive)
             {
@@ -466,6 +504,21 @@ namespace Lingfu.Gameplay
             UpdateWuxingComboButtonUi();
             interactiveTutorial?.BeginIfFirstMatch();
             inputController?.focusNavigator?.FocusFirstActive();
+        }
+
+        public void OnClickToggleOrientation()
+        {
+            audioManager?.PlaySfx("sfx_button");
+            orientationController?.ToggleOrientation();
+        }
+
+        private static void WireButtons(Button[] btns, UnityEngine.Events.UnityAction action)
+        {
+            if (btns == null || action == null) return;
+            for (int i = 0; i < btns.Length; i++)
+            {
+                if (btns[i] != null) btns[i].onClick.AddListener(action);
+            }
         }
 
         public void OnClickReplayInteractiveTutorial()
@@ -486,6 +539,7 @@ namespace Lingfu.Gameplay
                 }
             }
             if (modesModalPanel != null) modesModalPanel.SetActive(false);
+            if (portraitModesModalPanel != null) portraitModesModalPanel.SetActive(false);
             if (draftModalPanel != null) draftModalPanel.SetActive(false);
             CloseResultModal();
             inputController?.focusNavigator?.FocusFirstActive();
@@ -498,6 +552,7 @@ namespace Lingfu.Gameplay
             if (modesModalPanel != null)
             {
                 modesModalPanel.SetActive(true);
+                if (portraitModesModalPanel != null) portraitModesModalPanel.SetActive(true);
                 OnClickSelectVariantMode(0);
             }
             else
@@ -2387,8 +2442,23 @@ namespace Lingfu.Gameplay
             }
             if (modesShellImage != null)
             {
-                Sprite sp = ThemeResolver.ResolveMasterShell("modes");
+                Sprite sp = ThemeResolver.ResolveMasterShell("modes", portrait: false);
                 if (sp != null) modesShellImage.sprite = sp;
+            }
+            if (portraitHallShellImage != null)
+            {
+                Sprite sp = ThemeResolver.ResolveMasterShell("hall", portrait: true);
+                if (sp != null) portraitHallShellImage.sprite = sp;
+            }
+            if (portraitBattleHudShellImage != null)
+            {
+                Sprite sp = ThemeResolver.ResolveMasterShell("battle_hud", portrait: true);
+                if (sp != null) portraitBattleHudShellImage.sprite = sp;
+            }
+            if (portraitModesShellImage != null)
+            {
+                Sprite sp = ThemeResolver.ResolveMasterShell("modes", portrait: true);
+                if (sp != null) portraitModesShellImage.sprite = sp;
             }
             if (themeSliceBindings != null)
             {
@@ -2396,7 +2466,7 @@ namespace Lingfu.Gameplay
                 {
                     var b = themeSliceBindings[i];
                     if (b.image == null || string.IsNullOrEmpty(b.screenId) || string.IsNullOrEmpty(b.sliceId)) continue;
-                    Sprite sp = ThemeResolver.ResolveMasterSlice(b.screenId, b.sliceId);
+                    Sprite sp = ThemeResolver.ResolveMasterSlice(b.screenId, b.sliceId, b.portrait);
                     if (sp != null)
                     {
                         b.image.sprite = sp;
@@ -2411,28 +2481,31 @@ namespace Lingfu.Gameplay
                 {
                     var nb = themeNodeBindings[i];
                     if (nb.target == null || string.IsNullOrEmpty(nb.screenId) || string.IsNullOrEmpty(nb.nodeId)) continue;
-                    if (!layoutByScreen.TryGetValue(nb.screenId, out var dto))
+                    string cacheKey = (nb.portrait ? "P:" : "L:") + nb.screenId;
+                    if (!layoutByScreen.TryGetValue(cacheKey, out var dto))
                     {
-                        dto = ThemeResolver.ResolveMasterLayout(nb.screenId);
-                        layoutByScreen[nb.screenId] = dto;
+                        dto = ThemeResolver.ResolveMasterLayout(nb.screenId, nb.portrait);
+                        layoutByScreen[cacheKey] = dto;
                     }
                     MasterNodeRecordDto nd = dto?.FindNode(nb.nodeId);
                     if (nd == null) continue;
-                    LingfuUi1to1Kit.PlaceTopLeft(nb.target, nd.x, nd.y, nd.w, nd.h);
+                    LingfuUi1to1Kit.PlaceWithExplicitAnchor(nb.target, dto, nd);
                     if (nb.labelText != null && !string.IsNullOrEmpty(nd.colorHex) && ColorUtility.TryParseHtmlString(nd.colorHex, out Color tc))
                     {
                         nb.labelText.color = tc;
                     }
                 }
             }
+            string shortThemeName = themeId == LingfuThemeResolver.ThemeCocCartoon ? "欧美卡通" : (themeId == LingfuThemeResolver.ThemeNative ? "青瓷星澜" : "道家Q版");
             if (btnHallThemeSwitch != null)
             {
                 Text lbl = btnHallThemeSwitch.GetComponentInChildren<Text>();
-                if (lbl != null)
-                {
-                    string shortName = themeId == LingfuThemeResolver.ThemeCocCartoon ? "欧美卡通" : (themeId == LingfuThemeResolver.ThemeNative ? "青瓷星澜" : "道家Q版");
-                    lbl.text = $"画风:{shortName}";
-                }
+                if (lbl != null) lbl.text = $"画风:{shortThemeName}";
+            }
+            if (btnPortraitThemeSwitch != null)
+            {
+                Text lbl = btnPortraitThemeSwitch.GetComponentInChildren<Text>();
+                if (lbl != null) lbl.text = $"画风:{shortThemeName}";
             }
             ApplyBoardVisuals(_selectedBoardId);
         }
