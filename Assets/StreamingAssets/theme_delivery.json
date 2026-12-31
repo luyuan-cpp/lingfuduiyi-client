@@ -1,0 +1,53 @@
+{
+  "schema": "lingfuduiyi.theme-delivery.v1",
+  "primary_theme": "dao_q",
+  "builtin_themes": [
+    "dao_q",
+    "coc_cartoon",
+    "native"
+  ],
+  "build_orientation": "both",
+  "allow_runtime_download": true,
+  "cdn_base_url": "https://cdn.example.com/lingfuduiyi",
+  "themes": [
+    {
+      "theme_id": "dao_q",
+      "display_name": "道家Q版新春风",
+      "priority": 1,
+      "builtin": true,
+      "source_url": "",
+      "landscape_zip": "remote-theme-dao_q.zip",
+      "landscape_bytes": 23331339,
+      "landscape_sha256": "70b2c27335954ca5dcdf206e83f6e7a7919a79d96ab2a378075fdf027cf4af37",
+      "portrait_zip": "remote-theme-dao_q-portrait.zip",
+      "portrait_bytes": 9062051,
+      "portrait_sha256": "24c47bfe70015bc0e5b0b364dad442200c7fa5529e6f4bf8d852bd3562861704"
+    },
+    {
+      "theme_id": "coc_cartoon",
+      "display_name": "欧美卡通奇幻风",
+      "priority": 2,
+      "builtin": true,
+      "source_url": "",
+      "landscape_zip": "remote-theme-coc_cartoon.zip",
+      "landscape_bytes": 17086168,
+      "landscape_sha256": "24d478148bfe6f12df39f3e737b44c7c056b48dd93c4974528c761260aca6035",
+      "portrait_zip": "remote-theme-coc_cartoon-portrait.zip",
+      "portrait_bytes": 8320774,
+      "portrait_sha256": "4f87f6f9c1107d73d7c4976e6098404dcf12c2426afe8d73ea4eed7486f0049e"
+    },
+    {
+      "theme_id": "native",
+      "display_name": "青瓷星澜仙侠风",
+      "priority": 3,
+      "builtin": true,
+      "source_url": "",
+      "landscape_zip": "remote-theme-native.zip",
+      "landscape_bytes": 15654816,
+      "landscape_sha256": "8ddaf07f3df3c9c1d831b12df660d45b4f2701dde754cd90e36d81f9b10b0450",
+      "portrait_zip": "remote-theme-native-portrait.zip",
+      "portrait_bytes": 7522232,
+      "portrait_sha256": "1d1ceefe89656f3b3bf3fc84ceac7db1c3825bc2bc7e9252dbb4178dfb3c7b70"
+    }
+  ]
+}

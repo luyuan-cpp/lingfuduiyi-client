@@ -90,8 +90,11 @@ namespace Lingfu.Editor
             public int sprite_atlas_v2_count;
             public int sprite_atlas_v2_packed_sprites;
             public string active_build_theme;
+            public string primary_theme;
             public string active_build_orientation;
             public int themes_available_count;
+            public bool theme_delivery_config_ready;
+            public bool theme_remote_zip_install_ok;
             public int ui_tabs_wired;
             public int master1to1_screens_verified;
             public int portrait_screens_verified;
@@ -284,6 +287,9 @@ namespace Lingfu.Editor
             int portraitScreensVerified = 0;
             string[] allThemesForPortrait = { "dao_q", "coc_cartoon", "native" };
             string[] portraitScreenIds = { "hall", "battle_hud", "modes" };
+            string primaryPortraitTheme = string.Equals(buildTheme, "coc_cartoon", StringComparison.OrdinalIgnoreCase)
+                ? "coc_cartoon"
+                : (string.Equals(buildTheme, "native", StringComparison.OrdinalIgnoreCase) ? "native" : "dao_q");
             foreach (string tid in allThemesForPortrait)
             {
                 foreach (string psid in portraitScreenIds)
@@ -307,7 +313,10 @@ namespace Lingfu.Editor
                     if (shellOk && slicesOk)
                     {
                         portraitScreensVerified++;
-                        if (tid == "dao_q") portraitLayouts[psid] = pdto;
+                        if (string.Equals(tid, primaryPortraitTheme, StringComparison.OrdinalIgnoreCase) || !portraitLayouts.ContainsKey(psid))
+                        {
+                            portraitLayouts[psid] = pdto;
+                        }
                     }
                 }
             }
@@ -819,10 +828,10 @@ namespace Lingfu.Editor
             var pSliceBindings = new List<LingfuGameApp.ThemeSliceBinding>();
             var pNodeBindings = new List<LingfuGameApp.ThemeNodeBinding>();
 
-            // Portrait Battle HUD (`themes/dao_q/ui/portrait/battle_hud`)
+            // Portrait Battle HUD (`themes/<primaryPortraitTheme>/ui/portrait/battle_hud`)
             MasterLayoutDto pBattleLayout = portraitLayouts.ContainsKey("battle_hud") ? portraitLayouts["battle_hud"] : null;
-            RectTransform pBattleRoot = CreatePortraitShellContainer("PortraitBattleHudRoot", pSafeGo.transform, registry, "dao_q", "battle_hud", pBattleLayout, 1080, 1920);
-            Button pBtnReturn = CreatePortraitMasterButton("PortraitBtnReturnHall", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_return_hall", "", 22, "#2D221C", pSliceBindings, pNodeBindings);
+            RectTransform pBattleRoot = CreatePortraitShellContainer("PortraitBattleHudRoot", pSafeGo.transform, registry, primaryPortraitTheme, "battle_hud", pBattleLayout, 1080, 1920);
+            Button pBtnReturn = CreatePortraitMasterButton("PortraitBtnReturnHall", pBattleRoot, registry, primaryPortraitTheme, "battle_hud", pBattleLayout, "btn_return_hall", "", 22, "#2D221C", pSliceBindings, pNodeBindings);
             CreatePortraitMasterLabel("PortraitTelegraphText", pBattleRoot, pBattleLayout, "lbl_telegraph", "首领预告：重劈蓄力 · 可用化劲守势识破破绽", 20, "#8C231D", "battle_hud", pNodeBindings);
             CreatePortraitMasterLabel("PortraitBossNameText", pBattleRoot, pBattleLayout, "lbl_boss_name", "守门小道", 28, "#2D221C", "battle_hud", pNodeBindings);
             Text pBossHpTxt = CreatePortraitMasterLabel("PortraitBossHpText", pBattleRoot, pBattleLayout, "lbl_boss_hp", "生命 26 · 护盾 0", 22, "#8C231D", "battle_hud", pNodeBindings);
@@ -833,12 +842,12 @@ namespace Lingfu.Editor
             CreatePortraitMasterLabel("PortraitTurnPromptText", pBattleRoot, pBattleLayout, "lbl_turn_prompt", "你的回合：点击下方灵符出牌或施展化劲守势", 21, "#2D221C", "battle_hud", pNodeBindings);
             CreatePortraitMasterLabel("PortraitTurnNumText", pBattleRoot, pBattleLayout, "lbl_turn_num", "第 1 回合", 24, "#2D221C", "battle_hud", pNodeBindings);
             CreatePortraitMasterLabel("PortraitHeroHpText", pBattleRoot, pBattleLayout, "lbl_hero_hp", "生命 30", 22, "#8C231D", "battle_hud", pNodeBindings);
-            Button pBtnHeroPower = CreatePortraitMasterButton("PortraitBtnHeroPower", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_hero_power", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
-            Button pBtnGuard = CreatePortraitMasterButton("PortraitBtnGuard", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_defend_guard", "化劲守势", 26, "#FFF4D0", pSliceBindings, pNodeBindings);
-            Button pBtnEndTurn = CreatePortraitMasterButton("PortraitBtnEndTurn", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_end_turn", "结束回合", 28, "#FFF6D6", pSliceBindings, pNodeBindings);
-            Button pBtnCombo = CreatePortraitMasterButton("PortraitBtnWuxingCombo", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_wuxing_combo", "五行合体", 24, "#FFF5D2", pSliceBindings, pNodeBindings);
-            Button pBtnVow = CreatePortraitMasterButton("PortraitBtnVowDouble", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_vow_double", "立誓倍筹", 21, "#2D221C", pSliceBindings, pNodeBindings);
-            Button pBtnMute = CreatePortraitMasterButton("PortraitBtnMute", pBattleRoot, registry, "dao_q", "battle_hud", pBattleLayout, "btn_toggle_mute", "音效开", 21, "#2D221C", pSliceBindings, pNodeBindings);
+            Button pBtnHeroPower = CreatePortraitMasterButton("PortraitBtnHeroPower", pBattleRoot, registry, primaryPortraitTheme, "battle_hud", pBattleLayout, "btn_hero_power", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            Button pBtnGuard = CreatePortraitMasterButton("PortraitBtnGuard", pBattleRoot, registry, primaryPortraitTheme, "battle_hud", pBattleLayout, "btn_defend_guard", "化劲守势", 26, "#FFF4D0", pSliceBindings, pNodeBindings);
+            Button pBtnEndTurn = CreatePortraitMasterButton("PortraitBtnEndTurn", pBattleRoot, registry, primaryPortraitTheme, "battle_hud", pBattleLayout, "btn_end_turn", "结束回合", 28, "#FFF6D6", pSliceBindings, pNodeBindings);
+            Button pBtnCombo = CreatePortraitMasterButton("PortraitBtnWuxingCombo", pBattleRoot, registry, primaryPortraitTheme, "battle_hud", pBattleLayout, "btn_wuxing_combo", "五行合体", 24, "#FFF5D2", pSliceBindings, pNodeBindings);
+            Button pBtnVow = CreatePortraitMasterButton("PortraitBtnVowDouble", pBattleRoot, registry, primaryPortraitTheme, "battle_hud", pBattleLayout, "btn_vow_double", "立誓倍筹", 21, "#2D221C", pSliceBindings, pNodeBindings);
+            Button pBtnMute = CreatePortraitMasterButton("PortraitBtnMute", pBattleRoot, registry, primaryPortraitTheme, "battle_hud", pBattleLayout, "btn_toggle_mute", "音效开", 21, "#2D221C", pSliceBindings, pNodeBindings);
             CreatePortraitMasterLabel("PortraitBottomStatusText", pBattleRoot, pBattleLayout, "lbl_bottom_status", "灵气 6/6  ·  手牌 5/10  ·  牌库 19  ·  0数值公平", 20, "#2D221C", "battle_hud", pNodeBindings);
 
             // Portrait recessed hand tray with 5 real ornate 3:4 cards
@@ -859,21 +868,21 @@ namespace Lingfu.Editor
                     out pCardBtns[i], out _, out _, out _);
             }
 
-            // Portrait Hall (`themes/dao_q/ui/portrait/hall`)
+            // Portrait Hall (`themes/<primaryPortraitTheme>/ui/portrait/hall`)
             MasterLayoutDto pHallLayout = portraitLayouts.ContainsKey("hall") ? portraitLayouts["hall"] : null;
-            RectTransform pHallRoot = CreatePortraitShellContainer("PortraitHallRoot", pSafeGo.transform, registry, "dao_q", "hall", pHallLayout, 1080, 1920);
+            RectTransform pHallRoot = CreatePortraitShellContainer("PortraitHallRoot", pSafeGo.transform, registry, primaryPortraitTheme, "hall", pHallLayout, 1080, 1920);
             CreatePortraitMasterLabel("PortraitHallNameText", pHallRoot, pHallLayout, "lbl_player_name", "云台道友", 32, "#2D221C", "hall", pNodeBindings);
             CreatePortraitMasterLabel("PortraitHallSubText", pHallRoot, pHallLayout, "lbl_player_sub", "剑修 · 0数值公平", 22, "#5C4A3D", "hall", pNodeBindings);
-            Button pBtnHallBattle = CreatePortraitMasterButton("PortraitBtnHall_EnterBattle", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_enter_battle", "", 24, "#FFF5D2", pSliceBindings, pNodeBindings);
-            CreatePortraitMasterButton("PortraitBtnHall_Collection", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_collection", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
-            CreatePortraitMasterButton("PortraitBtnHall_Tower", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_tower", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
-            CreatePortraitMasterButton("PortraitBtnHall_FairShop", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_fairshop", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
-            Button pBtnHallModes = CreatePortraitMasterButton("PortraitBtnHall_Modes", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_modes", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
-            CreatePortraitMasterButton("PortraitBtnHall_Tutorial", pHallRoot, registry, "dao_q", "hall", pHallLayout, "btn_tutorial", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
-            CreatePortraitMasterButton("PortraitBtnHall_Friends", pHallRoot, registry, "dao_q", "hall", pHallLayout, "dock_friends", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
-            CreatePortraitMasterButton("PortraitBtnHall_Mail", pHallRoot, registry, "dao_q", "hall", pHallLayout, "dock_mail", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
-            CreatePortraitMasterButton("PortraitBtnHall_Rank", pHallRoot, registry, "dao_q", "hall", pHallLayout, "dock_rank", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
-            CreatePortraitMasterButton("PortraitBtnHall_Settings", pHallRoot, registry, "dao_q", "hall", pHallLayout, "dock_settings", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            Button pBtnHallBattle = CreatePortraitMasterButton("PortraitBtnHall_EnterBattle", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "btn_enter_battle", "", 24, "#FFF5D2", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Collection", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "btn_collection", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Tower", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "btn_tower", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_FairShop", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "btn_fairshop", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            Button pBtnHallModes = CreatePortraitMasterButton("PortraitBtnHall_Modes", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "btn_modes", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Tutorial", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "btn_tutorial", "", 24, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Friends", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "dock_friends", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Mail", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "dock_mail", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Rank", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "dock_rank", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
+            CreatePortraitMasterButton("PortraitBtnHall_Settings", pHallRoot, registry, primaryPortraitTheme, "hall", pHallLayout, "dock_settings", "", 20, "#2D221C", pSliceBindings, pNodeBindings);
             Button btnPortraitThemeSwitch = CreateSameSourceOverlayButton("PortraitBtn_ThemeSwitch", pHallRoot,
                 registry.GetSprite("ui/controls/button_secondary--normal"), 766, 166, 172, 48, "画风:道家Q版", 18, "#2D221C");
             LingfuUi1to1Kit.PlaceWithExplicitAnchor(btnPortraitThemeSwitch.transform as RectTransform,
@@ -2008,6 +2017,77 @@ namespace Lingfu.Editor
                 }
             }
 
+            string primaryTheme = string.Equals(activeBuildTheme, "all", StringComparison.OrdinalIgnoreCase)
+                ? "dao_q"
+                : activeBuildTheme;
+            bool themeDeliveryReady = false;
+            bool themeRemoteZipOk = false;
+            string deliveryPath = Path.Combine(Application.streamingAssetsPath, "theme_delivery.json");
+            if (File.Exists(deliveryPath))
+            {
+                var dcfg = JsonUtility.FromJson<ThemeDeliveryConfigDto>(File.ReadAllText(deliveryPath));
+                if (dcfg != null && !string.IsNullOrEmpty(dcfg.primary_theme) && dcfg.themes != null && dcfg.themes.Length == 3)
+                {
+                    primaryTheme = dcfg.primary_theme;
+                    bool allEntriesValid = true;
+                    foreach (var te in dcfg.themes)
+                    {
+                        if (te == null || string.IsNullOrEmpty(te.theme_id) ||
+                            string.IsNullOrEmpty(te.landscape_zip) || te.landscape_bytes <= 0 || string.IsNullOrEmpty(te.landscape_sha256))
+                        {
+                            allEntriesValid = false;
+                            break;
+                        }
+                    }
+                    themeDeliveryReady = allEntriesValid;
+
+                    // Verify live on-demand remote theme zip install & hot-switch into an isolated resolver
+                    string repoRoot = Directory.GetParent(Directory.GetParent(Application.dataPath).FullName).FullName;
+                    string testTheme = string.Equals(primaryTheme, LingfuThemeResolver.ThemeCocCartoon, StringComparison.OrdinalIgnoreCase)
+                        ? LingfuThemeResolver.ThemeNative
+                        : LingfuThemeResolver.ThemeCocCartoon;
+                    ThemeDeliveryEntryDto testEntry = null;
+                    foreach (var te in dcfg.themes)
+                    {
+                        if (te != null && string.Equals(te.theme_id, testTheme, StringComparison.OrdinalIgnoreCase))
+                        {
+                            testEntry = te;
+                            break;
+                        }
+                    }
+                    if (testEntry != null)
+                    {
+                        string zipPath = Path.Combine(repoRoot, "cdn-dist", testEntry.landscape_zip);
+                        if (File.Exists(zipPath))
+                        {
+                            byte[] zbytes = File.ReadAllBytes(zipPath);
+                            bool shaOk = LingfuRemoteAssetLoader.VerifySha256IfProvided(zbytes, testEntry.landscape_sha256);
+                            var isolatedCfg = new ThemeDeliveryConfigDto
+                            {
+                                schema = dcfg.schema,
+                                primary_theme = primaryTheme,
+                                allow_runtime_download = true,
+                                cdn_base_url = dcfg.cdn_base_url,
+                                themes = new[]
+                                {
+                                    new ThemeDeliveryEntryDto { theme_id = primaryTheme, priority = 1, builtin = true },
+                                    new ThemeDeliveryEntryDto { theme_id = testTheme, priority = 2, builtin = false, landscape_zip = testEntry.landscape_zip, landscape_sha256 = testEntry.landscape_sha256 }
+                                }
+                            };
+                            var isoResolver = new LingfuThemeResolver(null, isolatedCfg);
+                            bool blockedBeforeDownload = !isoResolver.IsThemeLocallyReady(testTheme) && !isoResolver.SetTheme(testTheme);
+                            int spCnt = 0, layCnt = 0;
+                            bool installed = shaOk && LingfuRemoteAssetLoader.InstallThemeZipBytes(testTheme, zbytes, isoResolver, out spCnt, out layCnt, out _);
+                            if (installed) isoResolver.MarkRuntimeThemeReady(testTheme);
+                            bool switched = installed && isoResolver.SetTheme(testTheme) &&
+                                            isoResolver.ResolveMasterShell("hall") != null &&
+                                            isoResolver.ResolveMasterLayout("hall") != null;
+                            themeRemoteZipOk = blockedBeforeDownload && installed && spCnt > 0 && layCnt > 0 && switched;
+                        }
+                    }
+                }
+            }
+
             bool allOk = spritesBound > 800 &&
                          fxClipsBound >= 30 &&
                          heroAnimClipsBound >= 22 &&
@@ -2019,6 +2099,8 @@ namespace Lingfu.Editor
                          atlasCount >= 2 &&
                          atlasPackedSprites > 0 &&
                          themesAvailableCount >= 1 &&
+                         themeDeliveryReady &&
+                         themeRemoteZipOk &&
                          uiTabsWired == 5 &&
                          master1to1Verified == RequiredMasterScreens.Length &&
                          cjkFontReady &&
@@ -2057,8 +2139,11 @@ namespace Lingfu.Editor
                 sprite_atlas_v2_count = atlasCount,
                 sprite_atlas_v2_packed_sprites = atlasPackedSprites,
                 active_build_theme = activeBuildTheme,
+                primary_theme = primaryTheme,
                 active_build_orientation = activeBuildOrientation,
                 themes_available_count = themesAvailableCount,
+                theme_delivery_config_ready = themeDeliveryReady,
+                theme_remote_zip_install_ok = themeRemoteZipOk,
                 ui_tabs_wired = uiTabsWired,
                 master1to1_screens_verified = master1to1Verified,
                 portrait_screens_verified = portraitScreensVerified,

@@ -466,6 +466,14 @@ namespace Lingfu.Gameplay
                     SetLog($"CDN分包就绪：首包 {m.boot_bytes / 1024f:F1} KiB（< 4 MiB 红线），共 {m.bundles.Length} 个包 · {fxCnt}套FX + {animCnt}套角色动作 + {audCnt}首道家音画就绪。");
                 }
             });
+            remoteLoader?.LoadThemeDeliveryConfig(cfg =>
+            {
+                if (cfg != null && ThemeResolver != null)
+                {
+                    ThemeResolver.ApplyDeliveryConfig(cfg);
+                    ApplyActiveThemeVisuals(ThemeResolver.ActiveThemeId);
+                }
+            });
 
             LoadLocalCardCatalog();
             ApplyBoardVisuals(_selectedBoardId);
@@ -2419,12 +2427,72 @@ namespace Lingfu.Gameplay
             return null;
         }
 
+        private bool _isDownloadingTheme;
+
         public void OnClickCycleTheme()
         {
-            if (ThemeResolver == null) return;
+            if (ThemeResolver == null || _isDownloadingTheme) return;
             audioManager?.PlaySfx("sfx_button");
-            string next = ThemeResolver.CycleTheme();
-            SetLog($"已实时切换客户端视觉风格：{LingfuThemeResolver.GetDisplayName(next)}（玩法/数值/联机协议 100% 互通）。");
+            string next = ThemeResolver.GetNextThemeId();
+            if (string.IsNullOrEmpty(next) || string.Equals(next, ThemeResolver.ActiveThemeId, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+            RequestSwitchTheme(next);
+        }
+
+        public void RequestSwitchTheme(string targetThemeId)
+        {
+            if (ThemeResolver == null || string.IsNullOrEmpty(targetThemeId) || _isDownloadingTheme) return;
+            if (ThemeResolver.IsThemeLocallyReady(targetThemeId))
+            {
+                ThemeResolver.SetTheme(targetThemeId);
+                SetLog($"已实时切换客户端视觉风格：{LingfuThemeResolver.GetDisplayName(targetThemeId)}（玩法/数值/联机协议 100% 互通）。");
+                return;
+            }
+            if (remoteLoader == null || ThemeResolver is not LingfuThemeResolver concreteResolver)
+            {
+                SetLog($"风格「{LingfuThemeResolver.GetDisplayName(targetThemeId)}」未内置在首包中，且未挂载远端资源拉取器。");
+                return;
+            }
+            _isDownloadingTheme = true;
+            SetThemeSwitchButtonLabel("拉取中...");
+            bool includePortrait = orientationController == null || orientationController.IsPortraitActive ||
+                                   string.Equals(concreteResolver.DeliveryConfig?.build_orientation, "both", StringComparison.OrdinalIgnoreCase) ||
+                                   string.Equals(concreteResolver.DeliveryConfig?.build_orientation, "portrait", StringComparison.OrdinalIgnoreCase);
+            SetLog($"正在按配置从远端资源源拉取「{LingfuThemeResolver.GetDisplayName(targetThemeId)}」资源包...");
+            remoteLoader.EnsureThemeDownloaded(
+                targetThemeId,
+                includePortrait,
+                concreteResolver,
+                (progress, status) => SetThemeSwitchButtonLabel($"拉取 {Mathf.RoundToInt(progress * 100f)}%"),
+                (ok, msg) =>
+                {
+                    _isDownloadingTheme = false;
+                    if (ok && concreteResolver.SetTheme(targetThemeId))
+                    {
+                        SetLog($"已拉取并切换至「{LingfuThemeResolver.GetDisplayName(targetThemeId)}」（{msg}，玩法/数值/联机 100% 互通）。");
+                    }
+                    else
+                    {
+                        ApplyActiveThemeVisuals(concreteResolver.ActiveThemeId);
+                        SetLog($"切换「{LingfuThemeResolver.GetDisplayName(targetThemeId)}」未完成：{msg}，已保持当前风格。");
+                    }
+                });
+        }
+
+        private void SetThemeSwitchButtonLabel(string text)
+        {
+            if (btnHallThemeSwitch != null)
+            {
+                Text lbl = btnHallThemeSwitch.GetComponentInChildren<Text>();
+                if (lbl != null) lbl.text = text;
+            }
+            if (btnPortraitThemeSwitch != null)
+            {
+                Text lbl = btnPortraitThemeSwitch.GetComponentInChildren<Text>();
+                if (lbl != null) lbl.text = text;
+            }
         }
 
         public void ApplyActiveThemeVisuals(string themeId)

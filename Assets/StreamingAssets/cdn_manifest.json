@@ -1,7 +1,14 @@
 {
-  "schema": "lingfuduiyi.cdn-manifest.v3",
+  "schema": "lingfuduiyi.cdn-manifest.v4",
   "build_theme": "all",
+  "primary_theme": "dao_q",
+  "builtin_themes": [
+    "dao_q",
+    "coc_cartoon",
+    "native"
+  ],
   "build_orientation": "both",
+  "cdn_base_url": "https://cdn.example.com/lingfuduiyi",
   "boot_bytes": 2692582,
   "boot_limit_bytes": 4194304,
   "bundles": [
@@ -10,7 +17,7 @@
       "zip_file": "core-boot.zip",
       "bytes": 2692582,
       "file_count": 23,
-      "sha256": "dc3b986ca381d258153cde31f05970f3cf9410efd1a8d468798b4e98487bc9ea",
+      "sha256": "973e1bb072289d838749924293b5acbb21d6f211c6b34ac8e68ae9b44b1ebec9",
       "is_boot_package": true
     },
     {
@@ -96,17 +103,17 @@
     {
       "name": "remote-theme-coc_cartoon-portrait",
       "zip_file": "remote-theme-coc_cartoon-portrait.zip",
-      "bytes": 8321889,
+      "bytes": 8320774,
       "file_count": 24,
-      "sha256": "3f225c0b2db7cb6ab06316eac825db0320f5d6c3d4e34c22334ae1199fb6f516",
+      "sha256": "4f87f6f9c1107d73d7c4976e6098404dcf12c2426afe8d73ea4eed7486f0049e",
       "is_boot_package": false
     },
     {
       "name": "remote-theme-dao_q",
       "zip_file": "remote-theme-dao_q.zip",
-      "bytes": 390,
-      "file_count": 1,
-      "sha256": "dad4aa1cf33b29efbb2dd3a108179c7cdfa0bc501eb9675611ea23aaf8b91f9a",
+      "bytes": 23331339,
+      "file_count": 83,
+      "sha256": "70b2c27335954ca5dcdf206e83f6e7a7919a79d96ab2a378075fdf027cf4af37",
       "is_boot_package": false
     },
     {
@@ -128,9 +135,9 @@
     {
       "name": "remote-theme-native-portrait",
       "zip_file": "remote-theme-native-portrait.zip",
-      "bytes": 7523785,
+      "bytes": 7522232,
       "file_count": 24,
-      "sha256": "1a7d7577fdca9e7da6806a7a5a33f19f5ec29760a81eff85c75693d9260c8f68",
+      "sha256": "1d1ceefe89656f3b3bf3fc84ceac7db1c3825bc2bc7e9252dbb4178dfb3c7b70",
       "is_boot_package": false
     },
     {

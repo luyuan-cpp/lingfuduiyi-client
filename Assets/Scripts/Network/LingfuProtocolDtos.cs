@@ -603,9 +603,42 @@ namespace Lingfu.Network
     public class CdnManifestDto
     {
         public string schema;
+        public string build_theme;
+        public string primary_theme;
+        public string[] builtin_themes;
+        public string build_orientation;
+        public string cdn_base_url;
         public long boot_bytes;
         public long boot_limit_bytes;
         public CdnBundleEntryDto[] bundles;
+    }
+
+    [Serializable]
+    public class ThemeDeliveryEntryDto
+    {
+        public string theme_id;
+        public string display_name;
+        public int priority;
+        public bool builtin;
+        public string source_url;
+        public string landscape_zip;
+        public long landscape_bytes;
+        public string landscape_sha256;
+        public string portrait_zip;
+        public long portrait_bytes;
+        public string portrait_sha256;
+    }
+
+    [Serializable]
+    public class ThemeDeliveryConfigDto
+    {
+        public string schema;
+        public string primary_theme;
+        public string[] builtin_themes;
+        public string build_orientation;
+        public bool allow_runtime_download;
+        public string cdn_base_url;
+        public ThemeDeliveryEntryDto[] themes;
     }
 
     [Serializable]

@@ -1,4 +1,10 @@
 {
   "build_theme": "all",
+  "primary_theme": "dao_q",
+  "builtin_themes": [
+    "dao_q",
+    "coc_cartoon",
+    "native"
+  ],
   "build_orientation": "both"
 }
